@@ -83,10 +83,7 @@ export function BrandPreloader() {
 
       {/* Top Brand Lockup */}
       <div className="relative z-10 flex items-center justify-between gap-4">
-        <div className="inline-flex items-center gap-3 text-on-surface-dark">
-          <BrandMark size={32} />
-          <span className="font-display text-title-md tracking-tight">EPIC SOLAR ERA</span>
-        </div>
+        <BrandMark surface="dark" className="h-8 w-auto md:h-10" />
         <span className="font-label text-label-sm text-text-secondary-dark">
           Solar Engineering
         </span>

@@ -1,22 +1,28 @@
+export const BRAND_LOGO_SRC = '/assets/aistudio/epic-solar-era.jfif_66dcbf6e.png';
+
 interface BrandMarkProps {
-  size?: number;
   className?: string;
+  surface?: 'light' | 'dark';
 }
 
-export function BrandMark({ size = 28, className = '' }: BrandMarkProps) {
+export function BrandMark({ className = 'h-8 w-auto', surface = 'light' }: BrandMarkProps) {
+  if (surface === 'dark') {
+    return (
+      <span className="inline-flex shrink-0 items-center rounded-xl bg-soft-white px-3.5 py-2 shadow-sm">
+        <img
+          src={BRAND_LOGO_SRC}
+          alt="Epic Solar Era"
+          className={`block object-contain ${className}`}
+        />
+      </span>
+    );
+  }
+
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 28 28"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={`shrink-0 ${className}`}
-    >
-      <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" strokeWidth="2" />
-      <path d="M8 19L14 9L20 19H8Z" stroke="currentColor" strokeWidth="1.75" strokeLinejoin="round" />
-      <circle cx="14" cy="14" r="2" fill="#C5F36A" />
-    </svg>
+    <img
+      src={BRAND_LOGO_SRC}
+      alt="Epic Solar Era"
+      className={`block shrink-0 object-contain ${className}`}
+    />
   );
 }

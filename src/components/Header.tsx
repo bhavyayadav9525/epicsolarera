@@ -48,15 +48,14 @@ export function Header() {
   return (
     <header className="pointer-events-none sticky top-4 z-40 w-full px-page-margin pt-4">
       <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-8 rounded-full border border-outline-light/80 bg-surface/85 px-gutter-lg py-2.5 shadow-md backdrop-blur-md">
-        {/* Zone 1: Brand wordmark */}
+        {/* Zone 1: Brand logo */}
         <a
           href="#home"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap rounded-full px-2 py-1 text-primary transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="inline-flex shrink-0 items-center rounded-full px-1 py-0.5 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Epic Solar Era Home"
         >
-          <BrandMark size={28} />
-          <span className="font-display text-title-md tracking-tight">EPIC SOLAR ERA</span>
+          <BrandMark surface="light" className="h-8 w-auto md:h-9" />
         </a>
 
         {/* Zone 2: Desktop Navigation Links */}

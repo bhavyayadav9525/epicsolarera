@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
-
-const TARGET_BRAND_TEXT = 'EPIC SOLAR ERA';
-const ASCII_FRAMES = ['6980 73678 379', '7665 82698 265', '0698 07367 837'];
+import { BRAND_LOGO_SRC } from './BrandMark';
 
 interface FooterProps {
   onSelectService: (serviceTitle: string) => void;
@@ -12,62 +10,8 @@ interface FooterProps {
 type LegalModal = 'privacy' | 'terms' | null;
 
 export function Footer({ onSelectService }: FooterProps) {
-  const logoRef = useRef<HTMLAnchorElement>(null);
-  const [wordmarkText, setWordmarkText] = useState(TARGET_BRAND_TEXT);
-  const [wordmarkAccent, setWordmarkAccent] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [legalModal, setLegalModal] = useState<LegalModal>(null);
-
-  useEffect(() => {
-    const logo = logoRef.current;
-    if (!logo || !('IntersectionObserver' in window)) return;
-
-    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let intervalId: number | undefined;
-    let timerId: number | undefined;
-
-    const clearTimers = () => {
-      if (intervalId !== undefined) window.clearInterval(intervalId);
-      if (timerId !== undefined) window.clearTimeout(timerId);
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            clearTimers();
-            let frameIdx = 0;
-            setWordmarkText(ASCII_FRAMES[0]);
-            setWordmarkAccent(true);
-
-            intervalId = window.setInterval(() => {
-              frameIdx = (frameIdx + 1) % ASCII_FRAMES.length;
-              setWordmarkText(ASCII_FRAMES[frameIdx]);
-            }, 220);
-
-            timerId = window.setTimeout(() => {
-              if (intervalId !== undefined) window.clearInterval(intervalId);
-              setWordmarkText(TARGET_BRAND_TEXT);
-              setWordmarkAccent(false);
-            }, 1500);
-          } else {
-            clearTimers();
-            setWordmarkText(TARGET_BRAND_TEXT);
-            setWordmarkAccent(false);
-          }
-        });
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(logo);
-    return () => {
-      clearTimers();
-      observer.disconnect();
-    };
-  }, []);
 
   useEffect(() => {
     if (!legalModal) return;
@@ -200,45 +144,18 @@ export function Footer({ onSelectService }: FooterProps) {
             </div>
           </div>
 
-          {/* Screen-Fitted Oversized Brand Logo */}
+          {/* Screen-Fitted Oversized Official Brand Logo */}
           <div className="border-b border-outline-dark py-gutter-2xl">
             <a
-              ref={logoRef}
               href="#home"
-              className="group block w-full rounded-md text-on-surface-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="group flex w-full items-center justify-center rounded-md py-2 transition-transform duration-state-change hover:scale-[1.005] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:py-4"
               aria-label="Epic Solar Era Home"
             >
-              <svg viewBox="0 0 1200 140" className="h-auto w-full" role="img" aria-label="EPIC SOLAR ERA">
-                <rect
-                  x="8"
-                  y="20"
-                  width="100"
-                  height="100"
-                  rx="22"
-                  stroke="currentColor"
-                  strokeWidth="6"
-                  fill="none"
-                />
-                <path
-                  d="M33 95L58 45L83 95H33Z"
-                  stroke="currentColor"
-                  strokeWidth="5.5"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <circle cx="58" cy="70" r="8" fill="#C5F36A" />
-                <text
-                  x="142"
-                  y="106"
-                  fontFamily="'Space Grotesk', sans-serif"
-                  fontSize="108"
-                  fontWeight="700"
-                  letterSpacing="-2"
-                  fill={wordmarkAccent ? '#C5F36A' : 'currentColor'}
-                >
-                  {wordmarkText}
-                </text>
-              </svg>
+              <img
+                src={BRAND_LOGO_SRC}
+                alt="Epic Solar Era"
+                className="h-auto w-full max-w-5xl object-contain"
+              />
             </a>
           </div>
 
