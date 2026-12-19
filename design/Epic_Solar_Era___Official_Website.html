@@ -1,0 +1,1702 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epic Solar Era | Solar Engineering, PV Design &amp; Energy Modeling</title>
+  <meta name="description" content="Epic Solar Era provides solar engineering solutions, PV permit sets, CAD design and drafting, professional engineering stamping, and PVSyst energy modeling.">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cf56ac6821a8b2fe===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#10251D',
+        'deep-green': '#18392B',
+        'solar-lime': '#C5F36A',
+        'warm-ivory': '#F5F5EF',
+        'soft-white': '#FFFFFF',
+        'muted-grey': '#858A82',
+        'solar-gold': '#E9B95B',
+        'primary': '#10251D',
+        'on-primary': '#F5F5EF',
+        'accent': '#C5F36A',
+        'on-accent': '#10251D',
+        'surface': '#F5F5EF',
+        'on-surface': '#10251D',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#10251D',
+        'surface-subtle': '#E3E3DD',
+        'on-surface-subtle': '#20352C',
+        'surface-dark': '#10251D',
+        'on-surface-dark': '#F5F5EF',
+        'surface-dark-elevated': '#18392B',
+        'on-surface-dark-elevated': '#F5F5EF',
+        'text-secondary': '#424845',
+        'text-secondary-dark': '#B4CCC0',
+        'outline-light': '#C2C8C3',
+        'outline-dark': '#364B42',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-dark': '#FFB4AB',
+        'on-error-dark': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '500ms',
+        'card-hover': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Signature Rolling Hero Tracks — GPU-friendly transform loops */
+    @keyframes rollUp {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
+    }
+    @keyframes rollDown {
+      0% { transform: translate3d(0, -50%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    .track-roll-up-slow {
+      animation: rollUp 38s linear infinite;
+      will-change: transform;
+    }
+    .track-roll-down-med {
+      animation: rollDown 30s linear infinite;
+      will-change: transform;
+    }
+    .track-roll-up-fast {
+      animation: rollUp 26s linear infinite;
+      will-change: transform;
+    }
+    .track-roll-down-slow {
+      animation: rollDown 34s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes heroTitleFadeIn {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-title-fade {
+      animation: heroTitleFadeIn 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Floating navigation link pill & underline animation */
+    .nav-link {
+      position: relative;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms cubic-bezier(0.2, 0, 0, 1), color 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 9999px;
+      background-color: #10251D;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .nav-link:hover {
+      transform: translateY(-1px);
+    }
+    .nav-link:hover::after,
+    .nav-link[aria-current="true"]::after {
+      transform: scaleX(1);
+    }
+
+    /* Start a Project CTA hover animation */
+    .nav-cta-btn {
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), background-color 220ms cubic-bezier(0.2, 0, 0, 1), color 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .nav-cta-btn:hover {
+      transform: translateY(-2px);
+    }
+    .nav-cta-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Scroll reveal utility */
+    .reveal-on-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .track-roll-up-slow,
+      .track-roll-down-med,
+      .track-roll-up-fast,
+      .track-roll-down-slow,
+      .hero-title-fade {
+        animation: none !important;
+        transform: translate3d(0, 0, 0) !important;
+      }
+      .reveal-pending {
+        opacity: 1;
+        transform: none;
+      }
+      .nav-link::after {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-clip">
+  <!-- Brand 0-100 Loading Screen -->
+  <div id="brand-preloader" role="status" aria-live="polite" aria-label="Loading Epic Solar Era" class="fixed inset-0 z-50 bg-surface-dark text-on-surface-dark flex flex-col justify-between p-gutter-xl md:p-gutter-2xl transition-[opacity,transform] duration-surface-enter ease-surface-enter">
+    <!-- Subtle technical solar grid lines -->
+    <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10 text-accent" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M200 0V800M400 0V800M600 0V800M800 0V800M1000 0V800M0 200H1200M0 400H1200M0 600H1200" stroke="currentColor" stroke-width="1"></path>
+      <circle cx="600" cy="400" r="220" stroke="currentColor" stroke-width="1"></circle>
+    </svg>
+
+    <!-- Top Brand Lockup -->
+    <div class="relative z-10 flex items-center justify-between gap-4">
+      <div class="inline-flex items-center gap-3 text-on-surface-dark">
+        <svg width="32" height="32" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M8 19L14 9L20 19H8Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+          <circle cx="14" cy="14" r="2" fill="#C5F36A"></circle>
+        </svg>
+        <span class="font-display text-title-md tracking-tight uppercase">EPIC SOLAR ERA</span>
+      </div>
+      <span class="font-label text-label-sm uppercase text-text-secondary-dark">Solar Engineering</span>
+    </div>
+
+    <!-- Center 0 to 100 Counter & Progress Bar -->
+    <div class="relative z-10 max-w-2xl w-full mx-auto flex flex-col items-center text-center gap-gutter-lg">
+      <div class="flex items-baseline gap-2">
+        <span id="preloader-percent" class="font-display text-display-xl md:text-display-xl text-accent tabular-nums">00</span>
+        <span class="font-display text-headline-md text-on-surface-dark">%</span>
+      </div>
+      <div class="w-full max-w-md h-1.5 rounded-full bg-outline-dark overflow-hidden">
+        <div id="preloader-bar" class="h-full w-full bg-accent rounded-full origin-left transition-transform duration-state-change" style="transform: scaleX(0);"></div>
+      </div>
+      <p class="font-body text-body-md text-text-secondary-dark">
+        Engineering precision meets creative digital experiences.
+      </p>
+    </div>
+
+    <!-- Bottom Tagline -->
+    <div class="relative z-10 flex items-center justify-between gap-4 border-t border-outline-dark pt-gutter-md">
+      <span class="font-label text-label-sm uppercase text-accent">Engineering a brighter energy era.</span>
+      <span id="preloader-status" class="font-label text-label-sm uppercase text-text-secondary-dark">Initializing</span>
+    </div>
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- SECTION 01: Floating Rounded Navigation -->
+    <header id="site-header" class="sticky top-4 z-40 w-full px-page-margin pt-4 pointer-events-none">
+      <div class="pointer-events-auto max-w-6xl mx-auto rounded-full bg-surface/85 backdrop-blur-md border border-outline-light/80 shadow-md px-gutter-lg py-2.5 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Wordmark & Minimal Geometric Solar Mark -->
+        <a href="#home" class="inline-flex items-center gap-3 text-primary rounded-full px-2 py-1 transition-transform duration-state-change hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-label="Epic Solar Era Home">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M8 19L14 9L20 19H8Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path>
+            <circle cx="14" cy="14" r="2" fill="#C5F36A"></circle>
+          </svg>
+          <span class="font-display text-title-md tracking-tight uppercase">EPIC SOLAR ERA</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="#home" data-nav-section="home" class="nav-link rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Home</a>
+          <a href="#about" data-nav-section="about" class="nav-link rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">About</a>
+          <a href="#services" data-nav-section="services" class="nav-link rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-current="true">Services</a>
+          <a href="#process" data-nav-section="process" class="nav-link rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Our Process</a>
+          <a href="#contact" data-nav-section="contact" class="nav-link rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Contact</a>
+        </nav>
+
+        <!-- Primary Navigation CTA + Mobile Toggle -->
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="nav-cta-btn hidden sm:inline-flex group items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 shadow-sm hover:bg-accent hover:text-on-accent hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Start a Project</span>
+            <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1.5" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-outline-light bg-surface-card text-on-surface-card transition-colors duration-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer (Floating Rounded) -->
+      <div id="mobile-nav-drawer" hidden class="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-xl border border-outline-light bg-surface/95 backdrop-blur-md shadow-md px-gutter-lg py-gutter-lg">
+        <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="mobile-nav-link rounded-full px-4 py-2.5 font-title text-title-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">Home</a>
+          <a href="#about" class="mobile-nav-link rounded-full px-4 py-2.5 font-title text-title-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">About</a>
+          <a href="#services" class="mobile-nav-link rounded-full px-4 py-2.5 font-title text-title-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">Services</a>
+          <a href="#process" class="mobile-nav-link rounded-full px-4 py-2.5 font-title text-title-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">Our Process</a>
+          <a href="#contact" class="mobile-nav-link rounded-full px-4 py-2.5 font-title text-title-md text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">Contact</a>
+          <a href="#contact" class="mobile-nav-link nav-cta-btn group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:bg-accent hover:text-on-accent">
+            <span>Start a Project</span>
+            <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1.5" aria-hidden="true">arrow_forward</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- SECTION 02: Hero — Full-Width Infinite Rolling Solar Cards + Fade-In Title -->
+      <section id="home" class="relative bg-surface pt-gutter-md pb-section-sm lg:py-gutter-lg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-page-margin">
+          <div class="hero-tracks-container relative h-[480px] md:h-[620px] overflow-hidden rounded-xl bg-surface-subtle/50 p-3 md:p-4 border border-outline-light">
+            <!-- Soft top/bottom fade masks using surface color -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-surface to-transparent z-10" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-surface to-transparent z-10" aria-hidden="true"></div>
+
+            <!-- Centered Fade-In Title Overlay (Just Title) -->
+            <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-gutter-lg">
+              <div class="hero-title-fade max-w-3xl text-center rounded-xl bg-surface-dark/70 backdrop-blur-md border border-outline-dark/60 px-6 py-6 md:px-12 md:py-10 shadow-sm">
+                <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface-dark text-balance">
+                  Engineering the Energy Behind Tomorrow.
+                </h1>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 h-full items-start">
+
+              <!-- Track 1: Moving Up Slow -->
+              <div class="track-roll-up-slow flex flex-col gap-3 pb-3">
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt="Residential rooftop solar array on standing-seam metal roof" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyFnEAeTKJ0XaztnfoC8HmSAtgfwbnQbYvthMiyzquVbWgY9ljNjMAGOU0UEbdDLKoXXpS57sJzWizC_7piAse33-eRJLSLE7CjX5jOgKikT6xZm-jyvNevJiHYYYpIUT4xT1cr3CI_OCWBFQkRDu-4nBCqoVr9_CEbsowljSnQvt6gQkTQKLq1r_fr8-cJPTRDDh4QYrcur-UBHpH85wnb0Qqi5DRnJWDt5UR8NzK_F3OEvTRHHKIC2bd" alt="Photovoltaic CAD single-line diagram and engineering ruler" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="ccfa69e9b065edf1===../../images/hero_cad_blueprint.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt="Architectural commercial solar louver canopy" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+                </div>
+                <!-- Duplicate for seamless infinite loop -->
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyFnEAeTKJ0XaztnfoC8HmSAtgfwbnQbYvthMiyzquVbWgY9ljNjMAGOU0UEbdDLKoXXpS57sJzWizC_7piAse33-eRJLSLE7CjX5jOgKikT6xZm-jyvNevJiHYYYpIUT4xT1cr3CI_OCWBFQkRDu-4nBCqoVr9_CEbsowljSnQvt6gQkTQKLq1r_fr8-cJPTRDDh4QYrcur-UBHpH85wnb0Qqi5DRnJWDt5UR8NzK_F3OEvTRHHKIC2bd" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="ccfa69e9b065edf1===../../images/hero_cad_blueprint.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+                </div>
+              </div>
+
+              <!-- Track 2: Moving Down Medium (Organic vertical offset) -->
+              <div class="track-roll-down-med flex flex-col gap-3 pb-3 pt-6">
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt="Commercial flat-roof photovoltaic solar array" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt="Utility-scale industrial solar farm with bifacial modules" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3v5M03C34w-zrQa1_sxl5a3Oop2BUPl__w1QHefCJ7ciS3UynTuzFicExw6p9S_YJqn27QmBm5wLD-YF8X18VlTS3lIEJa1BSn3IWMvvL7-J1mVZXvA5btelt5f0PtJdjjHRmO4_RTNKnmw-PvjpWvVJ09f3R1-5BZxRiWnc6yx5zF8pZ5gVPaY8NGcDI132HR3cVIQyZle9bW7kUPWBDnWk-_1RPPVvQ0XxNW7BOs3qQ_laHKrPWwG1P0jYeeQZW" alt="Commercial photovoltaic combiner box and conduit installation" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="a8ce4ca673060be5===../../images/hero_pv_inverter_detail.jpg">
+                </div>
+                <!-- Duplicate for seamless infinite loop -->
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3v5M03C34w-zrQa1_sxl5a3Oop2BUPl__w1QHefCJ7ciS3UynTuzFicExw6p9S_YJqn27QmBm5wLD-YF8X18VlTS3lIEJa1BSn3IWMvvL7-J1mVZXvA5btelt5f0PtJdjjHRmO4_RTNKnmw-PvjpWvVJ09f3R1-5BZxRiWnc6yx5zF8pZ5gVPaY8NGcDI132HR3cVIQyZle9bW7kUPWBDnWk-_1RPPVvQ0XxNW7BOs3qQ_laHKrPWwG1P0jYeeQZW" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="a8ce4ca673060be5===../../images/hero_pv_inverter_detail.jpg">
+                </div>
+              </div>
+
+              <!-- Track 3: Moving Up Fast (Desktop & Tablet) -->
+              <div class="hidden md:flex track-roll-up-fast flex-col gap-3 pb-3">
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt="Large-scale solar tracking array in morning light" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3v5M03C34w-zrQa1_sxl5a3Oop2BUPl__w1QHefCJ7ciS3UynTuzFicExw6p9S_YJqn27QmBm5wLD-YF8X18VlTS3lIEJa1BSn3IWMvvL7-J1mVZXvA5btelt5f0PtJdjjHRmO4_RTNKnmw-PvjpWvVJ09f3R1-5BZxRiWnc6yx5zF8pZ5gVPaY8NGcDI132HR3cVIQyZle9bW7kUPWBDnWk-_1RPPVvQ0XxNW7BOs3qQ_laHKrPWwG1P0jYeeQZW" alt="Solar inverter and electrical engineering hardware" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="a8ce4ca673060be5===../../images/hero_pv_inverter_detail.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt="Precision residential rooftop solar array" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+                </div>
+                <!-- Duplicate for seamless infinite loop -->
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC3v5M03C34w-zrQa1_sxl5a3Oop2BUPl__w1QHefCJ7ciS3UynTuzFicExw6p9S_YJqn27QmBm5wLD-YF8X18VlTS3lIEJa1BSn3IWMvvL7-J1mVZXvA5btelt5f0PtJdjjHRmO4_RTNKnmw-PvjpWvVJ09f3R1-5BZxRiWnc6yx5zF8pZ5gVPaY8NGcDI132HR3cVIQyZle9bW7kUPWBDnWk-_1RPPVvQ0XxNW7BOs3qQ_laHKrPWwG1P0jYeeQZW" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="a8ce4ca673060be5===../../images/hero_pv_inverter_detail.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+                </div>
+              </div>
+
+              <!-- Track 4: Moving Down Slow (Desktop & Tablet, offset) -->
+              <div class="hidden md:flex track-roll-down-slow flex-col gap-3 pb-3 pt-10">
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt="Contemporary building with integrated solar shading" class="w-full aspect-[3/4] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyFnEAeTKJ0XaztnfoC8HmSAtgfwbnQbYvthMiyzquVbWgY9ljNjMAGOU0UEbdDLKoXXpS57sJzWizC_7piAse33-eRJLSLE7CjX5jOgKikT6xZm-jyvNevJiHYYYpIUT4xT1cr3CI_OCWBFQkRDu-4nBCqoVr9_CEbsowljSnQvt6gQkTQKLq1r_fr8-cJPTRDDh4QYrcur-UBHpH85wnb0Qqi5DRnJWDt5UR8NzK_F3OEvTRHHKIC2bd" alt="Solar engineering drafting and technical documentation" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="ccfa69e9b065edf1===../../images/hero_cad_blueprint.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt="Commercial rooftop photovoltaic infrastructure" class="w-full aspect-[4/3] object-cover transition-transform duration-card-hover group-hover:scale-105" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+                </div>
+                <!-- Duplicate for seamless infinite loop -->
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt class="w-full aspect-[3/4] object-cover" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyFnEAeTKJ0XaztnfoC8HmSAtgfwbnQbYvthMiyzquVbWgY9ljNjMAGOU0UEbdDLKoXXpS57sJzWizC_7piAse33-eRJLSLE7CjX5jOgKikT6xZm-jyvNevJiHYYYpIUT4xT1cr3CI_OCWBFQkRDu-4nBCqoVr9_CEbsowljSnQvt6gQkTQKLq1r_fr8-cJPTRDDh4QYrcur-UBHpH85wnb0Qqi5DRnJWDt5UR8NzK_F3OEvTRHHKIC2bd" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="ccfa69e9b065edf1===../../images/hero_cad_blueprint.jpg">
+                </div>
+                <div class="group overflow-hidden rounded-lg bg-surface-card border border-outline-light" aria-hidden="true">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt class="w-full aspect-[4/3] object-cover" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: Brand Introduction — Centered Glass Quote Over Curved Horizontal Solar Scroll -->
+      <section id="about" class="py-section-sm lg:py-section-lg bg-surface border-t border-outline-light overflow-hidden">
+        <!-- Panoramic Curved Horizontal Infinite Image Scroll (Inspired by reference) -->
+        <div class="relative w-full overflow-hidden py-gutter-sm">
+          <!-- Top & Bottom Concave Panoramic Curve Masks matching bg-surface (#F5F5EF) -->
+          <svg class="pointer-events-none absolute top-0 left-0 w-full h-10 md:h-16 z-10 text-surface" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,0 L1440,0 L1440,8 Q720,64 0,8 Z" fill="currentColor"></path>
+          </svg>
+          <svg class="pointer-events-none absolute bottom-0 left-0 w-full h-10 md:h-16 z-10 text-surface" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,64 L1440,64 L1440,56 Q720,0 0,56 Z" fill="currentColor"></path>
+          </svg>
+
+          <!-- Left & Right soft edge fades -->
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-12 md:w-24 bg-gradient-to-r from-surface to-transparent z-10" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-12 md:w-24 bg-gradient-to-l from-surface to-transparent z-10" aria-hidden="true"></div>
+
+          <!-- Centered Frosted Glass Quote Overlay Above the Scroll -->
+          <div class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-page-margin">
+            <div class="max-w-2xl text-center bg-surface-card/80 backdrop-blur-md shadow-sm border border-soft-white/70 rounded-xl px-gutter-xl py-gutter-xl md:px-gutter-2xl md:py-gutter-2xl reveal-on-scroll">
+              <p class="font-headline text-title-lg md:text-headline-md text-on-surface-card text-balance">
+                &#34;From the first drawing to the final engineering document, precision matters.&#34;
+              </p>
+            </div>
+          </div>
+
+          <div id="curved-horizontal-track" class="flex items-center gap-gutter-md will-change-transform w-max">
+            <!-- Set 1 -->
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP77wvSxp5IvlJy2Haz9nQWuPWo6QWcrF_SwjA2VoF5XAF-D5HqpiXULthKzrvFJy1jI8JJjXazJXIx8aR8VYHzmGMN3OTzDc7hePUHiv45gE31Fs09JzhEnzut51CMZPF5Vokk46tNLaOgrYJdsoM4CI9FxhiwtClwJ58cFyJLje3PWOX1wK9bsmyOvMGrEsUovdp-0Kbgllons0mnIt8U6ZbPpqLSRGQhm52Cx1mUXEWUwME3CWV9-ZWOoIFOYoJMrHD" alt="Large-scale commercial solar power installation at dawn" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="c04381362fca9e0d===../../images/intro_solar_infrastructure.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt="Modern residential rooftop photovoltaic installation" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+            </div>
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfO-NJAjdmFbUSVCWTRCni2cuv0QLWjh7cX9TP38Tv_0RhAp4TGMz1lY5SFRmEQR4x4MTwJQjO1cz6h7VnPIdzzLknrZjkJ-n2ypGb5ndL3f7j_oCXGuzMhj8YpupI12VMm6XROhVG5VNnGl0or69opE8T0_uovoZzAeTJs7avWxLx2CG00iDmo3bdPGpS7z6x3fapu90RdJI2mhSF3j4YMC_Fhcsd1Jn3R9SAhtuER3X95i1MBSYZb516ntLg-JJ8" alt="Utility-scale single-axis solar tracker field" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="6e0156fed71d8c55===../../images/service_pvsyst_modeling.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt="Commercial flat-roof solar array" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+            </div>
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt="Industrial solar farm with bifacial PV modules" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt="Architectural solar canopy and louver shading" class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+            </div>
+
+            <!-- Set 2 (Duplicate for seamless infinite horizontal loop) -->
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBP77wvSxp5IvlJy2Haz9nQWuPWo6QWcrF_SwjA2VoF5XAF-D5HqpiXULthKzrvFJy1jI8JJjXazJXIx8aR8VYHzmGMN3OTzDc7hePUHiv45gE31Fs09JzhEnzut51CMZPF5Vokk46tNLaOgrYJdsoM4CI9FxhiwtClwJ58cFyJLje3PWOX1wK9bsmyOvMGrEsUovdp-0Kbgllons0mnIt8U6ZbPpqLSRGQhm52Cx1mUXEWUwME3CWV9-ZWOoIFOYoJMrHD" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="c04381362fca9e0d===../../images/intro_solar_infrastructure.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt9ago_UYMli6GaTMDG_woLiFMCbaVrR0AbzxG40nV3VmxlL_Z-zr9XlAjPWqOWK-BF3FTbjoJt-sXC5x5eyIyAGELumOJr4FmiXoTA6gJ2YUXbRPpyxE5IXfHUwOe8WoeS43AiUje4Awg_QS1cniMu7lqj4tHVhCOP3iK5uJ3w_yNsXPs6VZDaZbyeLAcadDG5VcfsDtwuafla66pWLJGPrsEAHYt_REIi_48TzygZIgy-hRmUkszXFeEpjh5puTJYg" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="6e1160d5c6384b1f===../../images/hero_residential_rooftop.jpg">
+            </div>
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfO-NJAjdmFbUSVCWTRCni2cuv0QLWjh7cX9TP38Tv_0RhAp4TGMz1lY5SFRmEQR4x4MTwJQjO1cz6h7VnPIdzzLknrZjkJ-n2ypGb5ndL3f7j_oCXGuzMhj8YpupI12VMm6XROhVG5VNnGl0or69opE8T0_uovoZzAeTJs7avWxLx2CG00iDmo3bdPGpS7z6x3fapu90RdJI2mhSF3j4YMC_Fhcsd1Jn3R9SAhtuER3X95i1MBSYZb516ntLg-JJ8" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="6e0156fed71d8c55===../../images/service_pvsyst_modeling.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+            </div>
+            <div class="shrink-0 w-64 md:w-80 lg:w-96 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrArhB9HrHjEY02YB0yf1uGAv7Isb3Pi4nrKxniZ5MI2g17Mox_SMotMyREajGhfBp_QuH9jJHeOYWYj9HZ5kMjpQb5JO-xSDLk16PZS8rAqUWSzNLy5FcUEPkQAVTiGx5V3ORiAPYIy010AI9RlJLiVCEQngjDCgIbtHCaPezM7Mvc8GF0lprnVAS7f6DKOPehKktJmvBT648AVNIQrz96fXzpL4ndgxb4ostDShYXL_V6DXl9oGgNpjpOz_frA" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="9fdc9a23608fd04f===../../images/hero_industrial_farm.jpg">
+            </div>
+            <div class="shrink-0 w-56 md:w-72 lg:w-80 overflow-hidden rounded-xl border border-outline-light bg-surface-card" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4aOCyV0sTs7tyEcIRF0nnnLeidb1MJk8MkL0IDBxynGAhiRIx_yfRNO_bdX2Bh2DOThiYHdQNf6oRU0WKq-iMJGS0ugbYvodwxn8Np57T1NPYSLbxFrjKk3jstGvG3wr3j6yg9x0GAmYTkY0pwdBZXZHipnCng6Gor9KamC6SwbakzH-TGvcpSME745IWUrpDKIL5VoyMEm90xt6Gu-KIT2nfc6LYHYErA8-ahD6FczmSCKqJbyHSPfmq31Kjzw" alt class="w-full h-72 md:h-96 object-cover" data-stitch-original-src="797165cad1483a0f===../../images/hero_architectural_pv.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: Comprehensive Solar Solutions (Sticky Screen-Fitted Scroll Showcase) -->
+      <section id="services" class="relative bg-surface border-t border-outline-light lg:h-[260vh]">
+        <div class="relative lg:sticky lg:top-0 lg:h-screen lg:flex lg:flex-col lg:justify-center py-section-sm lg:py-gutter-lg lg:pt-20 overflow-hidden">
+          <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-accent/20 blur-3xl" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute bottom-12 -left-24 w-96 h-96 rounded-full bg-deep-green/10 blur-3xl" aria-hidden="true"></div>
+          <div class="relative w-full max-w-7xl mx-auto px-page-margin">
+            <!-- Section Header (Kept intact) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-end mb-gutter-lg reveal-on-scroll">
+              <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-text-secondary">Our Services</span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                  Comprehensive Solar Solutions.
+                </h2>
+              </div>
+              <div class="lg:col-span-5">
+                <p class="font-body text-body-md text-text-secondary max-w-prose text-pretty">
+                  From residential rooftops to massive industrial arrays, we provide the technical backbone for your solar installations.
+                </p>
+              </div>
+            </div>
+
+            <!-- Compact 2-Column Interactive Layout: Left Cards + Right Rounded Image Showcase -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+            <!-- Left Column: 4 Smaller Cards (Highlight 1 by 1 on scroll or interaction) -->
+            <div class="lg:col-span-5 flex flex-col gap-3" id="services-card-list">
+
+              <!-- Service Card 01 -->
+              <article data-service-index="0" data-component-id="card-service-compact" data-component-type="card" data-component-variant="interactive" tabindex="0" class="service-compact-card is-active group cursor-pointer rounded-xl bg-surface-dark/95 text-on-surface-dark border border-accent/60 p-4 md:p-5 backdrop-blur-md shadow-md transition-[transform,background-color,border-color,color,opacity] duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="service-num font-display text-title-md text-accent tabular-nums">01</span>
+                    <h3 class="font-headline text-title-lg text-on-surface-dark">PV Permit Sets</h3>
+                  </div>
+                  <span class="service-tag font-label text-label-sm uppercase text-accent">AHJ Ready</span>
+                </div>
+                <p class="service-desc font-body text-body-sm text-text-secondary-dark mb-3">
+                  High-quality residential and commercial permit sets tailored to local AHJ requirements.
+                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <a href="#contact" data-service-select="PV Permit Sets" class="service-btn inline-flex items-center gap-1.5 rounded-full bg-accent text-on-accent px-3.5 py-1.5 font-label text-label-sm transition-[transform,background-color,color] duration-state-change hover:bg-soft-white hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <span>Request Permit Engineering</span>
+                    <span class="material-symbols-outlined text-body-sm transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Service Card 02 -->
+              <article data-service-index="1" data-component-id="card-service-compact" data-component-type="card" data-component-variant="interactive" tabindex="0" class="service-compact-card group cursor-pointer rounded-xl bg-surface-card/75 text-on-surface-card border border-outline-light p-4 md:p-5 backdrop-blur-md shadow-sm transition-[transform,background-color,border-color,color,opacity] duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="service-num font-display text-title-md text-primary tabular-nums">02</span>
+                    <h3 class="font-headline text-title-lg text-on-surface-card">CAD Design &amp; Drafting</h3>
+                  </div>
+                  <span class="service-tag font-label text-label-sm uppercase text-text-secondary">AutoCAD Precision</span>
+                </div>
+                <p class="service-desc font-body text-body-sm text-text-secondary mb-3">
+                  Precise AutoCAD drafting for all types of solar photovoltaic systems.
+                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <a href="#contact" data-service-select="CAD Design &amp; Drafting" class="service-btn inline-flex items-center gap-1.5 rounded-full bg-surface-subtle text-on-surface-subtle px-3.5 py-1.5 font-label text-label-sm transition-[transform,background-color,color] duration-state-change hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span>Discuss CAD Scope</span>
+                    <span class="material-symbols-outlined text-body-sm transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Service Card 03 -->
+              <article data-service-index="2" data-component-id="card-service-compact" data-component-type="card" data-component-variant="interactive" tabindex="0" class="service-compact-card group cursor-pointer rounded-xl bg-surface-card/75 text-on-surface-card border border-outline-light p-4 md:p-5 backdrop-blur-md shadow-sm transition-[transform,background-color,border-color,color,opacity] duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="service-num font-display text-title-md text-primary tabular-nums">03</span>
+                    <h3 class="font-headline text-title-lg text-on-surface-card">PE Structural &amp; Electrical Stamping</h3>
+                  </div>
+                  <span class="service-tag font-label text-label-sm uppercase text-text-secondary">PE Certification</span>
+                </div>
+                <p class="service-desc font-body text-body-sm text-text-secondary mb-3">
+                  Professional engineering certification across most US states.
+                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <a href="#contact" data-service-select="PE Structural &amp; Electrical Stamping" class="service-btn inline-flex items-center gap-1.5 rounded-full bg-surface-subtle text-on-surface-subtle px-3.5 py-1.5 font-label text-label-sm transition-[transform,background-color,color] duration-state-change hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span>Verify State Coverage</span>
+                    <span class="material-symbols-outlined text-body-sm transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Service Card 04 -->
+              <article data-service-index="3" data-component-id="card-service-compact" data-component-type="card" data-component-variant="interactive" tabindex="0" class="service-compact-card group cursor-pointer rounded-xl bg-surface-card/75 text-on-surface-card border border-outline-light p-4 md:p-5 backdrop-blur-md shadow-sm transition-[transform,background-color,border-color,color,opacity] duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="service-num font-display text-title-md text-primary tabular-nums">04</span>
+                    <h3 class="font-headline text-title-lg text-on-surface-card">PVSyst &amp; Energy Modeling</h3>
+                  </div>
+                  <span class="service-tag font-label text-label-sm uppercase text-text-secondary">Bankable Yield</span>
+                </div>
+                <p class="service-desc font-body text-body-sm text-text-secondary mb-3">
+                  Advanced energy production modeling for bankable projects.
+                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <a href="#contact" data-service-select="PVSyst &amp; Energy Modeling" class="service-btn inline-flex items-center gap-1.5 rounded-full bg-surface-subtle text-on-surface-subtle px-3.5 py-1.5 font-label text-label-sm transition-[transform,background-color,color] duration-state-change hover:bg-primary hover:text-on-primary hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span>Request Energy Modeling</span>
+                    <span class="material-symbols-outlined text-body-sm transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- Right Column: Rounded Image Showcase (Synced with Active Card) -->
+            <div class="lg:col-span-7">
+              <div class="relative w-full h-80 md:h-[460px] lg:h-[480px] rounded-xl overflow-hidden border border-outline-light bg-surface-card/70 backdrop-blur-md shadow-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxuciyacwCdUY6D1pDUBzo_gA95DTHYFE0lihCw8sAQ38822dq7XuSmVT0cMHkdCZkV8GVA8CvG2hfwXN8_2sHcjYR-Rz9NuYVKxuN5SlGzMFC3sEc0tWKG2_FwalRp_bnNhWd_zZM8DLVnE_zylKGcJcu-TyqMkjVancEWzeektoGmGaKAjHqv1i5bQJkbBBk6Uhf_bof8zbfZirj1KTX12dfHZ2Ifi8zosh7DCTZHDEEGJSXu9LlNXjmROk" alt="Aerial architectural view of residential and commercial rooftop solar layout" data-service-image="0" class="service-showcase-img absolute inset-0 w-full h-full object-cover rounded-xl transition-[opacity,transform] duration-surface-enter ease-surface-enter opacity-100 scale-100" data-stitch-original-src="da0e34dc0794905d===../../images/service_permit_sets.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnfatRzC5sOckeFIWW7oxnt9dkqAU43k-appNpL8yoZZJTMtY_wcQjtpmWaf4l8IATZHdvr_sgr71EXEPc6XImC0BsqLM98OwvDJ7FnvMbWhhYve2uUAYC6Um5tYVN3PMZh9I-A9E-C2HjvBpjPuBAjljmUqB16tNmkern6FoasBcDO2jkhm1OY2MplBuCIq-3brF0YaC4u100QQrTWnG7UtJSnNapvqrYDNQepqNaJNFzkBB5vsFnudzQRzlo" alt="Engineering workstation displaying 3D AutoCAD photovoltaic array modeling" data-service-image="1" class="service-showcase-img absolute inset-0 w-full h-full object-cover rounded-xl transition-[opacity,transform] duration-surface-enter ease-surface-enter opacity-0 scale-105 pointer-events-none" data-stitch-original-src="1bff15967095afc9===../../images/service_cad_drafting.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAth4DMXtvaR6qc8Ex3RyjnKSb3A6hsvlAHTKqoeKdgHZtwSOqYk16Ykf1TLWIy9jpdGs0aCTkuCy9LWXePlJiEpjn_glB6mrvm1dnT6ZTJ2mpfbwv_FooYUwZVlmnZ_Hz0uSO3sFewXszBiSHO9M5LV_iuxqdd-joTSlIrT5IIYCaVT5FjLtPDKcHU6bgg7Q369mTyl44FKUzxkRGt5uz7XUG--SB8MhCNBBoMDg1k20TWSTarqF8BaZ8n2Wc" alt="Structural solar engineer inspecting commercial roof framing and mounting hardware" data-service-image="2" class="service-showcase-img absolute inset-0 w-full h-full object-cover rounded-xl transition-[opacity,transform] duration-surface-enter ease-surface-enter opacity-0 scale-105 pointer-events-none" data-stitch-original-src="5021412752d75c9c===../../images/service_pe_stamping.jpg">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfO-NJAjdmFbUSVCWTRCni2cuv0QLWjh7cX9TP38Tv_0RhAp4TGMz1lY5SFRmEQR4x4MTwJQjO1cz6h7VnPIdzzLknrZjkJ-n2ypGb5ndL3f7j_oCXGuzMhj8YpupI12VMm6XROhVG5VNnGl0or69opE8T0_uovoZzAeTJs7avWxLx2CG00iDmo3bdPGpS7z6x3fapu90RdJI2mhSF3j4YMC_Fhcsd1Jn3R9SAhtuER3X95i1MBSYZb516ntLg-JJ8" alt="Panoramic view of a utility-scale single-axis solar tracker field in morning sunlight" data-service-image="3" class="service-showcase-img absolute inset-0 w-full h-full object-cover rounded-xl transition-[opacity,transform] duration-surface-enter ease-surface-enter opacity-0 scale-105 pointer-events-none" data-stitch-original-src="6e0156fed71d8c55===../../images/service_pvsyst_modeling.jpg">
+
+                <!-- Frosted Glass Deliverable Tags Overlay at Bottom of Image -->
+                <div class="absolute inset-x-4 bottom-4 z-10 rounded-xl bg-surface-dark/80 backdrop-blur-md border border-outline-dark/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div id="service-deliverables-tags" class="flex flex-wrap gap-1.5">
+                    <span class="font-label text-label-sm bg-surface-dark-elevated text-on-surface-dark-elevated border border-outline-dark px-2.5 py-1 rounded-full">Site Layout and Elevations</span>
+                    <span class="font-label text-label-sm bg-surface-dark-elevated text-on-surface-dark-elevated border border-outline-dark px-2.5 py-1 rounded-full">Single Line Diagrams (SLD)</span>
+                    <span class="font-label text-label-sm bg-surface-dark-elevated text-on-surface-dark-elevated border border-outline-dark px-2.5 py-1 rounded-full">Placards and Labels</span>
+                    <span class="font-label text-label-sm bg-surface-dark-elevated text-on-surface-dark-elevated border border-outline-dark px-2.5 py-1 rounded-full">Structural Analysis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: Why Epic Solar Era (Sticky Screen-Fitted Right-to-Left Card Scroll) -->
+      <section id="why-epic-solar" class="relative bg-surface-dark text-on-surface-dark lg:h-[260vh]">
+        <div class="relative lg:sticky lg:top-0 lg:h-screen lg:flex lg:items-center py-section-sm lg:py-gutter-lg lg:pt-20 overflow-hidden">
+          <!-- Subtle abstract technical grid line graphic -->
+          <svg class="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-10 text-accent" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M100 0V600M250 0V600M400 0V600M550 0V600M0 150H600M0 300H600M0 450H600" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="400" cy="300" r="140" stroke="currentColor" stroke-width="1"></circle>
+          </svg>
+
+          <div class="relative w-full max-w-7xl mx-auto px-page-margin z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+              <!-- Left Column: Section Heading -->
+              <div class="lg:col-span-4 reveal-on-scroll">
+                <span class="font-label text-label-sm uppercase text-accent block mb-gutter-sm">Why Epic Solar Era</span>
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-dark text-balance">
+                  Precision in Every Detail. Confidence in Every Project.
+                </h2>
+              </div>
+
+              <!-- Right Column: Right-to-Left Horizontal Scroll Track of Larger Image Cards -->
+              <div id="why-cards-viewport" class="lg:col-span-8 lg:overflow-hidden">
+                <div id="why-cards-track" class="flex flex-col lg:flex-row gap-gutter-lg will-change-transform">
+
+                  <!-- Pillar 01 -->
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full lg:w-[380px] lg:shrink-0 flex flex-col justify-between gap-gutter-md rounded-xl bg-surface-dark-elevated/75 text-on-surface-dark-elevated border border-outline-dark p-6 backdrop-blur-md shadow-md">
+                    <div class="w-full h-48 rounded-lg overflow-hidden border border-outline-dark/60">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyFnEAeTKJ0XaztnfoC8HmSAtgfwbnQbYvthMiyzquVbWgY9ljNjMAGOU0UEbdDLKoXXpS57sJzWizC_7piAse33-eRJLSLE7CjX5jOgKikT6xZm-jyvNevJiHYYYpIUT4xT1cr3CI_OCWBFQkRDu-4nBCqoVr9_CEbsowljSnQvt6gQkTQKLq1r_fr8-cJPTRDDh4QYrcur-UBHpH85wnb0Qqi5DRnJWDt5UR8NzK_F3OEvTRHHKIC2bd" alt="Detailed solar CAD blueprint and engineering documentation" class="w-full h-full object-cover" data-stitch-original-src="ccfa69e9b065edf1===../../images/hero_cad_blueprint.jpg">
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">straighten</span>
+                      <span class="font-label text-label-sm text-text-secondary-dark tabular-nums">01</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-lg text-on-surface-dark-elevated" data-design-text-token="title-lg">Engineering Precision</h3>
+                      <p class="font-body text-body-md text-text-secondary-dark" data-design-text-token="body-md">
+                        Detailed technical documentation and carefully developed engineering deliverables.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Pillar 02 -->
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full lg:w-[380px] lg:shrink-0 flex flex-col justify-between gap-gutter-md rounded-xl bg-surface-dark-elevated/75 text-on-surface-dark-elevated border border-outline-dark p-6 backdrop-blur-md shadow-md">
+                    <div class="w-full h-48 rounded-lg overflow-hidden border border-outline-dark/60">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnfatRzC5sOckeFIWW7oxnt9dkqAU43k-appNpL8yoZZJTMtY_wcQjtpmWaf4l8IATZHdvr_sgr71EXEPc6XImC0BsqLM98OwvDJ7FnvMbWhhYve2uUAYC6Um5tYVN3PMZh9I-A9E-C2HjvBpjPuBAjljmUqB16tNmkern6FoasBcDO2jkhm1OY2MplBuCIq-3brF0YaC4u100QQrTWnG7UtJSnNapvqrYDNQepqNaJNFzkBB5vsFnudzQRzlo" alt="Multi-discipline solar engineering CAD workstation" class="w-full h-full object-cover" data-stitch-original-src="1bff15967095afc9===../../images/service_cad_drafting.jpg">
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">layers</span>
+                      <span class="font-label text-label-sm text-text-secondary-dark tabular-nums">02</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-lg text-on-surface-dark-elevated" data-design-text-token="title-lg">Comprehensive Expertise</h3>
+                      <p class="font-body text-body-md text-text-secondary-dark" data-design-text-token="body-md">
+                        Multiple solar engineering disciplines under one service offering.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Pillar 03 -->
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full lg:w-[380px] lg:shrink-0 flex flex-col justify-between gap-gutter-md rounded-xl bg-surface-dark-elevated/75 text-on-surface-dark-elevated border border-outline-dark p-6 backdrop-blur-md shadow-md">
+                    <div class="w-full h-48 rounded-lg overflow-hidden border border-outline-dark/60">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6ooi52BbIuwUxZ4hHjBiSenJndoH0PQkhoYk2YIZbmCm0VkV_2TQAhxFZjfHrciibIGOipFcvFW2Rt4WM1F0QHkaukaDkcoU-BXevD9HSuNQDawLxfoTd99JR3o9bGmL4sNyv3qxziOnOsM4mq89bw8_bmYwJPulv0U7HmawGD9lGi7DSrnou91b7EEFlZaXgG90g9FHbxAk6iFNTjmrHsLo1UVC9jMgCpBxJK6X7qT6zuTMFKsCMgXv7KCae" alt="Commercial photovoltaic solar array installation" class="w-full h-full object-cover" data-stitch-original-src="5c1ed3a41444a888===../../images/hero_commercial_array.jpg">
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">solar_power</span>
+                      <span class="font-label text-label-sm text-text-secondary-dark tabular-nums">03</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-lg text-on-surface-dark-elevated" data-design-text-token="title-lg">Project-Focused Solutions</h3>
+                      <p class="font-body text-body-md text-text-secondary-dark" data-design-text-token="body-md">
+                        Engineering support for residential, commercial, and industrial photovoltaic projects.
+                      </p>
+                    </div>
+                  </article>
+
+                  <!-- Pillar 04 -->
+                  <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full lg:w-[380px] lg:shrink-0 flex flex-col justify-between gap-gutter-md rounded-xl bg-surface-dark-elevated/75 text-on-surface-dark-elevated border border-outline-dark p-6 backdrop-blur-md shadow-md">
+                    <div class="w-full h-48 rounded-lg overflow-hidden border border-outline-dark/60">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAth4DMXtvaR6qc8Ex3RyjnKSb3A6hsvlAHTKqoeKdgHZtwSOqYk16Ykf1TLWIy9jpdGs0aCTkuCy9LWXePlJiEpjn_glB6mrvm1dnT6ZTJ2mpfbwv_FooYUwZVlmnZ_Hz0uSO3sFewXszBiSHO9M5LV_iuxqdd-joTSlIrT5IIYCaVT5FjLtPDKcHU6bgg7Q369mTyl44FKUzxkRGt5uz7XUG--SB8MhCNBBoMDg1k20TWSTarqF8BaZ8n2Wc" alt="Professional engineer inspecting solar structural and electrical standards" class="w-full h-full object-cover" data-stitch-original-src="5021412752d75c9c===../../images/service_pe_stamping.jpg">
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">verified</span>
+                      <span class="font-label text-label-sm text-text-secondary-dark tabular-nums">04</span>
+                    </div>
+                    <div class="flex flex-col gap-gutter-xs">
+                      <h3 class="font-title text-title-lg text-on-surface-dark-elevated" data-design-text-token="title-lg">Professional Standards</h3>
+                      <p class="font-body text-body-md text-text-secondary-dark" data-design-text-token="body-md">
+                        A commitment to technical quality and applicable professional engineering requirements.
+                      </p>
+                    </div>
+                  </article>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: Our Engineering Process -->
+      <section id="process" class="py-section-sm lg:py-section-lg bg-surface border-b border-outline-light">
+        <div class="max-w-7xl mx-auto px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-gutter-2xl reveal-on-scroll">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm uppercase text-text-secondary">Our Engineering Process</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                From Concept to Solar-Ready.
+              </h2>
+            </div>
+            <div class="lg:col-span-5">
+              <p class="font-body text-body-md text-text-secondary max-w-prose">
+                A structured four-stage workflow designed to keep drawings accurate, schedules predictable, and submittals permit-ready.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Progressing Timeline -->
+          <div class="relative">
+            <!-- Horizontal connecting line on desktop -->
+            <div class="hidden lg:block absolute top-6 left-0 right-0 h-px bg-outline-light" aria-hidden="true">
+              <div id="process-progress-bar" class="h-0.5 bg-primary transition-transform duration-surface-enter origin-left w-1/4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-gutter-lg items-stretch">
+              <!-- Step 01 -->
+              <button type="button" data-process-step="1" data-process-image="../../images/intro_solar_infrastructure.jpg" data-process-alt="Solar infrastructure and site requirements overview" aria-pressed="true" class="process-step-btn text-left h-full flex flex-col gap-gutter-md rounded-xl bg-surface-card/70 border-2 border-primary p-gutter-xl transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary backdrop-blur-md shadow-sm">
+                <div class="flex items-center justify-between w-full">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-on-primary font-display text-title-md tabular-nums">01</span>
+                  <span class="process-step-icon material-symbols-outlined text-primary" aria-hidden="true">assignment</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Project Requirements</h3>
+                <p class="font-body text-body-md text-text-secondary">
+                  Understand project specifications, scope, drawings, and technical requirements.
+                </p>
+              </button>
+
+              <!-- Step 02 -->
+              <button type="button" data-process-step="2" data-process-image="../../images/service_cad_drafting.jpg" data-process-alt="Solar engineering CAD layouts and design workstation" aria-pressed="false" class="process-step-btn text-left h-full flex flex-col gap-gutter-md rounded-xl bg-surface-card/70 border border-outline-light p-gutter-xl transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary backdrop-blur-md shadow-sm">
+                <div class="flex items-center justify-between w-full">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-on-surface-subtle font-display text-title-md tabular-nums">02</span>
+                  <span class="process-step-icon material-symbols-outlined text-text-secondary" aria-hidden="true">design_services</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Engineering &amp; Design</h3>
+                <p class="font-body text-body-md text-text-secondary">
+                  Develop the required layouts, drawings, and engineering documentation.
+                </p>
+              </button>
+
+              <!-- Step 03 -->
+              <button type="button" data-process-step="3" data-process-image="../../images/service_pe_stamping.jpg" data-process-alt="Technical engineering review and PE quality inspection" aria-pressed="false" class="process-step-btn text-left h-full flex flex-col gap-gutter-md rounded-xl bg-surface-card/70 border border-outline-light p-gutter-xl transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary backdrop-blur-md shadow-sm">
+                <div class="flex items-center justify-between w-full">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-on-surface-subtle font-display text-title-md tabular-nums">03</span>
+                  <span class="process-step-icon material-symbols-outlined text-text-secondary" aria-hidden="true">fact_check</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Technical Review</h3>
+                <p class="font-body text-body-md text-text-secondary">
+                  Review deliverables for accuracy and applicable project requirements.
+                </p>
+              </button>
+
+              <!-- Step 04 -->
+              <button type="button" data-process-step="4" data-process-image="../../images/service_permit_sets.jpg" data-process-alt="Finalized permit-ready solar engineering deliverables" aria-pressed="false" class="process-step-btn text-left h-full flex flex-col gap-gutter-md rounded-xl bg-surface-card/70 border border-outline-light p-gutter-xl transition-colors duration-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary backdrop-blur-md shadow-sm">
+                <div class="flex items-center justify-between w-full">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-on-surface-subtle font-display text-title-md tabular-nums">04</span>
+                  <span class="process-step-icon material-symbols-outlined text-text-secondary" aria-hidden="true">task_alt</span>
+                </div>
+                <h3 class="font-title text-title-lg text-on-surface">Project Delivery</h3>
+                <p class="font-body text-body-md text-text-secondary">
+                  Deliver the finalized engineering documents and reports.
+                </p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Cursor Image Preview for Process Cards -->
+        <div id="process-cursor-preview" aria-hidden="true" class="fixed top-0 left-0 z-50 pointer-events-none">
+          <div id="process-cursor-card" class="relative w-56 h-36 rounded-xl overflow-hidden border-2 border-primary bg-surface-card shadow-lg opacity-0 scale-90 transition-[opacity,transform] duration-state-change ease-state-change">
+            <img data-cursor-step="1" src="https://lh3.googleusercontent.com/aida/ALJJyrBP77wvSxp5IvlJy2Haz9nQWuPWo6QWcrF_SwjA2VoF5XAF-D5HqpiXULthKzrvFJy1jI8JJjXazJXIx8aR8VYHzmGMN3OTzDc7hePUHiv45gE31Fs09JzhEnzut51CMZPF5Vokk46tNLaOgrYJdsoM4CI9FxhiwtClwJ58cFyJLje3PWOX1wK9bsmyOvMGrEsUovdp-0Kbgllons0mnIt8U6ZbPpqLSRGQhm52Cx1mUXEWUwME3CWV9-ZWOoIFOYoJMrHD" alt="Solar infrastructure and site requirements overview" class="process-cursor-img absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-state-change" data-stitch-original-src="c04381362fca9e0d===../../images/intro_solar_infrastructure.jpg">
+            <img data-cursor-step="2" src="https://lh3.googleusercontent.com/aida/ALJJyrCnfatRzC5sOckeFIWW7oxnt9dkqAU43k-appNpL8yoZZJTMtY_wcQjtpmWaf4l8IATZHdvr_sgr71EXEPc6XImC0BsqLM98OwvDJ7FnvMbWhhYve2uUAYC6Um5tYVN3PMZh9I-A9E-C2HjvBpjPuBAjljmUqB16tNmkern6FoasBcDO2jkhm1OY2MplBuCIq-3brF0YaC4u100QQrTWnG7UtJSnNapvqrYDNQepqNaJNFzkBB5vsFnudzQRzlo" alt="Solar engineering CAD layouts and design workstation" class="process-cursor-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-state-change" data-stitch-original-src="1bff15967095afc9===../../images/service_cad_drafting.jpg">
+            <img data-cursor-step="3" src="https://lh3.googleusercontent.com/aida/ALJJyrAth4DMXtvaR6qc8Ex3RyjnKSb3A6hsvlAHTKqoeKdgHZtwSOqYk16Ykf1TLWIy9jpdGs0aCTkuCy9LWXePlJiEpjn_glB6mrvm1dnT6ZTJ2mpfbwv_FooYUwZVlmnZ_Hz0uSO3sFewXszBiSHO9M5LV_iuxqdd-joTSlIrT5IIYCaVT5FjLtPDKcHU6bgg7Q369mTyl44FKUzxkRGt5uz7XUG--SB8MhCNBBoMDg1k20TWSTarqF8BaZ8n2Wc" alt="Technical engineering review and PE quality inspection" class="process-cursor-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-state-change" data-stitch-original-src="5021412752d75c9c===../../images/service_pe_stamping.jpg">
+            <img data-cursor-step="4" src="https://lh3.googleusercontent.com/aida/ALJJyrBxuciyacwCdUY6D1pDUBzo_gA95DTHYFE0lihCw8sAQ38822dq7XuSmVT0cMHkdCZkV8GVA8CvG2hfwXN8_2sHcjYR-Rz9NuYVKxuN5SlGzMFC3sEc0tWKG2_FwalRp_bnNhWd_zZM8DLVnE_zylKGcJcu-TyqMkjVancEWzeektoGmGaKAjHqv1i5bQJkbBBk6Uhf_bof8zbfZirj1KTX12dfHZ2Ifi8zosh7DCTZHDEEGJSXu9LlNXjmROk" alt="Finalized permit-ready solar engineering deliverables" class="process-cursor-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-state-change" data-stitch-original-src="da0e34dc0794905d===../../images/service_permit_sets.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: Project Inquiry CTA -->
+      <section id="contact" class="py-section-sm lg:py-section-lg bg-surface-dark text-on-surface-dark">
+        <div class="max-w-7xl mx-auto px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+
+            <!-- Left Column: Closing Headline & Direct CTAs -->
+            <div class="lg:col-span-5 flex flex-col gap-gutter-lg reveal-on-scroll">
+              <span class="font-label text-label-sm uppercase text-accent">Project Inquiry</span>
+              <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface-dark text-balance">
+                Have a Solar Project in Mind?
+              </h2>
+              <p class="font-body text-body-lg text-text-secondary-dark max-w-prose text-pretty">
+                Let&#39;s bring your next photovoltaic project closer to reality with precise, dependable engineering support.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <button id="focus-inquiry-btn" data-component-id="button-primary-accent" data-component-type="button" data-component-variant="primary" type="button" class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent text-on-accent px-6 py-3.5 transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Start Your Project</span>
+                  <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="#footer-contact" data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-outline-dark text-on-surface-dark bg-transparent px-6 py-3.5 transition-colors duration-state-change ease-state-change hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Talk to Our Team</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Accessible Project Inquiry Form -->
+            <div class="lg:col-span-7 bg-surface-dark-elevated border border-outline-dark rounded-xl p-gutter-xl reveal-on-scroll">
+              <form id="project-inquiry-form" novalidate class="flex flex-col gap-gutter-lg">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <!-- Full Name -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="font-label text-label-lg text-on-surface-dark" data-design-text-token="label-lg">Full Name *</span>
+                    <input id="inquiry-name" name="fullName" type="text" required autocomplete="name" placeholder="Jordan Rivera" class="w-full rounded-md bg-surface-dark border border-outline-dark text-on-surface-dark placeholder:text-text-secondary-dark px-4 py-3 font-body text-body-md transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                    <span id="error-name" role="alert" hidden class="font-body text-body-sm text-error-dark">Please enter your full name.</span>
+                  </label>
+
+                  <!-- Business / Company Name -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="font-label text-label-lg text-on-surface-dark" data-design-text-token="label-lg">Business / Company Name</span>
+                    <input id="inquiry-company" name="company" type="text" autocomplete="organization" placeholder="SunGrid EPC Partners" class="w-full rounded-md bg-surface-dark border border-outline-dark text-on-surface-dark placeholder:text-text-secondary-dark px-4 py-3 font-body text-body-md transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <!-- Email Address -->
+                  <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+                    <span class="font-label text-label-lg text-on-surface-dark" data-design-text-token="label-lg">Email Address *</span>
+                    <div class="relative flex items-center">
+                      <span class="material-symbols-outlined absolute left-4 text-text-secondary-dark pointer-events-none" aria-hidden="true">mail</span>
+                      <input id="inquiry-email" name="email" type="email" required inputmode="email" autocomplete="email" placeholder="jordan@sungridepc.com" class="w-full rounded-md bg-surface-dark border border-outline-dark text-on-surface-dark placeholder:text-text-secondary-dark pl-11 pr-4 py-3 font-body text-body-md transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                    </div>
+                    <span id="error-email" role="alert" hidden class="font-body text-body-sm text-error-dark">Please provide a valid email address.</span>
+                  </label>
+
+                  <!-- Phone Number -->
+                  <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                    <span class="font-label text-label-lg text-on-surface-dark" data-design-text-token="label-lg">Phone Number</span>
+                    <input id="inquiry-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 014-8920" class="w-full rounded-md bg-surface-dark border border-outline-dark text-on-surface-dark placeholder:text-text-secondary-dark px-4 py-3 font-body text-body-md transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                  </label>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <!-- Project Type (Custom Branded Dropdown) -->
+                  <div class="flex flex-col gap-2">
+                    <span id="label-project-type" class="font-label text-label-lg text-on-surface-dark">Project Type *</span>
+                    <div class="relative custom-dropdown" data-dropdown-target="inquiry-project-type">
+                      <input id="inquiry-project-type" name="projectType" type="hidden" value>
+                      <button type="button" aria-labelledby="label-project-type" aria-haspopup="listbox" aria-expanded="false" class="custom-dropdown-trigger group w-full flex items-center justify-between gap-2 rounded-xl bg-surface-dark/90 backdrop-blur-md border border-outline-dark text-text-secondary-dark px-4 py-3 font-body text-body-md transition-[border-color,background-color,color] duration-state-change hover:border-accent hover:bg-surface-dark-elevated/80 focus-visible:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent">
+                        <span class="custom-dropdown-label truncate">Select project type</span>
+                        <span class="custom-dropdown-chevron material-symbols-outlined text-body-lg text-text-secondary-dark transition-transform duration-state-change group-hover:text-accent" aria-hidden="true">expand_more</span>
+                      </button>
+                      <ul role="listbox" aria-labelledby="label-project-type" hidden class="custom-dropdown-menu absolute left-0 right-0 mt-2 z-40 rounded-xl bg-surface-dark-elevated/95 backdrop-blur-md border border-outline-dark shadow-lg p-1.5 flex flex-col gap-1">
+                        <li role="option" data-value="Residential" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>Residential</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="Commercial" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>Commercial</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="Industrial" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>Industrial</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="Other" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>Other</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <span id="error-project-type" role="alert" hidden class="font-body text-body-sm text-error-dark">Please select a project type.</span>
+                  </div>
+
+                  <!-- Required Services (Custom Branded Dropdown) -->
+                  <div class="flex flex-col gap-2">
+                    <span id="label-service" class="font-label text-label-lg text-on-surface-dark">Required Services *</span>
+                    <div class="relative custom-dropdown" data-dropdown-target="inquiry-service">
+                      <input id="inquiry-service" name="requiredServices" type="hidden" value>
+                      <button type="button" aria-labelledby="label-service" aria-haspopup="listbox" aria-expanded="false" class="custom-dropdown-trigger group w-full flex items-center justify-between gap-2 rounded-xl bg-surface-dark/90 backdrop-blur-md border border-outline-dark text-text-secondary-dark px-4 py-3 font-body text-body-md transition-[border-color,background-color,color] duration-state-change hover:border-accent hover:bg-surface-dark-elevated/80 focus-visible:outline-none focus-visible:border-accent focus-visible:ring-1 focus-visible:ring-accent">
+                        <span class="custom-dropdown-label truncate">Select engineering service</span>
+                        <span class="custom-dropdown-chevron material-symbols-outlined text-body-lg text-text-secondary-dark transition-transform duration-state-change group-hover:text-accent" aria-hidden="true">expand_more</span>
+                      </button>
+                      <ul role="listbox" aria-labelledby="label-service" hidden class="custom-dropdown-menu absolute left-0 right-0 mt-2 z-40 rounded-xl bg-surface-dark-elevated/95 backdrop-blur-md border border-outline-dark shadow-lg p-1.5 flex flex-col gap-1">
+                        <li role="option" data-value="PV Permit Sets" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>PV Permit Sets</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="CAD Design &amp; Drafting" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>CAD Design &amp; Drafting</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="PE Structural &amp; Electrical Stamping" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>PE Structural &amp; Electrical Stamping</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="PVSyst &amp; Energy Modeling" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>PVSyst &amp; Energy Modeling</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                        <li role="option" data-value="Multiple Services" aria-selected="false" tabindex="0" class="custom-dropdown-option rounded-lg px-3.5 py-2.5 font-body text-body-md text-on-surface-dark-elevated cursor-pointer flex items-center justify-between gap-2 transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:bg-accent focus-visible:text-on-accent">
+                          <span>Multiple Services</span>
+                          <span class="custom-dropdown-check material-symbols-outlined text-body-md opacity-0" aria-hidden="true">check</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <span id="error-service" role="alert" hidden class="font-body text-body-sm text-error-dark">Please select the required service.</span>
+                  </div>
+                </div>
+
+                <!-- Project Details -->
+                <label class="flex flex-col gap-2">
+                  <span class="font-label text-label-lg text-on-surface-dark">Project Details *</span>
+                  <textarea id="inquiry-details" name="projectDetails" rows="4" required placeholder="Share system size (kW/MW), location/AHJ jurisdiction, roof or ground-mount type, and target timeline." class="w-full rounded-md bg-surface-dark border border-outline-dark text-on-surface-dark placeholder:text-text-secondary-dark px-4 py-3 font-body text-body-md transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"></textarea>
+                  <span id="error-details" role="alert" hidden class="font-body text-body-sm text-error-dark">Please provide brief project details.</span>
+                </label>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-2">
+                  <button type="submit" data-component-id="button-primary-accent" data-component-type="button" data-component-variant="primary" class="group inline-flex items-center justify-center gap-2 rounded-full bg-accent text-on-accent px-7 py-3.5 transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95">
+                    <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Project Inquiry</span>
+                    <span class="material-symbols-outlined text-body-lg transition-transform duration-state-change group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+                  </button>
+                  <span class="font-body text-body-sm text-text-secondary-dark">Protected by standard form validation.</span>
+                </div>
+
+                <!-- Honest Endpoint Notice (No fake submission-success interaction per PRD) -->
+                <div id="form-status-notice" role="status" hidden class="rounded-md border border-accent bg-surface-dark p-4 text-on-surface-dark font-body text-body-sm">
+                  All fields validated. Connect this form to your production CRM or email endpoint to transmit inquiries live.
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 08: Footer -->
+    <footer id="footer-contact" class="bg-surface-dark text-on-surface-dark border-t border-outline-dark pt-section-sm pb-gutter-xl">
+      <div class="max-w-7xl mx-auto px-page-margin">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-gutter-2xl border-b border-outline-dark">
+
+          <!-- Brand Summary Column -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md justify-between">
+            <p class="font-body text-body-md text-text-secondary-dark max-w-xs">
+              Solar engineering services for residential, commercial, and industrial photovoltaic projects.
+            </p>
+            <p class="font-label text-label-sm uppercase text-accent pt-2">
+              Engineering a brighter energy era.
+            </p>
+          </div>
+
+          <!-- Navigation -->
+          <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-text-secondary-dark mb-1">Navigation</h3>
+            <a href="#home" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">Home</a>
+            <a href="#about" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">About</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">Services</a>
+            <a href="#process" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">Our Process</a>
+            <a href="#contact" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">Contact</a>
+          </div>
+
+          <!-- Services -->
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-text-secondary-dark mb-1">Services</h3>
+            <a href="#services" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">PV Permit Sets</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">CAD Design &amp; Drafting</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">PE Stamping</a>
+            <a href="#services" class="font-body text-body-sm text-on-surface-dark hover:text-accent transition-colors">PVSyst &amp; Energy Modeling</a>
+          </div>
+
+          <!-- Contact Placeholders (Per PRD Section 11) -->
+          <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-label text-label-sm uppercase text-text-secondary-dark mb-1">Contact</h3>
+            <span class="font-body text-body-sm text-text-secondary-dark">[Verified Email Placeholder]</span>
+            <span class="font-body text-body-sm text-text-secondary-dark">[Verified Phone Placeholder]</span>
+            <span class="font-body text-body-sm text-text-secondary-dark">[Verified Office Address Placeholder]</span>
+          </div>
+
+        </div>
+
+        <!-- Screen-Fitted Oversized Brand Logo (ASCII Numbers -> EPIC SOLAR ERA) -->
+        <div class="py-gutter-2xl border-b border-outline-dark">
+          <a href="#home" id="footer-brand-logo" class="group block w-full text-on-surface-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md" aria-label="Epic Solar Era Home">
+            <svg viewBox="0 0 1200 140" class="w-full h-auto" role="img" aria-label="EPIC SOLAR ERA">
+              <rect x="8" y="20" width="100" height="100" rx="22" stroke="currentColor" stroke-width="6" fill="none"></rect>
+              <path d="M33 95L58 45L83 95H33Z" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" fill="none"></path>
+              <circle cx="58" cy="70" r="8" fill="#C5F36A"></circle>
+              <text id="footer-ascii-wordmark" x="142" y="106" font-family="&#39;Space Grotesk&#39;, sans-serif" font-size="108" font-weight="700" letter-spacing="-2" fill="currentColor">EPIC SOLAR ERA</text>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <p class="font-body text-body-sm text-text-secondary-dark">
+            © <span id="current-year">2026</span> Epic Solar Era. All rights reserved.
+          </p>
+          <div class="flex items-center gap-gutter-lg">
+            <a href="#contact" class="font-body text-body-sm text-text-secondary-dark hover:text-on-surface-dark transition-colors">Privacy Policy</a>
+            <a href="#contact" class="font-body text-body-sm text-text-secondary-dark hover:text-on-surface-dark transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Brand 0-to-100 Preloader
+      var preloader = document.getElementById('brand-preloader');
+      var preloaderPercent = document.getElementById('preloader-percent');
+      var preloaderBar = document.getElementById('preloader-bar');
+      var preloaderStatus = document.getElementById('preloader-status');
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (preloader) {
+        if (prefersReducedMotion) {
+          preloader.setAttribute('hidden', '');
+        } else {
+          var startTime = null;
+          var duration = 750;
+
+          function stepPreloader(ts) {
+            if (!startTime) startTime = ts;
+            var elapsed = ts - startTime;
+            var rawProgress = Math.min(1, elapsed / duration);
+            // Ease-out cubic for natural deceleration near 100
+            var eased = 1 - Math.pow(1 - rawProgress, 3);
+            var pct = Math.round(eased * 100);
+
+            if (preloaderPercent) {
+              preloaderPercent.textContent = pct < 10 ? '0' + pct : String(pct);
+            }
+            if (preloaderBar) {
+              preloaderBar.style.transform = 'scaleX(' + eased.toFixed(3) + ')';
+            }
+            if (preloaderStatus) {
+              if (pct < 40) {
+                preloaderStatus.textContent = 'Initializing';
+              } else if (pct < 90) {
+                preloaderStatus.textContent = 'Calibrating PV Systems';
+              } else {
+                preloaderStatus.textContent = 'Solar-Ready';
+              }
+            }
+
+            if (rawProgress < 1) {
+              window.requestAnimationFrame(stepPreloader);
+            } else {
+              window.setTimeout(function () {
+                preloader.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+                window.setTimeout(function () {
+                  preloader.setAttribute('hidden', '');
+                }, 350);
+              }, 60);
+            }
+          }
+
+          window.requestAnimationFrame(stepPreloader);
+        }
+      }
+
+      // Dynamic copyright year
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Mobile navigation toggle
+      var menuToggle = document.getElementById('mobile-menu-toggle');
+      var mobileDrawer = document.getElementById('mobile-nav-drawer');
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = !mobileDrawer.hasAttribute('hidden');
+          if (isOpen) {
+            mobileDrawer.setAttribute('hidden', '');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          } else {
+            mobileDrawer.removeAttribute('hidden');
+            menuToggle.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        var mobileLinks = mobileDrawer.querySelectorAll('.mobile-nav-link');
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.setAttribute('hidden', '');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Active navigation section highlight
+      var navLinks = document.querySelectorAll('[data-nav-section]');
+      var sectionIds = ['home', 'about', 'services', 'process', 'contact'];
+      var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var activeId = entry.target.id;
+              navLinks.forEach(function (link) {
+                if (link.getAttribute('data-nav-section') === activeId) {
+                  link.setAttribute('aria-current', 'true');
+                } else {
+                  link.removeAttribute('aria-current');
+                }
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+
+        sections.forEach(function (sec) { navObserver.observe(sec); });
+      }
+
+      // Interactive Process Step Timeline (Hover-to-Highlight + Cursor Image Preview)
+      var stepButtons = document.querySelectorAll('.process-step-btn');
+      var progressBar = document.getElementById('process-progress-bar');
+      var cursorPreview = document.getElementById('process-cursor-preview');
+      var cursorCard = document.getElementById('process-cursor-card');
+      var cursorImgs = document.querySelectorAll('.process-cursor-img');
+
+      function positionCursorPreview(e) {
+        if (!cursorPreview) return;
+        var vw = window.innerWidth || 1280;
+        var vh = window.innerHeight || 800;
+        var x = Math.max(12, Math.min(vw - 240, e.clientX + 20));
+        var y = Math.max(12, Math.min(vh - 160, e.clientY - 72));
+        cursorPreview.style.left = x + 'px';
+        cursorPreview.style.top = y + 'px';
+      }
+
+      function activateProcessStep(btn) {
+        var step = Number(btn.getAttribute('data-process-step')) || 1;
+        stepButtons.forEach(function (b) {
+          var badge = b.querySelector('span.rounded-full');
+          var icon = b.querySelector('.process-step-icon');
+          if (b === btn) {
+            b.setAttribute('aria-pressed', 'true');
+            b.classList.remove('border', 'border-outline-light');
+            b.classList.add('border-2', 'border-primary');
+            if (badge) {
+              badge.classList.remove('bg-surface-subtle', 'text-on-surface-subtle');
+              badge.classList.add('bg-primary', 'text-on-primary');
+            }
+            if (icon) {
+              icon.classList.remove('text-text-secondary');
+              icon.classList.add('text-primary');
+            }
+          } else {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('border-2', 'border-primary');
+            b.classList.add('border', 'border-outline-light');
+            if (badge) {
+              badge.classList.remove('bg-primary', 'text-on-primary');
+              badge.classList.add('bg-surface-subtle', 'text-on-surface-subtle');
+            }
+            if (icon) {
+              icon.classList.remove('text-primary');
+              icon.classList.add('text-text-secondary');
+            }
+          }
+        });
+        if (progressBar) {
+          progressBar.style.transform = 'scaleX(' + step + ')';
+        }
+        cursorImgs.forEach(function (img) {
+          if (Number(img.getAttribute('data-cursor-step')) === step) {
+            img.classList.remove('opacity-0');
+            img.classList.add('opacity-100');
+          } else {
+            img.classList.remove('opacity-100');
+            img.classList.add('opacity-0');
+          }
+        });
+      }
+
+      stepButtons.forEach(function (btn) {
+        btn.addEventListener('mouseenter', function (e) {
+          activateProcessStep(btn);
+          positionCursorPreview(e);
+          if (cursorCard) {
+            cursorCard.classList.remove('opacity-0', 'scale-90');
+            cursorCard.classList.add('opacity-100', 'scale-100');
+          }
+        });
+
+        btn.addEventListener('mousemove', function (e) {
+          positionCursorPreview(e);
+        });
+
+        btn.addEventListener('mouseleave', function () {
+          if (cursorCard) {
+            cursorCard.classList.remove('opacity-100', 'scale-100');
+            cursorCard.classList.add('opacity-0', 'scale-90');
+          }
+        });
+
+        btn.addEventListener('focus', function () {
+          activateProcessStep(btn);
+        });
+
+        btn.addEventListener('click', function () {
+          activateProcessStep(btn);
+        });
+      });
+
+      // Custom Branded Dropdowns (Project Type & Required Services)
+      var customDropdowns = document.querySelectorAll('.custom-dropdown');
+
+      function closeAllDropdowns(exceptDropdown) {
+        customDropdowns.forEach(function (dd) {
+          if (dd === exceptDropdown) return;
+          var trig = dd.querySelector('.custom-dropdown-trigger');
+          var menu = dd.querySelector('.custom-dropdown-menu');
+          var chev = dd.querySelector('.custom-dropdown-chevron');
+          if (menu) menu.setAttribute('hidden', '');
+          if (trig) trig.setAttribute('aria-expanded', 'false');
+          if (chev) chev.classList.remove('rotate-180');
+        });
+      }
+
+      function setCustomDropdownValue(inputId, val) {
+        var hiddenInput = document.getElementById(inputId);
+        if (!hiddenInput) return;
+        var dd = hiddenInput.closest('.custom-dropdown');
+        if (!dd) return;
+        var trig = dd.querySelector('.custom-dropdown-trigger');
+        var label = dd.querySelector('.custom-dropdown-label');
+        var options = dd.querySelectorAll('.custom-dropdown-option');
+
+        hiddenInput.value = val;
+        if (label) {
+          label.textContent = val;
+        }
+        if (trig) {
+          trig.classList.remove('text-text-secondary-dark');
+          trig.classList.add('text-on-surface-dark');
+        }
+        options.forEach(function (opt) {
+          var check = opt.querySelector('.custom-dropdown-check');
+          if (opt.getAttribute('data-value') === val) {
+            opt.setAttribute('aria-selected', 'true');
+            opt.classList.add('bg-surface-dark/60', 'text-accent');
+            if (check) check.classList.remove('opacity-0');
+          } else {
+            opt.setAttribute('aria-selected', 'false');
+            opt.classList.remove('bg-surface-dark/60', 'text-accent');
+            if (check) check.classList.add('opacity-0');
+          }
+        });
+      }
+
+      customDropdowns.forEach(function (dd) {
+        var trig = dd.querySelector('.custom-dropdown-trigger');
+        var menu = dd.querySelector('.custom-dropdown-menu');
+        var chev = dd.querySelector('.custom-dropdown-chevron');
+        var targetId = dd.getAttribute('data-dropdown-target');
+        var options = dd.querySelectorAll('.custom-dropdown-option');
+
+        if (trig && menu) {
+          trig.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var isOpen = !menu.hasAttribute('hidden');
+            closeAllDropdowns(dd);
+            if (isOpen) {
+              menu.setAttribute('hidden', '');
+              trig.setAttribute('aria-expanded', 'false');
+              if (chev) chev.classList.remove('rotate-180');
+            } else {
+              menu.removeAttribute('hidden');
+              trig.setAttribute('aria-expanded', 'true');
+              if (chev) chev.classList.add('rotate-180');
+            }
+          });
+        }
+
+        options.forEach(function (opt) {
+          function selectOption() {
+            var val = opt.getAttribute('data-value');
+            if (targetId && val) {
+              setCustomDropdownValue(targetId, val);
+            }
+            closeAllDropdowns();
+            if (trig) trig.focus();
+          }
+
+          opt.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectOption();
+          });
+
+          opt.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              selectOption();
+            }
+          });
+        });
+      });
+
+      document.addEventListener('click', function () {
+        closeAllDropdowns();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeAllDropdowns();
+        }
+      });
+
+      // Pre-select service when clicking a service card CTA
+      var serviceLinks = document.querySelectorAll('[data-service-select]');
+      serviceLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var val = link.getAttribute('data-service-select');
+          if (val) {
+            setCustomDropdownValue('inquiry-service', val);
+          }
+        });
+      });
+
+      // Focus inquiry form from CTA
+      var focusBtn = document.getElementById('focus-inquiry-btn');
+      var nameInput = document.getElementById('inquiry-name');
+      if (focusBtn && nameInput) {
+        focusBtn.addEventListener('click', function () {
+          nameInput.focus();
+        });
+      }
+
+      // Client-side form validation (honest endpoint notice, no fake success)
+      var form = document.getElementById('project-inquiry-form');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var valid = true;
+
+          var checks = [
+            { input: document.getElementById('inquiry-name'), err: document.getElementById('error-name'), test: function (v) { return v.trim().length > 1; } },
+            { input: document.getElementById('inquiry-email'), err: document.getElementById('error-email'), test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
+            { input: document.getElementById('inquiry-project-type'), err: document.getElementById('error-project-type'), test: function (v) { return v !== ''; } },
+            { input: document.getElementById('inquiry-service'), err: document.getElementById('error-service'), test: function (v) { return v !== ''; } },
+            { input: document.getElementById('inquiry-details'), err: document.getElementById('error-details'), test: function (v) { return v.trim().length > 5; } }
+          ];
+
+          checks.forEach(function (item) {
+            if (!item.input || !item.err) return;
+            if (!item.test(item.input.value)) {
+              valid = false;
+              item.err.removeAttribute('hidden');
+              item.input.setAttribute('aria-invalid', 'true');
+            } else {
+              item.err.setAttribute('hidden', '');
+              item.input.removeAttribute('aria-invalid');
+            }
+          });
+
+          var notice = document.getElementById('form-status-notice');
+          if (notice) {
+            if (valid) {
+              notice.removeAttribute('hidden');
+            } else {
+              notice.setAttribute('hidden', '');
+            }
+          }
+        });
+      }
+
+      // Curved Horizontal Infinite Scroll + Mouse Scroll Velocity
+      var curvedTrack = document.getElementById('curved-horizontal-track');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (curvedTrack && !prefersReduced) {
+        var posX = 0;
+        var scrollBoost = 0;
+        var lastScrollY = window.scrollY || 0;
+
+        window.addEventListener('scroll', function () {
+          var currentY = window.scrollY || 0;
+          var deltaY = currentY - lastScrollY;
+          lastScrollY = currentY;
+          scrollBoost = Math.max(-4, Math.min(4, scrollBoost + deltaY * 0.04));
+        }, { passive: true });
+
+        curvedTrack.addEventListener('wheel', function (e) {
+          var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          scrollBoost = Math.max(-4, Math.min(4, scrollBoost + delta * 0.03));
+        }, { passive: true });
+
+        function animateHorizontalTrack() {
+          var halfWidth = curvedTrack.scrollWidth / 2;
+          if (halfWidth > 0) {
+            posX -= 0.45 + scrollBoost;
+            scrollBoost *= 0.90;
+            if (Math.abs(scrollBoost) < 0.01) scrollBoost = 0;
+            if (posX <= -halfWidth) {
+              posX += halfWidth;
+            } else if (posX > 0) {
+              posX -= halfWidth;
+            }
+            curvedTrack.style.transform = 'translate3d(' + posX.toFixed(2) + 'px, 0, 0)';
+          }
+          window.requestAnimationFrame(animateHorizontalTrack);
+        }
+        window.requestAnimationFrame(animateHorizontalTrack);
+      }
+
+      // Interactive & Scroll-Driven Services Showcase (#services)
+      var servicesSection = document.getElementById('services');
+      var serviceCards = document.querySelectorAll('.service-compact-card');
+      var serviceImages = document.querySelectorAll('.service-showcase-img');
+      var deliverablesContainer = document.getElementById('service-deliverables-tags');
+
+      var serviceDeliverables = [
+        ['Site Layout and Elevations', 'Single Line Diagrams (SLD)', 'Placards and Labels', 'Structural Analysis'],
+        ['2D and 3D Modeling', 'System Layout Optimization', 'Electrical Design', 'As-Built Drawings'],
+        ['Structural P.E. Stamping', 'Electrical P.E. Stamping', 'Roof Integrity Reports', 'Wet Stamping Available'],
+        ['Shading Analysis', 'Production Reports', 'Performance Ratios', 'Financial ROI Modeling']
+      ];
+
+      var activeServiceIdx = 0;
+      var manualServiceLockUntil = 0;
+
+      function setActiveService(idx) {
+        if (idx < 0 || idx >= serviceCards.length) return;
+        activeServiceIdx = idx;
+
+        serviceCards.forEach(function (card, i) {
+          var isActive = i === idx;
+          var numEl = card.querySelector('.service-num');
+          var titleEl = card.querySelector('h3');
+          var tagEl = card.querySelector('.service-tag');
+          var descEl = card.querySelector('.service-desc');
+          var btnEl = card.querySelector('.service-btn');
+
+          if (isActive) {
+            card.classList.add('is-active', 'bg-surface-dark/95', 'text-on-surface-dark', 'border-accent/60', 'shadow-md');
+            card.classList.remove('bg-surface-card/75', 'text-on-surface-card', 'border-outline-light', 'shadow-sm', 'hover:border-primary');
+            if (numEl) {
+              numEl.classList.add('text-accent');
+              numEl.classList.remove('text-primary');
+            }
+            if (titleEl) {
+              titleEl.classList.add('text-on-surface-dark');
+              titleEl.classList.remove('text-on-surface-card');
+            }
+            if (tagEl) {
+              tagEl.classList.add('text-accent');
+              tagEl.classList.remove('text-text-secondary');
+            }
+            if (descEl) {
+              descEl.classList.add('text-text-secondary-dark');
+              descEl.classList.remove('text-text-secondary');
+            }
+            if (btnEl) {
+              btnEl.classList.add('bg-accent', 'text-on-accent', 'hover:bg-soft-white', 'focus-visible:ring-accent');
+              btnEl.classList.remove('bg-surface-subtle', 'text-on-surface-subtle', 'hover:bg-primary', 'hover:text-on-primary', 'focus-visible:ring-primary');
+            }
+          } else {
+            card.classList.remove('is-active', 'bg-surface-dark/95', 'text-on-surface-dark', 'border-accent/60', 'shadow-md');
+            card.classList.add('bg-surface-card/75', 'text-on-surface-card', 'border-outline-light', 'shadow-sm', 'hover:border-primary');
+            if (numEl) {
+              numEl.classList.remove('text-accent');
+              numEl.classList.add('text-primary');
+            }
+            if (titleEl) {
+              titleEl.classList.remove('text-on-surface-dark');
+              titleEl.classList.add('text-on-surface-card');
+            }
+            if (tagEl) {
+              tagEl.classList.remove('text-accent');
+              tagEl.classList.add('text-text-secondary');
+            }
+            if (descEl) {
+              descEl.classList.remove('text-text-secondary-dark');
+              descEl.classList.add('text-text-secondary');
+            }
+            if (btnEl) {
+              btnEl.classList.remove('bg-accent', 'text-on-accent', 'hover:bg-soft-white', 'focus-visible:ring-accent');
+              btnEl.classList.add('bg-surface-subtle', 'text-on-surface-subtle', 'hover:bg-primary', 'hover:text-on-primary', 'focus-visible:ring-primary');
+            }
+          }
+        });
+
+        serviceImages.forEach(function (img, i) {
+          if (i === idx) {
+            img.classList.add('opacity-100', 'scale-100');
+            img.classList.remove('opacity-0', 'scale-105', 'pointer-events-none');
+          } else {
+            img.classList.remove('opacity-100', 'scale-100');
+            img.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+          }
+        });
+
+        if (deliverablesContainer && serviceDeliverables[idx]) {
+          deliverablesContainer.innerHTML = '';
+          serviceDeliverables[idx].forEach(function (label) {
+            var span = document.createElement('span');
+            span.className = 'font-label text-label-sm bg-surface-dark-elevated text-on-surface-dark-elevated border border-outline-dark px-2.5 py-1 rounded-full';
+            span.textContent = label;
+            deliverablesContainer.appendChild(span);
+          });
+        }
+      }
+
+      if (servicesSection && serviceCards.length) {
+        serviceCards.forEach(function (card, idx) {
+          card.addEventListener('click', function () {
+            manualServiceLockUntil = Date.now() + 2000;
+            setActiveService(idx);
+          });
+          card.addEventListener('mouseenter', function () {
+            manualServiceLockUntil = Date.now() + 2000;
+            setActiveService(idx);
+          });
+          card.addEventListener('focus', function () {
+            manualServiceLockUntil = Date.now() + 2000;
+            setActiveService(idx);
+          });
+        });
+
+        window.addEventListener('scroll', function () {
+          if (Date.now() < manualServiceLockUntil) return;
+          var rect = servicesSection.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+
+          // Do not change any cards before the section reaches and fits the screen
+          if (rect.top > 0) {
+            if (activeServiceIdx !== 0) {
+              setActiveService(0);
+            }
+            return;
+          }
+
+          var scrollableSpan = servicesSection.offsetHeight - vh;
+          var progress = 0;
+          if (window.innerWidth >= 1024 && scrollableSpan > 40) {
+            progress = (-rect.top) / scrollableSpan;
+          } else {
+            progress = (-rect.top) / Math.max(1, rect.height * 0.65);
+          }
+
+          if (progress >= 1) {
+            var lastIdx = serviceCards.length - 1;
+            if (activeServiceIdx !== lastIdx) {
+              setActiveService(lastIdx);
+            }
+            return;
+          }
+
+          var clamped = Math.max(0, Math.min(0.9999, progress));
+          var targetIdx = Math.floor(clamped * serviceCards.length);
+          if (targetIdx !== activeServiceIdx) {
+            setActiveService(targetIdx);
+          }
+        }, { passive: true });
+      }
+
+      // Sticky Right-to-Left Card Scroll (#why-epic-solar)
+      var whySection = document.getElementById('why-epic-solar');
+      var whyViewport = document.getElementById('why-cards-viewport');
+      var whyTrack = document.getElementById('why-cards-track');
+
+      function updateWhyCardsScroll() {
+        if (!whySection || !whyViewport || !whyTrack) return;
+        if (window.innerWidth < 1024) {
+          whyTrack.style.transform = '';
+          return;
+        }
+        var rect = whySection.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (rect.top > 0) {
+          whyTrack.style.transform = 'translate3d(0px, 0, 0)';
+          return;
+        }
+        var scrollableSpan = whySection.offsetHeight - vh;
+        if (scrollableSpan <= 40) return;
+        var progress = Math.max(0, Math.min(1, (-rect.top) / scrollableSpan));
+        var maxShift = Math.max(0, whyTrack.scrollWidth - whyViewport.clientWidth);
+        whyTrack.style.transform = 'translate3d(' + (-progress * maxShift).toFixed(2) + 'px, 0, 0)';
+      }
+
+      if (whySection && whyViewport && whyTrack) {
+        window.addEventListener('scroll', updateWhyCardsScroll, { passive: true });
+        window.addEventListener('resize', updateWhyCardsScroll, { passive: true });
+        updateWhyCardsScroll();
+      }
+
+      // Footer Oversized Logo: ASCII Numbers -> EPIC SOLAR ERA Reveal
+      var footerLogo = document.getElementById('footer-brand-logo');
+      var footerWordmark = document.getElementById('footer-ascii-wordmark');
+      var targetBrandText = 'EPIC SOLAR ERA';
+      var asciiFrames = [
+        '6980 73678 379',
+        '7665 82698 265',
+        '0698 07367 837'
+      ];
+      var footerAsciiTimer = null;
+      var footerAsciiInterval = null;
+
+      function playFooterAsciiReveal() {
+        if (!footerWordmark) return;
+        if (footerAsciiTimer) window.clearTimeout(footerAsciiTimer);
+        if (footerAsciiInterval) window.clearInterval(footerAsciiInterval);
+
+        var frameIdx = 0;
+        footerWordmark.textContent = asciiFrames[0];
+        footerWordmark.setAttribute('fill', '#C5F36A');
+
+        footerAsciiInterval = window.setInterval(function () {
+          frameIdx = (frameIdx + 1) % asciiFrames.length;
+          footerWordmark.textContent = asciiFrames[frameIdx];
+        }, 220);
+
+        footerAsciiTimer = window.setTimeout(function () {
+          if (footerAsciiInterval) window.clearInterval(footerAsciiInterval);
+          footerWordmark.textContent = targetBrandText;
+          footerWordmark.setAttribute('fill', 'currentColor');
+        }, 1500);
+      }
+
+      if (footerLogo && footerWordmark && 'IntersectionObserver' in window && !prefersReduced) {
+        var footerObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              playFooterAsciiReveal();
+            } else {
+              if (footerAsciiTimer) window.clearTimeout(footerAsciiTimer);
+              if (footerAsciiInterval) window.clearInterval(footerAsciiInterval);
+              footerWordmark.textContent = targetBrandText;
+              footerWordmark.setAttribute('fill', 'currentColor');
+            }
+          });
+        }, { threshold: 0.25 });
+
+        footerObserver.observe(footerLogo);
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

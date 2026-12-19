@@ -1,0 +1,6 @@
+{
+  "name": "Epic Solar Era",
+  "description": "Solar engineering solutions, PV permit sets, CAD design and drafting, PE stamping, and PVSyst energy modeling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
