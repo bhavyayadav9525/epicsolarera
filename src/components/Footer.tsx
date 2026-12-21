@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
-import { CONTACT_INFO } from '../data/siteData';
+import { CONTACT_INFO, SERVICES } from '../data/siteData';
 import { BRAND_LOGO_SRC } from './BrandMark';
 
 interface FooterProps {
@@ -38,16 +38,16 @@ export function Footer({ onSelectService }: FooterProps) {
         id="footer-contact"
         className="border-t border-outline-dark bg-surface-dark pb-gutter-xl pt-section-sm text-on-surface-dark"
       >
-        <div className="mx-auto max-w-7xl px-page-margin">
+        <div className="mx-auto max-w-7xl px-4 sm:px-page-margin">
           <div className="grid grid-cols-1 gap-gutter-xl border-b border-outline-dark pb-gutter-2xl md:grid-cols-2 lg:grid-cols-12">
             {/* Brand Summary Column */}
             <div className="flex flex-col justify-between gap-gutter-md lg:col-span-4">
               <p className="max-w-xs font-body text-body-md text-text-secondary-dark">
-                Solar engineering services for residential, commercial, and industrial photovoltaic
-                projects.
+                Precision-driven PV design, permit documentation and engineering support for solar
+                installers, EPCs and renewable energy professionals.
               </p>
               <p className="pt-2 font-label text-label-sm uppercase text-accent">
-                Engineering a brighter energy era.
+                Engineered clarity. Solar momentum.
               </p>
             </div>
 
@@ -63,28 +63,34 @@ export function Footer({ onSelectService }: FooterProps) {
                 Home
               </a>
               <a
-                href="#about"
-                className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
-              >
-                About
-              </a>
-              <a
                 href="#services"
                 className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
               >
                 Services
               </a>
               <a
+                href="#plan-sets"
+                className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
+              >
+                Plan Sets
+              </a>
+              <a
                 href="#process"
                 className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
               >
-                Our Process
+                Process
+              </a>
+              <a
+                href="#faq"
+                className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
+              >
+                FAQ
               </a>
               <a
                 href="#contact"
                 className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
               >
-                Contact
+                Submit Project
               </a>
             </div>
 
@@ -93,19 +99,14 @@ export function Footer({ onSelectService }: FooterProps) {
               <h3 className="mb-1 font-label text-label-sm uppercase text-text-secondary-dark">
                 Services
               </h3>
-              {[
-                { label: 'PV Permit Sets', value: 'PV Permit Sets' },
-                { label: 'CAD Design & Drafting', value: 'CAD Design & Drafting' },
-                { label: 'PE Stamping', value: 'PE Structural & Electrical Stamping' },
-                { label: 'PVSyst & Energy Modeling', value: 'PVSyst & Energy Modeling' },
-              ].map((item) => (
+              {SERVICES.map((service) => (
                 <a
-                  key={item.value}
+                  key={service.id}
                   href="#contact"
-                  onClick={() => onSelectService(item.value)}
+                  onClick={() => onSelectService(service.title)}
                   className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
                 >
-                  {item.label}
+                  {service.shortTitle}
                 </a>
               ))}
             </div>
@@ -118,7 +119,7 @@ export function Footer({ onSelectService }: FooterProps) {
               <div className="flex items-center gap-2">
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent"
+                  className="break-all font-body text-body-sm text-on-surface-dark transition-colors hover:text-accent sm:break-normal"
                 >
                   {CONTACT_INFO.email}
                 </a>
@@ -144,8 +145,8 @@ export function Footer({ onSelectService }: FooterProps) {
             </div>
           </div>
 
-          {/* Screen-Fitted Oversized Official Brand Logo */}
-          <div className="border-b border-outline-dark py-gutter-2xl">
+          {/* Screen-Fitted Oversized Official Brand Logo (no background box) */}
+          <div className="border-b border-outline-dark py-gutter-xl sm:py-gutter-2xl">
             <a
               href="#home"
               className="group flex w-full items-center justify-center rounded-md py-2 transition-transform duration-state-change hover:scale-[1.005] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:py-4"
@@ -154,31 +155,38 @@ export function Footer({ onSelectService }: FooterProps) {
               <img
                 src={BRAND_LOGO_SRC}
                 alt="Epic Solar Era"
-                className="h-auto w-full max-w-5xl object-contain"
+                className="h-auto w-full max-w-full object-contain sm:max-w-2xl lg:max-w-5xl"
               />
             </a>
           </div>
 
-          {/* Bottom Bar */}
-          <div className="flex flex-col items-start justify-between gap-gutter-md pt-gutter-lg sm:flex-row sm:items-center">
+          {/* Compliance Note & Bottom Bar */}
+          <div className="flex flex-col gap-4 pt-gutter-lg">
             <p className="font-body text-body-sm text-text-secondary-dark">
-              © {new Date().getFullYear()} Epic Solar Era. All rights reserved.
+              Professional engineering review and stamping are coordinated only through
+              appropriately licensed professionals in applicable jurisdictions. Epic Solar Era does
+              not guarantee permit or utility approval.
             </p>
-            <div className="flex items-center gap-gutter-lg">
-              <button
-                type="button"
-                onClick={() => setLegalModal('privacy')}
-                className="cursor-pointer font-body text-body-sm text-text-secondary-dark transition-colors hover:text-on-surface-dark"
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => setLegalModal('terms')}
-                className="cursor-pointer font-body text-body-sm text-text-secondary-dark transition-colors hover:text-on-surface-dark"
-              >
-                Terms of Service
-              </button>
+            <div className="flex flex-col items-start justify-between gap-gutter-md sm:flex-row sm:items-center">
+              <p className="font-body text-body-sm text-text-secondary-dark">
+                © {new Date().getFullYear()} Epic Solar Era. All rights reserved.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-gutter-lg gap-y-2">
+                <button
+                  type="button"
+                  onClick={() => setLegalModal('privacy')}
+                  className="cursor-pointer font-body text-body-sm text-text-secondary-dark transition-colors hover:text-on-surface-dark"
+                >
+                  Privacy Policy
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLegalModal('terms')}
+                  className="cursor-pointer font-body text-body-sm text-text-secondary-dark transition-colors hover:text-on-surface-dark"
+                >
+                  Terms of Service
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -190,11 +198,11 @@ export function Footer({ onSelectService }: FooterProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-surface-dark/80 p-page-margin backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-surface-dark/80 p-4 backdrop-blur-sm sm:p-page-margin"
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="w-full max-w-lg rounded-xl border border-outline-dark bg-surface-dark-elevated p-gutter-xl text-on-surface-dark shadow-lg"
+            className="w-full max-w-lg rounded-xl border border-outline-dark bg-surface-dark-elevated p-5 text-on-surface-dark shadow-lg sm:p-gutter-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between gap-4 border-b border-outline-dark pb-3">
@@ -215,6 +223,8 @@ export function Footer({ onSelectService }: FooterProps) {
                 <p>
                   Project inquiries submitted through this site are stored locally in your browser
                   so you can review, copy, download, or send your engineering brief directly.
+                  Selected reference files remain on your device until you attach them to your
+                  email.
                 </p>
                 <p>
                   We do not sell, rent, or share project specifications, contact information, or
@@ -224,13 +234,14 @@ export function Footer({ onSelectService }: FooterProps) {
             ) : (
               <div className="space-y-3 font-body text-body-sm text-text-secondary-dark">
                 <p>
-                  All PV permit sets, CAD drawings, PE structural and electrical stamps, and PVSyst
-                  energy yield reports are scoped per individual project engagement and applicable
+                  All PV permit plan sets, CAD drawings, roof reports, and PE engineering
+                  coordination services are scoped per individual project engagement and applicable
                   local AHJ codes.
                 </p>
                 <p>
-                  Submitting an inquiry brief initiates a scoping conversation and does not
-                  constitute a stamped engineering deliverable or binding service contract.
+                  No engineering stamp is issued without review by an appropriately licensed
+                  professional in the relevant jurisdiction, and permit approval is subject to the
+                  applicable authority having jurisdiction.
                 </p>
               </div>
             )}

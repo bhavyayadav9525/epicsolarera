@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
   ArrowRight,
   Check,
@@ -6,11 +6,17 @@ import {
   Download,
   History,
   Mail,
+  Paperclip,
   Trash2,
   X,
 } from 'lucide-react';
 import { CONTACT_INFO, PROJECT_TYPES, SERVICE_OPTIONS } from '../data/siteData';
 import { CustomSelect } from './CustomSelect';
+
+export interface AttachedFileMeta {
+  name: string;
+  sizeLabel: string;
+}
 
 export interface SavedInquiry {
   referenceId: string;
@@ -19,12 +25,14 @@ export interface SavedInquiry {
   company: string;
   email: string;
   phone: string;
+  location: string;
   projectType: string;
   requiredServices: string;
   projectDetails: string;
+  attachedFiles: AttachedFileMeta[];
 }
 
-const STORAGE_KEY = 'epic_solar_era_inquiries_v1';
+const STORAGE_KEY = 'epic_solar_era_inquiries_v2';
 
 interface ContactSectionProps {
   selectedService: string;
@@ -37,6 +45,12 @@ interface FormErrors {
   projectType?: string;
   requiredServices?: string;
   projectDetails?: string;
+}
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function loadSavedInquiries(): SavedInquiry[] {
@@ -58,13 +72,16 @@ function formatReferenceId(): string {
 
 export function ContactSection({ selectedService, onServiceChange }: ContactSectionProps) {
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [fullName, setFullName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [location, setLocation] = useState('');
   const [projectType, setProjectType] = useState('');
   const [projectDetails, setProjectDetails] = useState('');
+  const [attachedFiles, setAttachedFiles] = useState<AttachedFileMeta[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
 
   const [latestReceipt, setLatestReceipt] = useState<SavedInquiry | null>(null);
@@ -81,6 +98,24 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       // Ignore storage quota errors
     }
   }, [savedInquiries]);
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    const metas: AttachedFileMeta[] = Array.from(files).map((f) => ({
+      name: f.name,
+      sizeLabel: formatBytes(f.size),
+    }));
+    setAttachedFiles((prev) => {
+      const existingNames = new Set(prev.map((item) => item.name));
+      return [...prev, ...metas.filter((m) => !existingNames.has(m.name))];
+    });
+    e.target.value = '';
+  };
+
+  const removeFile = (name: string) => {
+    setAttachedFiles((prev) => prev.filter((item) => item.name !== name));
+  };
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -118,9 +153,11 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       company: company.trim(),
       email: email.trim(),
       phone: phone.trim(),
+      location: location.trim(),
       projectType,
       requiredServices: selectedService,
       projectDetails: projectDetails.trim(),
+      attachedFiles,
     };
 
     setSavedInquiries((prev) => [record, ...prev]);
@@ -129,22 +166,30 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
     setCompany('');
     setEmail('');
     setPhone('');
+    setLocation('');
     setProjectType('');
     setProjectDetails('');
+    setAttachedFiles([]);
     onServiceChange('');
     setErrors({});
   };
 
   const buildBriefText = (item: SavedInquiry) =>
     [
-      `Epic Solar Era — Project Inquiry (${item.referenceId})`,
+      `Epic Solar Era — Project Submission (${item.referenceId})`,
       `Date: ${item.submittedAt}`,
       `Name: ${item.fullName}`,
       item.company ? `Company: ${item.company}` : null,
       `Email: ${item.email}`,
       item.phone ? `Phone: ${item.phone}` : null,
+      item.location ? `Location / AHJ: ${item.location}` : null,
       `Project Type: ${item.projectType}`,
       `Required Service: ${item.requiredServices}`,
+      item.attachedFiles.length > 0
+        ? `Reference Files (attach when emailing): ${item.attachedFiles
+            .map((f) => `${f.name} (${f.sizeLabel})`)
+            .join(', ')}`
+        : null,
       '',
       `Project Details:`,
       item.projectDetails,
@@ -158,7 +203,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       setCopiedId(item.referenceId);
       window.setTimeout(() => setCopiedId(null), 2000);
     } catch {
-      // Fallback ignored
+      // Ignore clipboard fallback
     }
   };
 
@@ -174,7 +219,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
   const buildMailtoHref = (item: SavedInquiry) => {
     const subject = encodeURIComponent(
-      `Solar Engineering Inquiry [${item.referenceId}] — ${item.requiredServices}`
+      `Solar Engineering Brief [${item.referenceId}] — ${item.requiredServices}`
     );
     const body = encodeURIComponent(buildBriefText(item));
     return `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
@@ -192,28 +237,28 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       id="contact"
       className="bg-surface-dark py-section-sm text-on-surface-dark lg:py-section-lg"
     >
-      <div className="mx-auto max-w-7xl px-page-margin">
-        <div className="grid grid-cols-1 items-start gap-gutter-2xl lg:grid-cols-12">
-          {/* Left Column: Closing Headline & Direct CTAs */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-page-margin">
+        <div className="grid grid-cols-1 items-start gap-gutter-xl sm:gap-gutter-2xl lg:grid-cols-12">
+          {/* Left Column */}
           <div className="flex flex-col gap-gutter-lg lg:col-span-5">
             <span className="font-label text-label-sm uppercase text-accent">
-              Project Inquiry
+              Project Submission
             </span>
-            <h2 className="font-display text-display-lg-mobile text-balance text-on-surface-dark md:text-display-lg">
-              Have a Solar Project in Mind?
+            <h2 className="font-display text-[clamp(1.75rem,4.5vw,3rem)] font-bold leading-[1.12] tracking-tight text-balance text-on-surface-dark">
+              Ready to move your next solar project forward?
             </h2>
-            <p className="max-w-prose font-body text-body-lg text-pretty text-text-secondary-dark">
-              Let&apos;s bring your next photovoltaic project closer to reality with precise,
-              dependable engineering support.
+            <p className="max-w-prose font-body text-body-md text-pretty text-text-secondary-dark sm:text-body-lg">
+              Share your project scope, location, and reference drawings. We will review
+              jurisdictional availability and confirm the engineering deliverables required.
             </p>
 
-            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <div className="flex flex-col items-stretch gap-3 pt-gutter-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-gutter-md">
               <button
                 type="button"
                 onClick={() => nameInputRef.current?.focus()}
                 className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95"
               >
-                <span className="font-label text-label-lg">Start Your Project</span>
+                <span className="font-label text-label-lg">Discuss a Project</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
                   aria-hidden="true"
@@ -224,7 +269,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 href="#footer-contact"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-outline-dark bg-transparent px-6 py-3.5 text-on-surface-dark transition-colors duration-state-change ease-state-change hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95"
               >
-                <span className="font-label text-label-lg">Talk to Our Team</span>
+                <span className="font-label text-label-lg">Contact Details</span>
               </a>
             </div>
 
@@ -246,8 +291,8 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
             )}
           </div>
 
-          {/* Right Column: Accessible Project Inquiry Form */}
-          <div className="rounded-xl border border-outline-dark bg-surface-dark-elevated p-gutter-xl lg:col-span-7">
+          {/* Right Column: Project Submission Form */}
+          <div className="rounded-xl border border-outline-dark bg-surface-dark-elevated p-5 sm:p-gutter-xl lg:col-span-7">
             {showHistory ? (
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between border-b border-outline-dark pb-3">
@@ -292,10 +337,16 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                         <p className="mb-2 font-body text-body-sm text-text-secondary-dark">
                           {item.fullName}
                           {item.company ? ` · ${item.company}` : ''} · {item.projectType}
+                          {item.location ? ` · ${item.location}` : ''}
                         </p>
-                        <p className="mb-3 font-body text-body-sm text-on-surface-dark/90">
+                        <p className="mb-2 font-body text-body-sm text-on-surface-dark/90">
                           {item.projectDetails}
                         </p>
+                        {item.attachedFiles.length > 0 && (
+                          <p className="mb-3 font-body text-body-sm text-text-secondary-dark">
+                            Files: {item.attachedFiles.map((f) => f.name).join(', ')}
+                          </p>
+                        )}
                         <div className="flex flex-wrap items-center gap-2">
                           <button
                             type="button"
@@ -338,7 +389,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
             ) : (
               <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-lg">
                 <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-                  {/* Full Name */}
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
                       Full Name *
@@ -368,7 +418,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     )}
                   </label>
 
-                  {/* Business / Company Name */}
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
                       Business / Company Name
@@ -387,7 +436,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 </div>
 
                 <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-                  {/* Email Address */}
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
                       Email Address *
@@ -423,7 +471,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     )}
                   </label>
 
-                  {/* Phone Number */}
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
                       Phone Number
@@ -441,6 +488,21 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     />
                   </label>
                 </div>
+
+                <label className="flex flex-col gap-2">
+                  <span className="font-label text-label-lg text-on-surface-dark">
+                    Project Location / AHJ Jurisdiction
+                  </span>
+                  <input
+                    id="inquiry-location"
+                    name="location"
+                    type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder="City, State or utility / AHJ name"
+                    className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  />
+                </label>
 
                 <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
                   <CustomSelect
@@ -460,7 +522,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
                   <CustomSelect
                     id="inquiry-service"
-                    label="Required Services *"
+                    label="Required Service *"
                     placeholder="Select engineering service"
                     options={SERVICE_OPTIONS}
                     value={selectedService}
@@ -474,7 +536,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                   />
                 </div>
 
-                {/* Project Details */}
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-on-surface-dark">
                     Project Details *
@@ -491,7 +552,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                         setErrors((p) => ({ ...p, projectDetails: undefined }));
                       }
                     }}
-                    placeholder="Share system size (kW/MW), location/AHJ jurisdiction, roof or ground-mount type, and target timeline."
+                    placeholder="Share system size (kW/MW), module & inverter specs, roof or mounting type, and target schedule."
                     aria-invalid={errors.projectDetails ? 'true' : undefined}
                     className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
                       errors.projectDetails ? 'border-error-dark' : 'border-outline-dark'
@@ -504,19 +565,68 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                   )}
                 </label>
 
+                {/* Reference Files Selector */}
+                <div className="flex flex-col gap-2">
+                  <span className="font-label text-label-lg text-on-surface-dark">
+                    Reference Drawings or Site Files (Optional)
+                  </span>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg,.zip"
+                    onChange={handleFileChange}
+                    className="sr-only"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-outline-dark bg-surface-dark/60 px-4 py-3 font-body text-body-sm text-text-secondary-dark transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <Paperclip className="h-4 w-4" aria-hidden="true" />
+                    <span>List reference files (PDF, DWG, DXF, images)</span>
+                  </button>
+                  {attachedFiles.length > 0 && (
+                    <ul className="mt-1 space-y-1.5">
+                      {attachedFiles.map((file) => (
+                        <li
+                          key={file.name}
+                          className="flex items-center justify-between gap-2 rounded-md border border-outline-dark bg-surface-dark px-3 py-1.5 font-body text-body-sm text-on-surface-dark"
+                        >
+                          <span className="truncate">
+                            {file.name}{' '}
+                            <span className="text-text-secondary-dark">({file.sizeLabel})</span>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeFile(file.name)}
+                            aria-label={`Remove ${file.name}`}
+                            className="cursor-pointer text-text-secondary-dark hover:text-error-dark"
+                          >
+                            <X className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <span className="font-body text-body-sm text-text-secondary-dark">
+                    Files remain on your device until you attach them to your email draft.
+                  </span>
+                </div>
+
                 <div className="flex flex-col justify-between gap-gutter-md pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95"
+                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 sm:w-auto"
                   >
-                    <span className="font-label text-label-lg">Submit Project Inquiry</span>
+                    <span className="font-label text-label-lg">Submit Project Details</span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </button>
                   <span className="font-body text-body-sm text-text-secondary-dark">
-                    Saved locally in your browser with instant brief export.
+                    Briefs are saved locally with instant email &amp; JSON export.
                   </span>
                 </div>
 
@@ -532,12 +642,12 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                           Brief Prepared · {latestReceipt.referenceId}
                         </p>
                         <p className="mt-1 font-body text-body-sm text-text-secondary-dark">
-                          Your inquiry for{' '}
+                          Your brief for{' '}
                           <span className="text-on-surface-dark">
                             {latestReceipt.requiredServices}
                           </span>{' '}
-                          has been validated and saved locally. Send it directly via email or
-                          download the brief JSON.
+                          is saved locally. Open the email draft, copy the summary, or download
+                          JSON.
                         </p>
                       </div>
                       <button

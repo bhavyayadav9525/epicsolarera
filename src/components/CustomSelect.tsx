@@ -72,7 +72,7 @@ export function CustomSelect({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? errorId : undefined}
           onClick={() => setOpen((prev) => !prev)}
-          className={`group flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl border bg-surface-dark/90 px-4 py-3 font-body text-body-md backdrop-blur-md transition-[border-color,background-color,color] duration-state-change hover:border-accent hover:bg-surface-dark-elevated/80 focus-visible:border-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
+          className={`group flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md leading-6 transition-[border-color,background-color,color] duration-state-change hover:border-accent hover:bg-surface-dark-elevated/80 focus-visible:border-accent focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent ${
             error ? 'border-error-dark' : 'border-outline-dark'
           } ${value ? 'text-on-surface-dark' : 'text-text-secondary-dark'}`}
         >

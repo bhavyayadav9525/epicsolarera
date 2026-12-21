@@ -4,10 +4,10 @@ import { BrandMark } from './BrandMark';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About', href: '#about' },
   { id: 'services', label: 'Services', href: '#services' },
-  { id: 'process', label: 'Our Process', href: '#process' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'plan-sets', label: 'Plan Sets', href: '#plan-sets' },
+  { id: 'process', label: 'Process', href: '#process' },
+  { id: 'faq', label: 'FAQ', href: '#faq' },
 ];
 
 export function Header() {
@@ -46,8 +46,8 @@ export function Header() {
   }, []);
 
   return (
-    <header className="pointer-events-none sticky top-4 z-40 w-full px-page-margin pt-4">
-      <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-8 rounded-full border border-outline-light/80 bg-surface/85 px-gutter-lg py-2.5 shadow-md backdrop-blur-md">
+    <header className="pointer-events-none sticky top-2 z-40 w-full px-3 pt-2 sm:top-4 sm:px-page-margin sm:pt-4">
+      <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-outline-light/80 bg-surface/90 px-4 py-2 shadow-md backdrop-blur-md sm:gap-4 sm:px-gutter-lg sm:py-2.5 xl:gap-8">
         {/* Zone 1: Brand logo */}
         <a
           href="#home"
@@ -55,11 +55,11 @@ export function Header() {
           className="inline-flex shrink-0 items-center rounded-full px-1 py-0.5 transition-transform duration-state-change hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Epic Solar Era Home"
         >
-          <BrandMark surface="light" className="h-8 w-auto md:h-9" />
+          <BrandMark surface="light" className="h-7 w-auto max-w-[148px] sm:h-8 sm:max-w-none md:h-9" />
         </a>
 
         {/* Zone 2: Desktop Navigation Links */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-gutter-xs lg:flex">
+        <nav aria-label="Primary Navigation" className="hidden items-center gap-0.5 lg:flex xl:gap-gutter-xs">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -67,7 +67,7 @@ export function Header() {
                 key={item.id}
                 href={item.href}
                 aria-current={isActive ? 'true' : undefined}
-                className="nav-link shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="nav-link shrink-0 whitespace-nowrap rounded-full px-3 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle/80 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary xl:px-4"
               >
                 {item.label}
               </a>
@@ -76,12 +76,12 @@ export function Header() {
         </nav>
 
         {/* Zone 3: Primary CTA + Mobile Toggle */}
-        <div className="flex shrink-0 items-center gap-gutter-sm">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-gutter-sm">
           <a
             href="#contact"
-            className="nav-cta-btn group hidden shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm hover:bg-accent hover:text-on-accent hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
+            className="nav-cta-btn group hidden shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-on-primary shadow-sm hover:bg-accent hover:text-on-accent hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex md:px-5"
           >
-            <span className="font-label text-label-lg">Start a Project</span>
+            <span className="font-label text-label-lg">Discuss a Project</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
               aria-hidden="true"
@@ -109,9 +109,10 @@ export function Header() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="pointer-events-auto mx-auto mt-2 max-w-6xl rounded-xl border border-outline-light bg-surface/95 px-gutter-lg py-gutter-lg shadow-md backdrop-blur-md lg:hidden"
+          data-lenis-prevent
+          className="pointer-events-auto mx-auto mt-2 max-h-[calc(100vh-5.5rem)] max-w-6xl overflow-y-auto rounded-xl border border-outline-light bg-surface/95 px-gutter-md py-gutter-md shadow-md backdrop-blur-md sm:px-gutter-lg sm:py-gutter-lg lg:hidden"
         >
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-gutter-xs">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -129,7 +130,7 @@ export function Header() {
               onClick={() => setMobileOpen(false)}
               className="nav-cta-btn group mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-label text-label-lg text-on-primary hover:bg-accent hover:text-on-accent"
             >
-              <span>Start a Project</span>
+              <span>Discuss a Project</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
                 aria-hidden="true"

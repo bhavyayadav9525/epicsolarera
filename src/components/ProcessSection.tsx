@@ -1,19 +1,21 @@
 import { useState, type MouseEvent } from 'react';
-import { CheckCircle2, ClipboardList, FileCheck2, PenTool } from 'lucide-react';
+import { CheckCircle2, Compass, PenTool, Search, ShieldCheck } from 'lucide-react';
 import { PROCESS_STEPS, type ProcessStep } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 
 function StepIcon({ icon, active }: { icon: ProcessStep['icon']; active: boolean }) {
-  const cls = `h-6 w-6 transition-colors duration-state-change ${
+  const cls = `h-5 w-5 transition-colors duration-state-change ${
     active ? 'text-primary' : 'text-text-secondary'
   }`;
   switch (icon) {
-    case 'clipboard':
-      return <ClipboardList className={cls} aria-hidden="true" />;
+    case 'search':
+      return <Search className={cls} aria-hidden="true" />;
+    case 'compass':
+      return <Compass className={cls} aria-hidden="true" />;
     case 'pen':
       return <PenTool className={cls} aria-hidden="true" />;
-    case 'file-check':
-      return <FileCheck2 className={cls} aria-hidden="true" />;
+    case 'shield-check':
+      return <ShieldCheck className={cls} aria-hidden="true" />;
     case 'check-circle':
       return <CheckCircle2 className={cls} aria-hidden="true" />;
   }
@@ -37,38 +39,37 @@ export function ProcessSection() {
       id="process"
       className="border-b border-outline-light bg-surface py-section-sm lg:py-section-lg"
     >
-      <div className="mx-auto max-w-7xl px-page-margin">
-        <div className="mb-gutter-2xl grid grid-cols-1 items-end gap-gutter-lg lg:grid-cols-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-page-margin">
+        <div className="mb-gutter-xl grid grid-cols-1 items-end gap-gutter-lg sm:mb-gutter-2xl lg:grid-cols-12">
           <div className="flex flex-col gap-gutter-sm lg:col-span-7">
             <span className="font-label text-label-sm uppercase text-text-secondary">
-              Our Engineering Process
+              Five-Stage Workflow
             </span>
-            <h2 className="font-display text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
-              From Concept to Solar-Ready.
+            <h2 className="font-display text-[clamp(1.75rem,4.5vw,3rem)] font-bold leading-[1.12] tracking-tight text-balance text-on-surface">
+              A defined process from discovery to delivery.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="max-w-prose font-body text-body-md text-text-secondary">
-              A structured four-stage workflow designed to keep drawings accurate, schedules
-              predictable, and submittals permit-ready.
+              Structured discovery, planning, CAD execution, QA review, and organized final
+              delivery—built to fit smoothly alongside your team.
             </p>
           </div>
         </div>
 
-        {/* Interactive Progressing Timeline */}
+        {/* Interactive Progressing Timeline (Horizontal on desktop, vertical on mobile) */}
         <div className="relative">
-          {/* Horizontal connecting line on desktop */}
           <div
-            className="absolute left-0 right-0 top-6 hidden h-px bg-outline-light lg:block"
+            className="absolute left-0 right-0 top-[44px] hidden h-px bg-outline-light lg:block"
             aria-hidden="true"
           >
             <div
-              className="h-0.5 w-1/4 origin-left bg-primary transition-transform duration-surface-enter ease-surface-enter"
+              className="h-0.5 w-1/5 origin-left bg-primary transition-transform duration-surface-enter ease-surface-enter"
               style={{ transform: `scaleX(${activeStep})` }}
             />
           </div>
 
-          <div className="grid grid-cols-1 items-stretch gap-gutter-lg lg:grid-cols-4">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {PROCESS_STEPS.map((item) => {
               const isActive = item.step === activeStep;
               return (
@@ -85,7 +86,9 @@ export function ProcessSection() {
                   onMouseLeave={() => setCursorVisible(false)}
                   onFocus={() => setActiveStep(item.step)}
                   onClick={() => setActiveStep(item.step)}
-                  className={`flex h-full cursor-pointer flex-col gap-gutter-md rounded-xl bg-surface-card/70 p-gutter-xl text-left shadow-sm backdrop-blur-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`relative z-10 flex h-full cursor-pointer flex-col gap-4 rounded-xl bg-surface-card p-5 text-left shadow-sm transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-6 ${
+                    item.step === 5 ? 'sm:col-span-2 lg:col-span-1' : ''
+                  } ${
                     isActive
                       ? 'border-2 border-primary'
                       : 'border border-outline-light hover:border-primary'
@@ -93,7 +96,7 @@ export function ProcessSection() {
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
-                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-title-md tabular-nums transition-colors duration-state-change ${
+                      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-title-md tabular-nums transition-colors duration-state-change ${
                         isActive
                           ? 'bg-primary text-on-primary'
                           : 'bg-surface-subtle text-on-surface-subtle'
@@ -103,8 +106,10 @@ export function ProcessSection() {
                     </span>
                     <StepIcon icon={item.icon} active={isActive} />
                   </div>
-                  <h3 className="font-title text-title-lg text-on-surface">{item.title}</h3>
-                  <p className="font-body text-body-md text-text-secondary">{item.description}</p>
+                  <h3 className="font-title text-title-md xl:text-title-lg text-on-surface">
+                    {item.title}
+                  </h3>
+                  <p className="font-body text-body-sm text-text-secondary">{item.description}</p>
                 </button>
               );
             })}

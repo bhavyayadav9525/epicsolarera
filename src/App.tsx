@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import { AboutSection } from './components/AboutSection';
+import { BlueprintViewerSection } from './components/BlueprintViewerSection';
 import { BrandPreloader } from './components/BrandPreloader';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -67,8 +69,12 @@ export default function App() {
           <HeroSection />
           <AboutSection />
           <ServicesSection onSelectService={setSelectedService} />
+          <BlueprintViewerSection
+            onRequestPermitSet={() => setSelectedService('Solar PV Permit Plan Sets')}
+          />
           <WhySection />
           <ProcessSection />
+          <FaqSection />
           <ContactSection
             selectedService={selectedService}
             onServiceChange={setSelectedService}

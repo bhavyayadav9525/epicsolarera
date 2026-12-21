@@ -61,7 +61,7 @@ export function BrandPreloader() {
       role="status"
       aria-live="polite"
       aria-label="Loading Epic Solar Era"
-      className={`fixed inset-0 z-50 flex flex-col justify-between bg-surface-dark p-gutter-xl text-on-surface-dark transition-[opacity,transform] duration-surface-enter ease-surface-enter md:p-gutter-2xl ${
+      className={`fixed inset-0 z-50 flex flex-col justify-between bg-surface-dark p-5 text-on-surface-dark transition-[opacity,transform] duration-surface-enter ease-surface-enter sm:p-gutter-xl md:p-gutter-2xl ${
         exiting ? 'pointer-events-none -translate-y-4 opacity-0' : 'opacity-100'
       }`}
     >
@@ -82,8 +82,8 @@ export function BrandPreloader() {
       </svg>
 
       {/* Top Brand Lockup */}
-      <div className="relative z-10 flex items-center justify-between gap-4">
-        <BrandMark surface="dark" className="h-8 w-auto md:h-10" />
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <BrandMark surface="dark" className="h-7 w-auto sm:h-8 md:h-10" />
         <span className="font-label text-label-sm text-text-secondary-dark">
           Solar Engineering
         </span>
@@ -92,10 +92,10 @@ export function BrandPreloader() {
       {/* Center 0 to 100 Counter & Progress Bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-2xl flex-col items-center gap-gutter-lg text-center">
         <div className="flex items-baseline gap-2">
-          <span className="font-display text-display-xl tabular-nums text-accent">
+          <span className="font-display text-5xl font-bold leading-none tracking-tight tabular-nums text-accent sm:text-display-xl">
             {percent < 10 ? `0${percent}` : String(percent)}
           </span>
-          <span className="font-display text-headline-md text-on-surface-dark">%</span>
+          <span className="font-display text-2xl text-on-surface-dark sm:text-headline-md">%</span>
         </div>
         <div className="h-1.5 w-full max-w-md overflow-hidden rounded-full bg-outline-dark">
           <div
@@ -103,15 +103,15 @@ export function BrandPreloader() {
             style={{ transform: `scaleX(${eased.toFixed(3)})` }}
           />
         </div>
-        <p className="font-body text-body-md text-text-secondary-dark">
+        <p className="max-w-md font-body text-body-sm text-text-secondary-dark sm:text-body-md">
           Engineering precision meets creative digital experiences.
         </p>
       </div>
 
       {/* Bottom Tagline */}
-      <div className="relative z-10 flex items-center justify-between gap-4 border-t border-outline-dark pt-gutter-md">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-outline-dark pt-gutter-md">
         <span className="font-label text-label-sm text-accent">
-          Engineering a brighter energy era.
+          Engineered clarity. Solar momentum.
         </span>
         <span className="font-label text-label-sm text-text-secondary-dark">{statusText}</span>
       </div>

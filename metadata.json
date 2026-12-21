@@ -1,6 +1,6 @@
 {
   "name": "Epic Solar Era",
-  "description": "Solar engineering solutions, PV permit sets, CAD design and drafting, PE stamping, and PVSyst energy modeling.",
+  "description": "Epic Solar Era provides solar PV permit plan sets, precision CAD drafting, roof reports and structural and electrical PE engineering coordination for solar installers, EPCs and renewable energy professionals.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

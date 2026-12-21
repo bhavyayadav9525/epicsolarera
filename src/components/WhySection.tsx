@@ -1,21 +1,39 @@
 import { useEffect, useRef } from 'react';
-import { BadgeCheck, Layers, Ruler, Sun } from 'lucide-react';
+import {
+  Crosshair,
+  Layers,
+  RefreshCw,
+  ShieldCheck,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 import { WHY_PILLARS, type PillarItem } from '../data/siteData';
 import { SmartImage } from './SmartImage';
 
 function PillarIcon({ icon }: { icon: PillarItem['icon'] }) {
   const cls = 'h-7 w-7 text-accent';
   switch (icon) {
-    case 'ruler':
-      return <Ruler className={cls} aria-hidden="true" />;
+    case 'crosshair':
+      return <Crosshair className={cls} aria-hidden="true" />;
+    case 'shield-check':
+      return <ShieldCheck className={cls} aria-hidden="true" />;
     case 'layers':
       return <Layers className={cls} aria-hidden="true" />;
-    case 'sun':
-      return <Sun className={cls} aria-hidden="true" />;
-    case 'badge-check':
-      return <BadgeCheck className={cls} aria-hidden="true" />;
+    case 'refresh':
+      return <RefreshCw className={cls} aria-hidden="true" />;
+    case 'users':
+      return <Users className={cls} aria-hidden="true" />;
+    case 'trending':
+      return <TrendingUp className={cls} aria-hidden="true" />;
   }
 }
+
+const QA_CHECKS = [
+  'Completeness Check',
+  'Sheet Coordination',
+  'Equipment Consistency',
+  'Code & Site Alignment',
+];
 
 export function WhySection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -60,9 +78,9 @@ export function WhySection() {
     <section
       id="why-epic-solar"
       ref={sectionRef}
-      className="relative bg-surface-dark text-on-surface-dark lg:h-[260vh]"
+      className="relative bg-surface-dark text-on-surface-dark lg:h-[300vh]"
     >
-      <div className="relative overflow-hidden py-section-sm lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:py-gutter-lg lg:pt-20">
+      <div className="relative overflow-hidden py-section-sm lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:items-center lg:pb-12 lg:pt-24">
         {/* Subtle technical grid line graphic */}
         <svg
           className="pointer-events-none absolute right-0 top-0 h-full w-1/2 text-accent opacity-10"
@@ -79,30 +97,43 @@ export function WhySection() {
           <circle cx="400" cy="300" r="140" stroke="currentColor" strokeWidth="1" />
         </svg>
 
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-page-margin">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-page-margin">
           <div className="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
-            {/* Left Column: Heading */}
-            <div className="lg:col-span-4">
-              <span className="mb-gutter-sm block font-label text-label-sm uppercase text-accent">
-                Why Epic Solar Era
-              </span>
-              <h2 className="font-display text-display-lg-mobile text-balance text-on-surface-dark md:text-display-lg">
-                Precision in Every Detail. Confidence in Every Project.
-              </h2>
+            {/* Left Column: Heading & QA Review Bar */}
+            <div className="flex flex-col gap-gutter-lg lg:col-span-4">
+              <div>
+                <span className="mb-gutter-sm block font-label text-label-sm uppercase text-accent">
+                  Why Epic Solar Era
+                </span>
+                <h2 className="font-display text-[clamp(1.75rem,4.5vw,3rem)] font-bold leading-[1.12] tracking-tight text-balance text-on-surface-dark">
+                  An engineering partner built for clarity.
+                </h2>
+              </div>
+
+              <div className="border-t border-outline-dark pt-5">
+                <p className="mb-3 font-label text-label-sm uppercase text-accent">
+                  Quality Review Focus
+                </p>
+                <div className="grid grid-cols-1 gap-x-4 gap-y-2 font-body text-body-sm text-text-secondary-dark sm:grid-cols-2">
+                  {QA_CHECKS.map((check) => (
+                    <span key={check}>{check}</span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Right Column: Horizontal Scroll Track */}
+            {/* Right Column: Horizontal Scroll Track (6 Differentiators) */}
             <div ref={viewportRef} className="lg:col-span-8 lg:overflow-hidden">
               <div
                 ref={trackRef}
-                className="flex flex-col gap-gutter-lg will-change-transform lg:flex-row"
+                className="grid grid-cols-1 items-stretch gap-4 will-change-transform sm:grid-cols-2 lg:flex lg:flex-row lg:gap-gutter-lg"
               >
                 {WHY_PILLARS.map((pillar) => (
                   <article
                     key={pillar.num}
-                    className="flex w-full flex-col justify-between gap-gutter-md rounded-xl border border-outline-dark bg-surface-dark-elevated/75 p-6 text-on-surface-dark-elevated shadow-md backdrop-blur-md lg:w-[380px] lg:shrink-0"
+                    className="flex w-full flex-col gap-gutter-md rounded-xl border border-outline-dark bg-surface-dark-elevated/75 p-5 text-on-surface-dark-elevated shadow-md backdrop-blur-md sm:p-6 lg:w-[360px] lg:shrink-0"
                   >
-                    <div className="h-48 w-full overflow-hidden rounded-lg border border-outline-dark/60">
+                    <div className="h-44 w-full shrink-0 overflow-hidden rounded-lg border border-outline-dark/60">
                       <SmartImage
                         src={pillar.image.src}
                         alt={pillar.image.alt}
