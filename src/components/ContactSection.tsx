@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { CONTACT_INFO, PROJECT_TYPES, SERVICE_OPTIONS } from '../data/siteData';
+import { submitInquiryToSupabase } from '../lib/supabase';
 import { CustomSelect } from './CustomSelect';
 
 export interface AttachedFileMeta {
@@ -30,6 +31,7 @@ export interface SavedInquiry {
   requiredServices: string;
   projectDetails: string;
   attachedFiles: AttachedFileMeta[];
+  savedRemotely?: boolean;
 }
 
 const STORAGE_KEY = 'epic_solar_era_inquiries_v2';
@@ -66,7 +68,19 @@ function loadSavedInquiries(): SavedInquiry[] {
 
 function formatReferenceId(): string {
   const year = new Date().getFullYear();
-  const code = Math.floor(1000 + Math.random() * 9000);
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(6);
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i += 1) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  let code = '';
+  for (let i = 0; i < bytes.length; i += 1) {
+    code += alphabet[bytes[i] % alphabet.length];
+  }
   return `ESE-${year}-${code}`;
 }
 
@@ -84,6 +98,8 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
   const [attachedFiles, setAttachedFiles] = useState<AttachedFileMeta[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitNotice, setSubmitNotice] = useState<string | null>(null);
   const [latestReceipt, setLatestReceipt] = useState<SavedInquiry | null>(null);
   const [savedInquiries, setSavedInquiries] = useState<SavedInquiry[]>(() =>
     typeof window === 'undefined' ? [] : loadSavedInquiries()
@@ -119,49 +135,86 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    if (fullName.trim().length < 2) {
-      next.fullName = 'Please enter your full name.';
+    const trimmedName = fullName.trim();
+    const trimmedEmail = email.trim();
+    const trimmedDetails = projectDetails.trim();
+
+    if (trimmedName.length < 2 || trimmedName.length > 160) {
+      next.fullName = 'Please enter your full name (2–160 characters).';
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       next.email = 'Please provide a valid email address.';
     }
-    if (!projectType) {
+    if (!projectType || projectType.length > 120) {
       next.projectType = 'Please select a project type.';
     }
-    if (!selectedService) {
+    if (!selectedService || selectedService.length > 160) {
       next.requiredServices = 'Please select the required service.';
     }
-    if (projectDetails.trim().length < 6) {
-      next.projectDetails = 'Please provide brief project details.';
+    if (trimmedDetails.length < 6 || trimmedDetails.length > 5000) {
+      next.projectDetails = 'Please provide brief project details (6–5,000 characters).';
     }
     return next;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
+    const referenceId = formatReferenceId();
+    const cleanName = fullName.trim();
+    const cleanCompany = company.trim().slice(0, 200);
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim().slice(0, 50);
+    const cleanLocation = location.trim().slice(0, 240);
+    const cleanDetails = projectDetails.trim();
+    const safeFiles = attachedFiles.slice(0, 20).map((f) => ({
+      name: f.name.slice(0, 255),
+      sizeLabel: f.sizeLabel.slice(0, 32),
+    }));
+
+    setIsSubmitting(true);
+    setSubmitNotice(null);
+
+    const remoteResult = await submitInquiryToSupabase({
+      reference_id: referenceId,
+      full_name: cleanName,
+      company: cleanCompany || null,
+      email: cleanEmail,
+      phone: cleanPhone || null,
+      location: cleanLocation || null,
+      project_type: projectType,
+      required_service: selectedService,
+      project_details: cleanDetails,
+      attached_files: safeFiles,
+      status: 'new',
+    });
+
     const record: SavedInquiry = {
-      referenceId: formatReferenceId(),
+      referenceId,
       submittedAt: new Date().toLocaleString('en-US', {
         dateStyle: 'medium',
         timeStyle: 'short',
       }),
-      fullName: fullName.trim(),
-      company: company.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      location: location.trim(),
+      fullName: cleanName,
+      company: cleanCompany,
+      email: cleanEmail,
+      phone: cleanPhone,
+      location: cleanLocation,
       projectType,
       requiredServices: selectedService,
-      projectDetails: projectDetails.trim(),
-      attachedFiles,
+      projectDetails: cleanDetails,
+      attachedFiles: safeFiles,
+      savedRemotely: remoteResult.savedRemotely,
     };
 
     setSavedInquiries((prev) => [record, ...prev]);
     setLatestReceipt(record);
+    setSubmitNotice(remoteResult.errorMessage ?? null);
     setFullName('');
     setCompany('');
     setEmail('');
@@ -172,6 +225,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
     setAttachedFiles([]);
     onServiceChange('');
     setErrors({});
+    setIsSubmitting(false);
   };
 
   const buildBriefText = (item: SavedInquiry) =>
@@ -617,16 +671,19 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 <div className="flex flex-col justify-between gap-gutter-md pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 sm:w-auto"
+                    disabled={isSubmitting}
+                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                   >
-                    <span className="font-label text-label-lg">Submit Project Details</span>
+                    <span className="font-label text-label-lg">
+                      {isSubmitting ? 'Submitting...' : 'Submit Project Details'}
+                    </span>
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </button>
                   <span className="font-body text-body-sm text-text-secondary-dark">
-                    Briefs are saved locally with instant email &amp; JSON export.
+                    Includes instant reference ID, email draft, and JSON export.
                   </span>
                 </div>
 
@@ -639,15 +696,28 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="font-label text-label-sm tabular-nums text-accent">
-                          Brief Prepared · {latestReceipt.referenceId}
+                          {latestReceipt.savedRemotely
+                            ? `Inquiry Received · ${latestReceipt.referenceId}`
+                            : `Brief Prepared · ${latestReceipt.referenceId}`}
                         </p>
                         <p className="mt-1 font-body text-body-sm text-text-secondary-dark">
-                          Your brief for{' '}
-                          <span className="text-on-surface-dark">
-                            {latestReceipt.requiredServices}
-                          </span>{' '}
-                          is saved locally. Open the email draft, copy the summary, or download
-                          JSON.
+                          {latestReceipt.savedRemotely ? (
+                            <>
+                              Your project inquiry for{' '}
+                              <span className="text-on-surface-dark">
+                                {latestReceipt.requiredServices}
+                              </span>{' '}
+                              has been submitted and saved to this device for quick reference.
+                            </>
+                          ) : (
+                            <>
+                              {submitNotice ? `${submitNotice} ` : ''}Your brief for{' '}
+                              <span className="text-on-surface-dark">
+                                {latestReceipt.requiredServices}
+                              </span>{' '}
+                              is ready to email, copy, or download as JSON.
+                            </>
+                          )}
                         </p>
                       </div>
                       <button

@@ -221,10 +221,10 @@ export function Footer({ onSelectService }: FooterProps) {
             {legalModal === 'privacy' ? (
               <div className="space-y-3 font-body text-body-sm text-text-secondary-dark">
                 <p>
-                  Project inquiries submitted through this site are stored locally in your browser
-                  so you can review, copy, download, or send your engineering brief directly.
-                  Selected reference files remain on your device until you attach them to your
-                  email.
+                  Project inquiries submitted through this site are sent securely to our project
+                  database for engineering review and also saved locally in your browser so you can
+                  revisit, copy, download, or email your brief directly. Selected reference files
+                  remain on your device until you attach them to your email.
                 </p>
                 <p>
                   We do not sell, rent, or share project specifications, contact information, or
