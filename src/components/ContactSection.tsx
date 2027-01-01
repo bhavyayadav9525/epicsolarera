@@ -18,18 +18,7 @@ import { submitInquiryToSupabase } from '../lib/supabase';
 import { CustomSelect } from './CustomSelect';
 
 interface EmailCheckResult {
-  status: 'likely_valid' | 'needs_review' | 'invalid';
-  isDisposable: boolean;
-  isRoleAccount: boolean;
-  hasValidDomain: boolean;
-  domainType: 'personal' | 'business' | 'disposable' | 'invalid' | 'unknown';
-  suggestedEmail: string | null;
-  summary: string;
-  checks: {
-    syntaxValid: boolean;
-    mxRecordsFound: boolean;
-    dnsStatus: 'found' | 'not_found' | 'lookup_failed';
-  };
+  valid: boolean;
 }
 
 export interface AttachedFileMeta {
@@ -175,32 +164,21 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       };
 
       if (!response.ok) {
-        setEmailCheckError(
-          data.error || 'Unable to check this email right now. Please try again.'
-        );
+        setEmailCheckError(data.error || 'Email check failed. Try again.');
         return;
       }
 
-      if (data.status && data.summary && data.checks) {
+      if (typeof data.valid === 'boolean') {
         setCheckedForEmail(targetEmail);
-        setEmailCheckResult(data as EmailCheckResult);
+        setEmailCheckResult({ valid: data.valid });
       } else {
-        setEmailCheckError('Unable to check this email right now. Please try again.');
+        setEmailCheckError('Email check failed. Try again.');
       }
     } catch {
-      setEmailCheckError('Could not reach the email checker right now. Please try again.');
+      setEmailCheckError('Email check failed. Try again.');
     } finally {
       setCheckingEmail(false);
     }
-  };
-
-  const handleApplySuggestedEmail = (suggested: string) => {
-    setEmail(suggested);
-    setErrors((prev) => ({ ...prev, email: undefined }));
-    setEmailCheckResult(null);
-    setCheckedForEmail(null);
-    setEmailCheckError(null);
-    void handleCheckEmail(suggested);
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -231,9 +209,11 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       next.fullName = 'Please enter your full name (2–160 characters).';
     }
     if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      next.email = 'Please provide a valid email address.';
-    } else if (activeEmailCheck?.status === 'invalid') {
-      next.email = 'Please fix your email address before submitting.';
+      next.email = 'Incorrect Email';
+    } else if (!activeEmailCheck) {
+      next.email = 'Please click "Check Email" before submitting.';
+    } else if (!activeEmailCheck.valid) {
+      next.email = 'Incorrect Email';
     }
     if (!projectType || projectType.length > 120) {
       next.projectType = 'Please select a project type.';
@@ -253,7 +233,12 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
     const validationErrors = validate();
     setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) return;
+    if (Object.keys(validationErrors).length > 0) {
+      if (validationErrors.email) {
+        emailInputRef.current?.focus();
+      }
+      return;
+    }
 
     const referenceId = formatReferenceId();
     const cleanName = fullName.trim();
@@ -584,26 +569,12 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
                 <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <label
-                        htmlFor="inquiry-email"
-                        className="font-label text-label-lg text-on-surface-dark"
-                      >
-                        Email Address *
-                      </label>
-                      {activeEmailCheck?.status === 'likely_valid' && (
-                        <span className="inline-flex items-center gap-1 font-label text-label-sm text-accent">
-                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Checked</span>
-                        </span>
-                      )}
-                      {activeEmailCheck?.status === 'needs_review' && (
-                        <span className="inline-flex items-center gap-1 font-label text-label-sm text-amber-300">
-                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Needs review</span>
-                        </span>
-                      )}
-                    </div>
+                    <label
+                      htmlFor="inquiry-email"
+                      className="font-label text-label-lg text-on-surface-dark"
+                    >
+                      Email Address *
+                    </label>
                     <div className="flex items-stretch gap-2">
                       <div className="relative flex min-w-0 flex-1 items-center">
                         <Mail
@@ -632,18 +603,16 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                           }}
                           placeholder="name@company.com"
                           aria-invalid={
-                            errors.email || activeEmailCheck?.status === 'invalid'
+                            errors.email || (activeEmailCheck && !activeEmailCheck.valid)
                               ? 'true'
                               : undefined
                           }
                           className={`w-full rounded-md border bg-surface-dark py-3 pl-11 pr-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
-                            errors.email || activeEmailCheck?.status === 'invalid'
+                            errors.email || (activeEmailCheck && !activeEmailCheck.valid)
                               ? 'border-error-dark'
-                              : activeEmailCheck?.status === 'likely_valid'
+                              : activeEmailCheck?.valid
                                 ? 'border-accent'
-                                : activeEmailCheck?.status === 'needs_review'
-                                  ? 'border-amber-300/80'
-                                  : 'border-outline-dark'
+                                : 'border-outline-dark'
                           }`}
                         />
                       </div>
@@ -665,12 +634,30 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                         )}
                       </button>
                     </div>
-                    {errors.email && (
+                    {activeEmailCheck?.valid && (
+                      <span
+                        role="status"
+                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-accent"
+                      >
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Email Verified</span>
+                      </span>
+                    )}
+                    {activeEmailCheck && !activeEmailCheck.valid && (
+                      <span
+                        role="alert"
+                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-error-dark"
+                      >
+                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Incorrect Email</span>
+                      </span>
+                    )}
+                    {!activeEmailCheck && errors.email && (
                       <span role="alert" className="font-body text-body-sm text-error-dark">
                         {errors.email}
                       </span>
                     )}
-                    {emailCheckError && (
+                    {!activeEmailCheck && emailCheckError && (
                       <span role="alert" className="font-body text-body-sm text-error-dark">
                         {emailCheckError}
                       </span>
@@ -694,100 +681,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     />
                   </label>
                 </div>
-
-                {activeEmailCheck && (
-                  <div
-                    role="status"
-                    className={`flex flex-col gap-2.5 rounded-lg border bg-surface-dark/80 p-4 ${
-                      activeEmailCheck.status === 'likely_valid'
-                        ? 'border-accent/60'
-                        : activeEmailCheck.status === 'needs_review'
-                          ? 'border-amber-300/60'
-                          : 'border-error-dark/70'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`inline-flex items-center gap-1.5 font-label text-label-sm uppercase ${
-                          activeEmailCheck.status === 'likely_valid'
-                            ? 'text-accent'
-                            : activeEmailCheck.status === 'needs_review'
-                              ? 'text-amber-300'
-                              : 'text-error-dark'
-                        }`}
-                      >
-                        {activeEmailCheck.status === 'likely_valid' ? (
-                          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
-                        )}
-                        <span>
-                          {activeEmailCheck.status === 'likely_valid'
-                            ? 'Email Looks Valid'
-                            : activeEmailCheck.status === 'needs_review'
-                              ? 'Email Needs Review'
-                              : 'Email Appears Invalid'}
-                        </span>
-                      </span>
-
-                      <div className="flex flex-wrap items-center gap-1.5 font-label text-[11px] uppercase tracking-wide text-text-secondary-dark">
-                        <span>
-                          {activeEmailCheck.checks.mxRecordsFound
-                            ? 'Mail Domain Active'
-                            : activeEmailCheck.checks.dnsStatus === 'lookup_failed'
-                              ? 'DNS Unconfirmed'
-                              : 'No Mail Records'}
-                        </span>
-                        {activeEmailCheck.domainType !== 'unknown' &&
-                          activeEmailCheck.domainType !== 'invalid' && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span>{activeEmailCheck.domainType}</span>
-                            </>
-                          )}
-                        {activeEmailCheck.isDisposable && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span className="text-amber-300">Disposable</span>
-                          </>
-                        )}
-                        {activeEmailCheck.isRoleAccount && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span>Shared inbox</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="font-body text-body-sm text-text-secondary-dark">
-                      {activeEmailCheck.summary}
-                    </p>
-
-                    {activeEmailCheck.suggestedEmail && (
-                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                        <span className="font-body text-body-sm text-text-secondary-dark">
-                          Did you mean{' '}
-                          <span className="text-on-surface-dark">
-                            {activeEmailCheck.suggestedEmail}
-                          </span>
-                          ?
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (activeEmailCheck.suggestedEmail) {
-                              handleApplySuggestedEmail(activeEmailCheck.suggestedEmail);
-                            }
-                          }}
-                          className="cursor-pointer rounded-md border border-accent/70 px-2.5 py-1 font-label text-label-sm text-accent transition-colors hover:bg-accent hover:text-on-accent"
-                        >
-                          Use suggestion
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
 
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-on-surface-dark">
@@ -917,8 +810,13 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 <div className="flex flex-col justify-between gap-gutter-md pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    disabled={isSubmitting}
-                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
+                    disabled={
+                      isSubmitting ||
+                      checkingEmail ||
+                      !activeEmailCheck ||
+                      !activeEmailCheck.valid
+                    }
+                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
                   >
                     <span className="font-label text-label-lg">
                       {isSubmitting ? 'Submitting...' : 'Submit Project Details'}
@@ -929,7 +827,11 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     />
                   </button>
                   <span className="font-body text-body-sm text-text-secondary-dark">
-                    Includes instant reference ID, email draft, and JSON export.
+                    {!activeEmailCheck
+                      ? 'Click "Check Email" above to enable submission.'
+                      : !activeEmailCheck.valid
+                        ? 'Incorrect Email'
+                        : 'Includes instant reference ID, email draft, and JSON export.'}
                   </span>
                 </div>
 
