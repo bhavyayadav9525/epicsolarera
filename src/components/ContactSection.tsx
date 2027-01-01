@@ -459,7 +459,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                         setFullName(e.target.value);
                         if (errors.fullName) setErrors((p) => ({ ...p, fullName: undefined }));
                       }}
-                      placeholder="Jordan Rivera"
+                      placeholder="First name Last name"
                       aria-invalid={errors.fullName ? 'true' : undefined}
                       className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
                         errors.fullName ? 'border-error-dark' : 'border-outline-dark'
@@ -483,7 +483,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                       autoComplete="organization"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="SunGrid EPC Partners"
+                      placeholder="Company name"
                       className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </label>
@@ -511,7 +511,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                           setEmail(e.target.value);
                           if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                         }}
-                        placeholder="jordan@sungridepc.com"
+                        placeholder="name@company.com"
                         aria-invalid={errors.email ? 'true' : undefined}
                         className={`w-full rounded-md border bg-surface-dark py-3 pl-11 pr-4 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
                           errors.email ? 'border-error-dark' : 'border-outline-dark'
@@ -537,7 +537,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                       autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="(555) 014-8920"
+                      placeholder="Phone number"
                       className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </label>

@@ -501,6 +501,9 @@ export interface PillarItem {
   num: string;
   title: string;
   description: string;
+  extendedDescription: string;
+  highlights: string[];
+  workflowNote: string;
   icon: 'crosshair' | 'shield-check' | 'layers' | 'refresh' | 'users' | 'trending';
   image: MediaAsset;
 }
@@ -511,6 +514,16 @@ export const WHY_PILLARS: PillarItem[] = [
     title: 'Project-Specific Precision',
     description:
       'Documentation developed around individual site conditions and project requirements.',
+    extendedDescription:
+      'Every drawing set is prepared from the specific roof geometry, structural framing, electrical service equipment, utility interconnection rules, and AHJ criteria supplied for that site—avoiding generic copy-paste templates that cause field confusion.',
+    highlights: [
+      'Site-specific array layouts, setbacks & obstruction mapping',
+      'Equipment schedules matched to supplied module & inverter specs',
+      'Conductor, conduit & OCPD sizing tied to project conditions',
+      'Project notes aligned with stated jurisdiction & utility context',
+    ],
+    workflowNote:
+      'Best supported when site photos, module/inverter specs, and any local AHJ checklist are provided at intake.',
     icon: 'crosshair',
     image: IMAGES.cadBlueprint,
   },
@@ -519,6 +532,16 @@ export const WHY_PILLARS: PillarItem[] = [
     title: 'Quality-Led Workflows',
     description:
       'Structured reviews focused on clarity, accuracy, and consistency across every sheet.',
+    extendedDescription:
+      'Before final delivery, each plan set goes through an internal coordination review checking cross-sheet consistency so module counts, stringing, wire callouts, racking hardware, labels, and datasheets match from cover sheet through equipment specs.',
+    highlights: [
+      'Completeness check across required drawing sheets',
+      'Cross-sheet coordination of module counts & stringing',
+      'Equipment model, voltage & rating consistency audit',
+      'Clear callouts, line weights & legibility review for printing',
+    ],
+    workflowNote:
+      'Reduces avoidable back-and-forth during internal team review, permitting, and field installation.',
     icon: 'shield-check',
     image: IMAGES.servicePeStamping,
   },
@@ -527,6 +550,16 @@ export const WHY_PILLARS: PillarItem[] = [
     title: 'Integrated Capabilities',
     description:
       'CAD drafting, PV documentation, and engineering coordination in one service relationship.',
+    extendedDescription:
+      'Instead of splitting layouts, electrical diagrams, roof documentation, and PE coordination across separate vendors, Epic Solar Era brings core solar engineering documentation together so updates ripple cleanly across the entire drawing set.',
+    highlights: [
+      'PV permit plan sets (cover, site, layout, electrical & labels)',
+      '2D/3D CAD drafting, elevations & as-built updates',
+      'Roof reports & structural analysis documentation',
+      'PE review & stamping coordination where licensed and available',
+    ],
+    workflowNote:
+      'One point of contact for coordinated packages—confirmed per project scope and jurisdiction.',
     icon: 'layers',
     image: IMAGES.commercialArray,
   },
@@ -534,6 +567,16 @@ export const WHY_PILLARS: PillarItem[] = [
     num: '04',
     title: 'Revision Support',
     description: 'A structured approach to updates, drawing changes, and review feedback.',
+    extendedDescription:
+      'When field conditions change, equipment is swapped, or an AHJ issues correction comments, revisions are tracked methodically in the drawing revision table so your installation and permitting teams always work from the latest coordinated set.',
+    highlights: [
+      'Tracked revision numbering, dates & cloud callouts',
+      'Alignment across affected electrical & structural sheets',
+      'Support for AHJ & utility correction comment responses',
+      'Clear scoping before major layout or equipment redesigns',
+    ],
+    workflowNote:
+      'Minor agreed updates follow a clear revision log, while expanded scope changes are confirmed transparently upfront.',
     icon: 'refresh',
     image: IMAGES.residentialRooftop,
   },
@@ -542,6 +585,16 @@ export const WHY_PILLARS: PillarItem[] = [
     title: 'Collaborative Delivery',
     description:
       'Designed to work alongside existing installation, EPC, and engineering teams.',
+    extendedDescription:
+      'We act as an extension of your project team—adapting deliverables to fit your existing onboarding checklists, CAD templates, title blocks, and review checkpoints so drafting stays aligned with how your company already builds solar.',
+    highlights: [
+      'Alignment with client CAD templates & title blocks',
+      'Clear intake checklists for smooth project handoff',
+      'Direct communication for scope questions & clarifications',
+      'Organized PDF & optional editable CAD file packages',
+    ],
+    workflowNote:
+      'Share your preferred drawing standards during discovery so deliverables match your team workflow.',
     icon: 'users',
     image: IMAGES.architecturalPv,
   },
@@ -549,6 +602,16 @@ export const WHY_PILLARS: PillarItem[] = [
     num: '06',
     title: 'Scalable Support',
     description: 'Support structured around individual projects and ongoing pipeline requirements.',
+    extendedDescription:
+      'Whether you need documentation for a single residential retrofit or consistent drafting capacity across a commercial EPC pipeline, engagements can be structured per project or arranged around recurring engineering volume.',
+    highlights: [
+      'Single-project scoping for specialized or one-off builds',
+      'Repeatable workflows for multi-site commercial pipelines',
+      'Support across residential, commercial & ground-mount PV',
+      'Predictable deliverable organization across every submission',
+    ],
+    workflowNote:
+      'Contact us with your project mix and schedule so we can confirm scope, capacity, and jurisdictional coverage.',
     icon: 'trending',
     image: IMAGES.industrialFarm,
   },
