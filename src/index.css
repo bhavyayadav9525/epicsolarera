@@ -44,58 +44,60 @@
   --spacing-section-lg: 96px;
   --spacing-page-margin: 24px;
 
-  /* Font families */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-title: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Font families — unified Arial stack for site-wide consistency */
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-mono: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-headline: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-title: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-label: Arial, "Helvetica Neue", Helvetica, sans-serif;
 
   /* Type scale tokens */
   --text-display-xl: 64px;
   --text-display-xl--line-height: 68px;
-  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--letter-spacing: -1px;
   --text-display-xl--font-weight: 700;
 
   --text-display-xl-mobile: 32px;
   --text-display-xl-mobile--line-height: 36px;
-  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--letter-spacing: -0.35px;
   --text-display-xl-mobile--font-weight: 700;
 
   --text-display-lg: 48px;
   --text-display-lg--line-height: 54px;
-  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--letter-spacing: -0.75px;
   --text-display-lg--font-weight: 700;
 
   --text-display-lg-mobile: 32px;
   --text-display-lg-mobile--line-height: 36px;
-  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--letter-spacing: -0.35px;
   --text-display-lg-mobile--font-weight: 700;
 
   --text-headline-lg: 36px;
   --text-headline-lg--line-height: 42px;
-  --text-headline-lg--letter-spacing: -0.75px;
-  --text-headline-lg--font-weight: 600;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
 
   --text-headline-lg-mobile: 28px;
   --text-headline-lg-mobile--line-height: 34px;
-  --text-headline-lg-mobile--letter-spacing: -0.5px;
-  --text-headline-lg-mobile--font-weight: 600;
+  --text-headline-lg-mobile--letter-spacing: -0.3px;
+  --text-headline-lg-mobile--font-weight: 700;
 
   --text-headline-md: 28px;
   --text-headline-md--line-height: 34px;
-  --text-headline-md--letter-spacing: -0.5px;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md--letter-spacing: -0.3px;
+  --text-headline-md--font-weight: 700;
 
   --text-title-lg: 22px;
   --text-title-lg--line-height: 28px;
-  --text-title-lg--letter-spacing: -0.25px;
-  --text-title-lg--font-weight: 600;
+  --text-title-lg--letter-spacing: -0.15px;
+  --text-title-lg--font-weight: 700;
 
   --text-title-md: 18px;
   --text-title-md--line-height: 24px;
-  --text-title-md--letter-spacing: -0.15px;
-  --text-title-md--font-weight: 600;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
 
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
@@ -114,13 +116,13 @@
 
   --text-label-lg: 14px;
   --text-label-lg--line-height: 20px;
-  --text-label-lg--letter-spacing: 0.2px;
-  --text-label-lg--font-weight: 600;
+  --text-label-lg--letter-spacing: 0.15px;
+  --text-label-lg--font-weight: 700;
 
   --text-label-sm: 12px;
   --text-label-sm--line-height: 16px;
-  --text-label-sm--letter-spacing: 0.8px;
-  --text-label-sm--font-weight: 600;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 700;
 
   /* Transition durations & easings */
   --transition-duration-state-change: 200ms;
@@ -133,9 +135,18 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
   }
 }
 
