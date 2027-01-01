@@ -239,129 +239,261 @@ export interface BlueprintSheet {
   category: string;
   purpose: string;
   includes: string[];
-  schematic:
-    | 'cover'
-    | 'site'
-    | 'array'
-    | 'sld'
-    | 'wiring'
-    | 'structural'
-    | 'labels'
-    | 'equipment';
+  image: MediaAsset;
 }
 
 export const BLUEPRINT_SHEETS: BlueprintSheet[] = [
   {
     id: 'cover-sheet',
-    code: 'PV-00',
+    code: 'PV 0.0',
     title: 'Cover Sheet',
     category: 'General',
-    purpose: 'Project information, applicable codes, scope summary, and drawing index.',
+    purpose:
+      'Project overview for the 24.000 kW DC / 23.000 kW AC roof-mount PV and battery system, including governing codes, sheet index, plot plan, satellite view, and vicinity map.',
     includes: [
-      'Project address & parcel reference',
-      'System capacity & DC/AC summary',
-      'Sheet index & revision table',
-      'Applicable code references',
+      'System summary: 60 modules, 2× Powerwall 3 & Gateway 3',
+      'Utility, AHJ & general installation notes',
+      'Adopted IBC, IFC, IRC & NEC code references',
+      'Full sheet index, plot plan, satellite & vicinity maps',
     ],
-    schematic: 'cover',
+    image: {
+      src: '/src/assets/permit-sheets/cover-sheet.webp',
+      alt: 'Sheet PV 0.0 Cover Sheet showing PV system specifications, notes, governing codes, sheet index, plot plan, satellite view, and vicinity map',
+    },
   },
   {
     id: 'site-plan',
-    code: 'PV-01',
+    code: 'PV 1.0',
     title: 'Site Plan',
     category: 'Site',
-    purpose: 'Property context, building footprint, equipment locations, and access routes.',
+    purpose:
+      'Roof-mount site layout detailing 36" and 18" fire setbacks, roof plane sections, equipment legend, bill of materials, string counts, and array weight load calculations.',
     includes: [
-      'Property boundaries & north arrow',
-      'Utility meter & main service panel',
-      'Inverter, disconnect & ESS placement',
-      'Firefighter access pathways',
+      'Fire pathways, 36"/18" setbacks & roof obstructions',
+      'Bill of materials & racking hardware quantities',
+      'Roof plane sections (module counts, slopes & azimuths)',
+      'String schedule & module/array weight load calcs',
     ],
-    schematic: 'site',
+    image: {
+      src: '/src/assets/permit-sheets/site-plan.webp',
+      alt: 'Sheet PV 1.0 Site Plan showing fire setbacks, roof layout, bill of materials, system legend, string schedule, and load calculations',
+    },
   },
   {
     id: 'pv-array-layout',
-    code: 'PV-02',
-    title: 'PV Array Layout',
+    code: 'PV 1.1',
+    title: 'Array & String Layout',
     category: 'Layout',
-    purpose: 'Module placement, roof planes, dimensions, fire setbacks, and layout details.',
+    purpose:
+      'Color-coded module placement and DC string routing across Roof #01, Roof #02, and Roof #03 planes mapping all 7 strings across 60 solar modules.',
     includes: [
-      'Exact module count & orientation',
-      'Ridge, eave & valley setbacks',
-      'Roof obstructions & vents mapped',
-      'Racking rail & attachment spacing',
+      '7 color-coded DC strings totaling 60 modules',
+      'String-by-string counts (6, 8, 9 & 10 modules)',
+      'Roof plane orientation markers (#01–#03)',
+      'Array geometry & string transition routing',
     ],
-    schematic: 'array',
-  },
-  {
-    id: 'sld',
-    code: 'E-01',
-    title: 'Electrical Single-Line Diagram',
-    category: 'Electrical',
-    purpose: 'Electrical connections, protection devices, and complete system configuration.',
-    includes: [
-      'Module stringing & inverter sizing',
-      'AC/DC disconnects & OCPD ratings',
-      'Point of interconnection detail',
-      'Utility meter & service bus rating',
-    ],
-    schematic: 'sld',
-  },
-  {
-    id: 'wiring-details',
-    code: 'E-02',
-    title: 'Wiring Details',
-    category: 'Electrical',
-    purpose: 'Conductors, conduit routing, grounding electrodes, and circuit specifications.',
-    includes: [
-      'Wire gauge, insulation & conduit fill',
-      'Temperature & derating calculations',
-      'Equipment grounding & bonding path',
-      'Junction & combiner box schedules',
-    ],
-    schematic: 'wiring',
+    image: {
+      src: '/src/assets/permit-sheets/pv-array-layout.webp',
+      alt: 'Sheet PV 1.1 Array and String Layout displaying color-coded stringing across three roof planes',
+    },
   },
   {
     id: 'structural-details',
-    code: 'S-01',
-    title: 'Structural Details',
+    code: 'S 1.1',
+    title: 'Mount Details',
     category: 'Structural',
-    purpose: 'Mounting systems, flashing attachments, framing layout, and structural notes.',
+    purpose:
+      'Structural attachment side view and enlarged mounting detail featuring K2 CrossRail 44-X, K2 Universal Standard Hooks, clamps, truss embedment, and governing design load notes.',
     includes: [
-      'Roof rafter & framing callouts',
-      'Attachment lag & flashing profile',
-      'Rail cantilever & span limits',
-      'Dead, wind & snow load criteria',
+      'Attachment side view & enlarged clamp/rail detail',
+      'K2 CrossRail 44-X & Universal Standard Hook callouts',
+      '5/16" × 3" lag screw embedment into 2"×4" truss',
+      'Wind (115 mph), exposure B, snow & roof live loads',
     ],
-    schematic: 'structural',
+    image: {
+      src: '/src/assets/permit-sheets/structural-details.webp',
+      alt: 'Sheet S 1.1 Mount Details showing attachment side view, enlarged clamp and rail detail, and general structural notes',
+    },
+  },
+  {
+    id: 'equipment-elevation',
+    code: 'S 1.2',
+    title: 'Equipment Elevation',
+    category: 'Structural',
+    purpose:
+      'Exterior and interior wall elevation drawings detailing mounting heights, working clearances, gas vent separation, heat detector placement, and spacing between solar electrical equipment.',
+    includes: [
+      'South-West exterior wall (SES, disconnect, meter, RSD)',
+      'North-East interior garage wall (2× Powerwall 3, Gateway 3)',
+      '36" minimum gas vent clearance & mounting height limits',
+      '4" minimum equipment spacing & dead-space callouts',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/equipment-elevation.webp',
+      alt: 'Sheet S 1.2 Equipment Elevation showing exterior service equipment and interior garage battery wall mounting heights and clearances',
+    },
+  },
+  {
+    id: 'floor-plan',
+    code: 'S 1.3',
+    title: 'Floor Plan',
+    category: 'Structural',
+    purpose:
+      'Building footprint and floor-plan layout pinpointing the exact perimeter wall locations of exterior service gear, rapid shutdown switch, garage battery wall, and load panels.',
+    includes: [
+      'Street frontage & garage door orientation',
+      'Exterior wall RSD, SES, disconnect & meter locations',
+      'Interior garage wall Powerwall 3 & combiner layout',
+      'Backup Gateway 3 & backup load panel placement',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/floor-plan.webp',
+      alt: 'Sheet S 1.3 Floor Plan locating exterior utility equipment and interior garage solar and storage components',
+    },
+  },
+  {
+    id: 'sld',
+    code: 'E 1.1',
+    title: 'Single-Line Diagram',
+    category: 'Electrical',
+    purpose:
+      'Complete electrical single-line schematic covering PV strings, MCI-2 rapid shutdown devices, dual Tesla Powerwall 3 units, combiner panel, Backup Gateway 3, disconnects, and service interconnection.',
+    includes: [
+      'Operating (Vmp) & max cold-temp (Voc) string calcs',
+      'Dual Tesla Powerwall 3 & Backup Gateway 3 wiring',
+      'AC combiner panel, utility meter & 200A service bus',
+      'OCPD, breaker & fault-current sizing notes',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/sld.webp',
+      alt: 'Sheet E 1.1 Single-Line Diagram detailing PV strings, inverters, battery storage, gateway, disconnects, and utility interconnection',
+    },
+  },
+  {
+    id: 'three-line-diagram',
+    code: 'E 1.2',
+    title: '3-Line Diagram',
+    category: 'Electrical',
+    purpose:
+      'Detailed three-line electrical diagram showing individual phase, neutral, and grounding conductors across all 7 PV strings, junction boxes, dual Powerwall 3 units, Gateway 3, and utility service.',
+    includes: [
+      'Individual L1/L2, neutral & grounding conductor paths',
+      '7 PV string home-runs through NEMA 3R junction boxes',
+      'Backup Gateway 3 neutral/ground & grounding electrode',
+      'Breaker ratings, AC disconnect & utility interconnection',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/three-line-diagram.webp',
+      alt: 'Sheet E 1.2 3-Line Diagram illustrating full phase, neutral, and grounding conductor routing across the PV and battery system',
+    },
+  },
+  {
+    id: 'wiring-details',
+    code: 'E 1.3',
+    title: 'Wire Calculation',
+    category: 'Electrical',
+    purpose:
+      'Electrical equipment parameters and conductor sizing schedule covering rooftop temperature derating, conduit fill, terminal ratings, ampacity, and grounding conductors.',
+    includes: [
+      'Inverter, PV module (STC) & MCI-2 RSD specs',
+      'ASHRAE ambient temp & rooftop height derating',
+      'Wire gauge, insulation type & conduit fill table',
+      'OCPD ratings, max circuit current & ground sizing',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/wiring-details.webp',
+      alt: 'Sheet E 1.3 Wire Calculation sheet with inverter/module/RSD specs, derating data, and conductor ampacity schedule',
+    },
   },
   {
     id: 'labels-placards',
-    code: 'L-01',
-    title: 'Labels & Placards',
+    code: 'E 1.4',
+    title: 'Warning Labels',
     category: 'Safety',
-    purpose: 'Required safety, warning, rapid shutdown, and equipment identification labels.',
+    purpose:
+      'Required NEC warning decals, rapid shutdown signage, DC system info plaque, backfeed notices, and disconnect labels paired with code-compliant installation notes.',
     includes: [
-      'Rapid shutdown signage placement',
-      'AC/DC disconnect warning decals',
-      'Interconnection directory plaque',
-      'Conduit voltage markers',
+      'NEC 690 & 705 labeling requirements & notes',
+      'Rapid shutdown switch & PV system warning decals',
+      'DC info plaque (Voc, Vmp, Imp & Isc ratings)',
+      'Backfeed breaker, utility disconnect & meter labels',
     ],
-    schematic: 'labels',
+    image: {
+      src: '/src/assets/permit-sheets/labels-placards.webp',
+      alt: 'Sheet E 1.4 Warning Labels showing rapid shutdown, DC/AC disconnect, backfeed, and electrical safety signage',
+    },
+  },
+  {
+    id: 'placard',
+    code: 'E 1.5',
+    title: 'Placard',
+    category: 'Safety',
+    purpose:
+      'Full-scale 6" × 6" multiple-sources-of-power site directory placard mapping PV arrays, Powerwall 3 units, disconnects, meter, and rapid shutdown locations for emergency responders.',
+    includes: [
+      '6" × 6" dimensioned permanent site plaque layout',
+      'Multiple-sources-of-power caution header & notice',
+      'Roof array & equipment disconnect callout map',
+      'North arrow & site address border strip',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/placard.webp',
+      alt: 'Sheet E 1.5 Placard showing a 6 by 6 inch caution multiple sources of power site directory map',
+    },
+  },
+  {
+    id: 'nec-notes',
+    code: 'E 1.6',
+    title: 'National Electrical Code',
+    category: 'Code',
+    purpose:
+      'Consolidated 2017 National Electrical Code reference sheet listing applicable installation, grounding, disconnecting, rapid shutdown, and interconnection requirements.',
+    includes: [
+      'NEC 110, 240, 250 & 310 conductor & grounding rules',
+      'NEC 422 & 690 PV system, disconnect & labeling rules',
+      'NEC 705 interconnected power source & 120% bus rules',
+      'Ampacity tables 250.66 & 310.15(B)(16) summaries',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/nec-notes.webp',
+      alt: 'Sheet E 1.6 National Electrical Code reference notes covering NEC Articles 110 through 705',
+    },
   },
   {
     id: 'equipment-schedule',
-    code: 'EQ-01',
-    title: 'Equipment Schedule',
+    code: 'DS+ 1',
+    title: 'Equipment Spec Sheet',
     category: 'Specification',
-    purpose: 'Modules, inverters, batteries, racking, and balance-of-system specifications.',
+    purpose:
+      'Manufacturer technical datasheets covering the Panasonic EverVolt 410HK/400HK solar modules, Tesla Powerwall 3, Solar Shutdown Device (MCI-2), and Backup Gateway 3.',
     includes: [
-      'Module manufacturer & electrical ratings',
-      'Inverter / microinverter model & qty',
-      'Battery storage & ATS details',
-      'Racking system & UL listing references',
+      'Panasonic EverVolt 410HK/400HK electrical & dimensions',
+      'Tesla Powerwall 3 system, solar & compliance specs',
+      'Tesla MCI-2 / High Current shutdown device ratings',
+      'Backup Gateway 3 performance, enclosure & UL listings',
     ],
-    schematic: 'equipment',
+    image: {
+      src: '/src/assets/permit-sheets/equipment-schedule.webp',
+      alt: 'Sheet DS+ 1 Equipment Spec Sheet compiling manufacturer datasheets for PV modules, Powerwall 3, MCI-2 shutdown device, and Gateway 3',
+    },
+  },
+  {
+    id: 'racking-spec-sheet',
+    code: 'DS+ 2',
+    title: 'Racking Spec Sheet',
+    category: 'Specification',
+    purpose:
+      'K2 Systems racking datasheets detailing CrossRail 44-X aluminum rail properties and span tables alongside the Universal Standard Hook 9" base with K2 EverSeal.',
+    includes: [
+      'K2 CrossRail 44-X part numbers & mechanical properties',
+      'Sectional properties (Sx, Sy) & wind/snow span table',
+      'Universal Standard Hook 9" base bill of components',
+      'Tile roof attachment dimensions & UL 2703 compliance',
+    ],
+    image: {
+      src: '/src/assets/permit-sheets/racking-spec-sheet.webp',
+      alt: 'Sheet DS+ 2 Racking Spec Sheet compiling K2 CrossRail 44-X and Universal Standard Hook technical datasheets',
+    },
   },
 ];
 
