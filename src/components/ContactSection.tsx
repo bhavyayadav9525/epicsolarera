@@ -21,6 +21,30 @@ interface EmailCheckResult {
   valid: boolean;
 }
 
+const LOCAL_PART_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
+const DOMAIN_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+const TLD_PATTERN = /^[a-z]{2,24}$/;
+
+function isStrictlyValidEmail(raw: string): boolean {
+  const email = raw.trim().toLowerCase();
+  if (!email || email.length > 254) return false;
+  const atIndex = email.indexOf('@');
+  if (atIndex <= 0 || atIndex !== email.lastIndexOf('@')) return false;
+  const local = email.slice(0, atIndex);
+  const domain = email.slice(atIndex + 1);
+  if (local.length === 0 || local.length > 64) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  if (!LOCAL_PART_PATTERN.test(local)) return false;
+  if (domain.length < 4 || domain.length > 253) return false;
+  if (domain.startsWith('.') || domain.endsWith('.') || domain.includes('..')) return false;
+  const labels = domain.split('.');
+  if (labels.length < 2) return false;
+  for (const label of labels) {
+    if (!DOMAIN_LABEL_PATTERN.test(label)) return false;
+  }
+  return TLD_PATTERN.test(labels[labels.length - 1]);
+}
+
 export interface AttachedFileMeta {
   name: string;
   sizeLabel: string;
@@ -121,8 +145,6 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
   const [emailCheckError, setEmailCheckError] = useState<string | null>(null);
 
   const normalizedEmail = email.trim().toLowerCase();
-  const isEmailValid =
-    normalizedEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
   const activeEmailCheck =
     emailCheckResult && checkedForEmail === normalizedEmail ? emailCheckResult : null;
 
@@ -136,13 +158,13 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
 
   const handleCheckEmail = async (emailOverride?: string) => {
     const targetEmail = (emailOverride ?? email).trim().toLowerCase();
-    if (checkingEmail) return;
+    if (checkingEmail || !targetEmail) return;
 
-    if (!targetEmail || targetEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
-      setErrors((prev) => ({
-        ...prev,
-        email: 'Please enter a valid email address before checking.',
-      }));
+    if (!isStrictlyValidEmail(targetEmail)) {
+      setErrors((prev) => ({ ...prev, email: undefined }));
+      setEmailCheckError(null);
+      setCheckedForEmail(targetEmail);
+      setEmailCheckResult({ valid: false });
       emailInputRef.current?.focus();
       return;
     }
@@ -208,7 +230,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
     if (trimmedName.length < 2 || trimmedName.length > 160) {
       next.fullName = 'Please enter your full name (2–160 characters).';
     }
-    if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    if (!isStrictlyValidEmail(trimmedEmail)) {
       next.email = 'Incorrect Email';
     } else if (!activeEmailCheck) {
       next.email = 'Please click "Check Email" before submitting.';
@@ -621,7 +643,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                         onClick={() => {
                           void handleCheckEmail();
                         }}
-                        disabled={!isEmailValid || checkingEmail}
+                        disabled={!normalizedEmail || checkingEmail}
                         className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-accent/70 bg-surface-dark px-3.5 py-2 font-label text-label-sm whitespace-nowrap text-accent transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:border-outline-dark disabled:text-text-secondary-dark disabled:hover:bg-surface-dark disabled:hover:text-text-secondary-dark"
                       >
                         {checkingEmail ? (
