@@ -26,7 +26,7 @@ export function HeroSection() {
               Engineered clarity. Solar momentum.
             </p>
             <h1 className="font-display text-[clamp(1.75rem,5.2vw,4rem)] font-bold leading-[1.08] tracking-tight text-balance text-on-surface-dark">
-              Designed for approval. Detailed for installation.
+              Solar Permit Design for Approval. Detailed for Installation.
             </h1>
             <p className="mx-auto mt-3.5 max-w-2xl font-body text-body-sm text-pretty text-text-secondary-dark sm:mt-4 sm:text-body-md md:text-body-lg">
               Epic Solar Era delivers precision-driven solar PV design, permit documentation and
