@@ -1,18 +1,36 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
+  AlertTriangle,
   ArrowRight,
   Check,
   Copy,
   Download,
   History,
+  Loader2,
   Mail,
   Paperclip,
+  ShieldCheck,
   Trash2,
   X,
 } from 'lucide-react';
 import { CONTACT_INFO, PROJECT_TYPES, SERVICE_OPTIONS } from '../data/siteData';
 import { submitInquiryToSupabase } from '../lib/supabase';
 import { CustomSelect } from './CustomSelect';
+
+interface EmailCheckResult {
+  status: 'likely_valid' | 'needs_review' | 'invalid';
+  isDisposable: boolean;
+  isRoleAccount: boolean;
+  hasValidDomain: boolean;
+  domainType: 'personal' | 'business' | 'disposable' | 'invalid' | 'unknown';
+  suggestedEmail: string | null;
+  summary: string;
+  checks: {
+    syntaxValid: boolean;
+    mxRecordsFound: boolean;
+    dnsStatus: 'found' | 'not_found' | 'lookup_failed';
+  };
+}
 
 export interface AttachedFileMeta {
   name: string;
@@ -86,6 +104,7 @@ function formatReferenceId(): string {
 
 export function ContactSection({ selectedService, onServiceChange }: ContactSectionProps) {
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [fullName, setFullName] = useState('');
@@ -107,6 +126,17 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
   const [showHistory, setShowHistory] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const [checkingEmail, setCheckingEmail] = useState(false);
+  const [checkedForEmail, setCheckedForEmail] = useState<string | null>(null);
+  const [emailCheckResult, setEmailCheckResult] = useState<EmailCheckResult | null>(null);
+  const [emailCheckError, setEmailCheckError] = useState<string | null>(null);
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const isEmailValid =
+    normalizedEmail.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
+  const activeEmailCheck =
+    emailCheckResult && checkedForEmail === normalizedEmail ? emailCheckResult : null;
+
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInquiries));
@@ -114,6 +144,64 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
       // Ignore storage quota errors
     }
   }, [savedInquiries]);
+
+  const handleCheckEmail = async (emailOverride?: string) => {
+    const targetEmail = (emailOverride ?? email).trim().toLowerCase();
+    if (checkingEmail) return;
+
+    if (!targetEmail || targetEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
+      setErrors((prev) => ({
+        ...prev,
+        email: 'Please enter a valid email address before checking.',
+      }));
+      emailInputRef.current?.focus();
+      return;
+    }
+
+    setErrors((prev) => ({ ...prev, email: undefined }));
+    setEmailCheckError(null);
+    setEmailCheckResult(null);
+    setCheckingEmail(true);
+
+    try {
+      const response = await fetch('/api/check-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: targetEmail }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as Partial<EmailCheckResult> & {
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setEmailCheckError(
+          data.error || 'Unable to check this email right now. Please try again.'
+        );
+        return;
+      }
+
+      if (data.status && data.summary && data.checks) {
+        setCheckedForEmail(targetEmail);
+        setEmailCheckResult(data as EmailCheckResult);
+      } else {
+        setEmailCheckError('Unable to check this email right now. Please try again.');
+      }
+    } catch {
+      setEmailCheckError('Could not reach the email checker right now. Please try again.');
+    } finally {
+      setCheckingEmail(false);
+    }
+  };
+
+  const handleApplySuggestedEmail = (suggested: string) => {
+    setEmail(suggested);
+    setErrors((prev) => ({ ...prev, email: undefined }));
+    setEmailCheckResult(null);
+    setCheckedForEmail(null);
+    setEmailCheckError(null);
+    void handleCheckEmail(suggested);
+  };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
@@ -144,6 +232,8 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
     }
     if (trimmedEmail.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       next.email = 'Please provide a valid email address.';
+    } else if (activeEmailCheck?.status === 'invalid') {
+      next.email = 'Please fix your email address before submitting.';
     }
     if (!projectType || projectType.length > 120) {
       next.projectType = 'Please select a project type.';
@@ -224,6 +314,9 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
     setProjectDetails('');
     setAttachedFiles([]);
     onServiceChange('');
+    setCheckedForEmail(null);
+    setEmailCheckResult(null);
+    setEmailCheckError(null);
     setErrors({});
     setIsSubmitting(false);
   };
@@ -490,40 +583,99 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 </div>
 
                 <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-                  <label className="flex flex-col gap-2">
-                    <span className="font-label text-label-lg text-on-surface-dark">
-                      Email Address *
-                    </span>
-                    <div className="relative flex items-center">
-                      <Mail
-                        className="pointer-events-none absolute left-4 h-4 w-4 text-text-secondary-dark"
-                        aria-hidden="true"
-                      />
-                      <input
-                        id="inquiry-email"
-                        name="email"
-                        type="email"
-                        required
-                        inputMode="email"
-                        autoComplete="email"
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor="inquiry-email"
+                        className="font-label text-label-lg text-on-surface-dark"
+                      >
+                        Email Address *
+                      </label>
+                      {activeEmailCheck?.status === 'likely_valid' && (
+                        <span className="inline-flex items-center gap-1 font-label text-label-sm text-accent">
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Checked</span>
+                        </span>
+                      )}
+                      {activeEmailCheck?.status === 'needs_review' && (
+                        <span className="inline-flex items-center gap-1 font-label text-label-sm text-amber-300">
+                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Needs review</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-stretch gap-2">
+                      <div className="relative flex min-w-0 flex-1 items-center">
+                        <Mail
+                          className="pointer-events-none absolute left-4 h-4 w-4 text-text-secondary-dark"
+                          aria-hidden="true"
+                        />
+                        <input
+                          ref={emailInputRef}
+                          id="inquiry-email"
+                          name="email"
+                          type="email"
+                          required
+                          inputMode="email"
+                          autoComplete="email"
+                          value={email}
+                          onChange={(e) => {
+                            const nextEmail = e.target.value;
+                            const nextNormalized = nextEmail.trim().toLowerCase();
+                            setEmail(nextEmail);
+                            if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                            if (emailCheckError) setEmailCheckError(null);
+                            if (checkedForEmail && nextNormalized !== checkedForEmail) {
+                              setEmailCheckResult(null);
+                              setCheckedForEmail(null);
+                            }
+                          }}
+                          placeholder="name@company.com"
+                          aria-invalid={
+                            errors.email || activeEmailCheck?.status === 'invalid'
+                              ? 'true'
+                              : undefined
+                          }
+                          className={`w-full rounded-md border bg-surface-dark py-3 pl-11 pr-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
+                            errors.email || activeEmailCheck?.status === 'invalid'
+                              ? 'border-error-dark'
+                              : activeEmailCheck?.status === 'likely_valid'
+                                ? 'border-accent'
+                                : activeEmailCheck?.status === 'needs_review'
+                                  ? 'border-amber-300/80'
+                                  : 'border-outline-dark'
+                          }`}
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void handleCheckEmail();
                         }}
-                        placeholder="name@company.com"
-                        aria-invalid={errors.email ? 'true' : undefined}
-                        className={`w-full rounded-md border bg-surface-dark py-3 pl-11 pr-4 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
-                          errors.email ? 'border-error-dark' : 'border-outline-dark'
-                        }`}
-                      />
+                        disabled={!isEmailValid || checkingEmail}
+                        className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-accent/70 bg-surface-dark px-3.5 py-2 font-label text-label-sm whitespace-nowrap text-accent transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:border-outline-dark disabled:text-text-secondary-dark disabled:hover:bg-surface-dark disabled:hover:text-text-secondary-dark"
+                      >
+                        {checkingEmail ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                            <span>Checking...</span>
+                          </>
+                        ) : (
+                          <span>Check Email</span>
+                        )}
+                      </button>
                     </div>
                     {errors.email && (
                       <span role="alert" className="font-body text-body-sm text-error-dark">
                         {errors.email}
                       </span>
                     )}
-                  </label>
+                    {emailCheckError && (
+                      <span role="alert" className="font-body text-body-sm text-error-dark">
+                        {emailCheckError}
+                      </span>
+                    )}
+                  </div>
 
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
@@ -542,6 +694,100 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                     />
                   </label>
                 </div>
+
+                {activeEmailCheck && (
+                  <div
+                    role="status"
+                    className={`flex flex-col gap-2.5 rounded-lg border bg-surface-dark/80 p-4 ${
+                      activeEmailCheck.status === 'likely_valid'
+                        ? 'border-accent/60'
+                        : activeEmailCheck.status === 'needs_review'
+                          ? 'border-amber-300/60'
+                          : 'border-error-dark/70'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-label text-label-sm uppercase ${
+                          activeEmailCheck.status === 'likely_valid'
+                            ? 'text-accent'
+                            : activeEmailCheck.status === 'needs_review'
+                              ? 'text-amber-300'
+                              : 'text-error-dark'
+                        }`}
+                      >
+                        {activeEmailCheck.status === 'likely_valid' ? (
+                          <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        <span>
+                          {activeEmailCheck.status === 'likely_valid'
+                            ? 'Email Looks Valid'
+                            : activeEmailCheck.status === 'needs_review'
+                              ? 'Email Needs Review'
+                              : 'Email Appears Invalid'}
+                        </span>
+                      </span>
+
+                      <div className="flex flex-wrap items-center gap-1.5 font-label text-[11px] uppercase tracking-wide text-text-secondary-dark">
+                        <span>
+                          {activeEmailCheck.checks.mxRecordsFound
+                            ? 'Mail Domain Active'
+                            : activeEmailCheck.checks.dnsStatus === 'lookup_failed'
+                              ? 'DNS Unconfirmed'
+                              : 'No Mail Records'}
+                        </span>
+                        {activeEmailCheck.domainType !== 'unknown' &&
+                          activeEmailCheck.domainType !== 'invalid' && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span>{activeEmailCheck.domainType}</span>
+                            </>
+                          )}
+                        {activeEmailCheck.isDisposable && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-amber-300">Disposable</span>
+                          </>
+                        )}
+                        {activeEmailCheck.isRoleAccount && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>Shared inbox</span>
+                          </>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="font-body text-body-sm text-text-secondary-dark">
+                      {activeEmailCheck.summary}
+                    </p>
+
+                    {activeEmailCheck.suggestedEmail && (
+                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                        <span className="font-body text-body-sm text-text-secondary-dark">
+                          Did you mean{' '}
+                          <span className="text-on-surface-dark">
+                            {activeEmailCheck.suggestedEmail}
+                          </span>
+                          ?
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (activeEmailCheck.suggestedEmail) {
+                              handleApplySuggestedEmail(activeEmailCheck.suggestedEmail);
+                            }
+                          }}
+                          className="cursor-pointer rounded-md border border-accent/70 px-2.5 py-1 font-label text-label-sm text-accent transition-colors hover:bg-accent hover:text-on-accent"
+                        >
+                          Use suggestion
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-on-surface-dark">

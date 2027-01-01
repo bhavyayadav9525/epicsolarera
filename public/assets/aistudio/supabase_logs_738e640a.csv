@@ -1,0 +1,125 @@
+id,date,method,pathname,status,timestamp,level,event_message,log_type,log_count,logs,auth_user
+7efbc5cb-44a6-4200-a2fe-6fce2320c142,"""2027-01-01T07:52:12.243Z""",,,00000,2027-01-01T07:52:12.243000,success,"checkpoint complete: wrote 15 buffers (0.1%); 0 WAL file(s) added, 0 removed, 2 recycled; write=1.482 s, sync=0.002 s, total=1.502 s; sync files=15, longest=0.001 s, average=0.001 s; distance=16408 kB, estimate=31131 kB; lsn=0/1E006140, redo lsn=0/1E0060E8",postgres,null,[],null
+e9bece75-27e6-478f-83dc-93f1a26e465d,"""2027-01-01T07:52:10.744Z""",,,00000,2027-01-01T07:52:10.744000,success,checkpoint starting: time,postgres,null,[],null
+ba949363-0734-4ebf-bbd9-1964f9887f3d,"""2027-01-01T07:51:46.907Z""",POST,/auth/v1/otp,500,2027-01-01T07:51:46.907000,error,POST | 500 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/otp | node,edge,null,[],null
+fbbd6e8d-0316-4eee-aaf6-2a37180b7cc5,"""2027-01-01T07:51:45.726Z""",GET,/auth/v1/settings,200,2027-01-01T07:51:45.726000,success,GET | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/settings | node,edge,null,[],null
+c1bd942f-3ede-4643-893b-620e10ad2353,"""2027-01-01T07:51:09.932Z""",,,00000,2027-01-01T07:51:09.932000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (select reltuples as estimate from pg_class where oid = 'auth.users'::regclass)
+select 
+  case 
+    when estimate = -1 then (select pg_temp.count_estimate('select * from auth.users'))::int
+    when estimate > 50000 then estimate::int
+    else (select count(*) from auth.users)
+  end as count,
+  estimate = -1 or estimate > 50000 as is_estimate
+from approximation
+
+-- source: dashboard
+-- user: session:eb987bfd-992c-47af-b611-2d50d9ade5de
+-- date: 2027-01-01T07:51:08.558Z",postgres,null,[],null
+524905d9-8ca6-4c97-869a-b113d3bc41e3,"""2027-01-01T07:51:09.722Z""",,,00000,2027-01-01T07:51:09.722000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (select reltuples as estimate from pg_class where oid = 'auth.users'::regclass)
+select 
+  case 
+    when estimate = -1 then (select pg_temp.count_estimate('select * from auth.users'))::int
+    when estimate > 50000 then estimate::int
+    else (select count(*) from auth.users)
+  end as count,
+  estimate = -1 or estimate > 50000 as is_estimate
+from approximation
+
+-- source: dashboard
+-- user: session:eb987bfd-992c-47af-b611-2d50d9ade5de
+-- date: 2027-01-01T07:51:08.354Z",postgres,null,[],null
+81777688-9f89-48f3-a986-5bb10e41393f,"""2027-01-01T07:50:35.708Z""",POST,/auth/v1/otp,500,2027-01-01T07:50:35.708000,error,"POST | 500 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/otp | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+43844bdd-64cf-4337-a723-3f8d043544cf,"""2027-01-01T07:49:44.871Z""",GET,/auth/v1/admin/custom-providers,200,2027-01-01T07:49:44.871000,success,"GET | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/admin/custom-providers | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+61448714-3462-40dc-9cbb-2cf45c59e5e5,"""2027-01-01T07:49:44.612Z""",OPTIONS,/auth/v1/admin/custom-providers,200,2027-01-01T07:49:44.612000,success,"OPTIONS | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/admin/custom-providers | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+20fde14d-3796-4790-a21b-c40228c758d7,"""2027-01-01T07:37:11.003Z""",,,00000,2027-01-01T07:37:11.003000,success,"checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=0.284 s, sync=0.002 s, total=0.307 s; sync files=2, longest=0.002 s, average=0.001 s; distance=32767 kB, estimate=32767 kB; lsn=0/1D000080, redo lsn=0/1D000028",postgres,null,[],null
+19078089-ef9c-4cdf-88d4-0efe4a9c7863,"""2027-01-01T07:37:10.697Z""",,,00000,2027-01-01T07:37:10.697000,success,checkpoint starting: time,postgres,null,[],null
+598ee95f-9aa3-4a10-a80b-457b11e0540d,"""2027-01-01T07:07:12.198Z""",,,00000,2027-01-01T07:07:12.198000,success,"checkpoint complete: wrote 14 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=1.313 s, sync=0.003 s, total=1.330 s; sync files=14, longest=0.003 s, average=0.001 s; distance=32753 kB, estimate=32753 kB; lsn=0/1B0000B8, redo lsn=0/1B000060",postgres,null,[],null
+14026e6f-9da4-4fa9-bfff-ccbd2f82ac66,"""2027-01-01T07:07:10.869Z""",,,00000,2027-01-01T07:07:10.869000,success,checkpoint starting: time,postgres,null,[],null
+cb0e9a3f-b02a-4ac0-b6bc-ff5398815162,"""2027-01-01T07:06:05.752Z""",,,00000,2027-01-01T07:06:05.752000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (select reltuples as estimate from pg_class where oid = 'auth.users'::regclass)
+select 
+  case 
+    when estimate = -1 then (select pg_temp.count_estimate('select * from auth.users'))::int
+    when estimate > 50000 then estimate::int
+    else (select count(*) from auth.users)
+  end as count,
+  estimate = -1 or estimate > 50000 as is_estimate
+from approximation
+
+-- source: dashboard
+-- user: session:eb987bfd-992c-47af-b611-2d50d9ade5de
+-- date: 2027-01-01T07:06:04.395Z",postgres,null,[],null
+ad68fdaa-1545-4285-a52a-b2b6bc394392,"""2027-01-01T07:06:05.722Z""",,,00000,2027-01-01T07:06:05.722000,success,"statement: SET statement_timeout='58s'; SET idle_session_timeout='58s';
+CREATE OR REPLACE FUNCTION pg_temp.count_estimate(
+    query text
+) RETURNS integer LANGUAGE plpgsql AS $$
+DECLARE
+    plan jsonb;
+BEGIN
+    EXECUTE 'EXPLAIN (FORMAT JSON)' || query INTO plan;
+    RETURN plan->0->'Plan'->'Plan Rows';
+END;
+$$;
+
+
+with approximation as (select reltuples as estimate from pg_class where oid = 'auth.users'::regclass)
+select 
+  case 
+    when estimate = -1 then (select pg_temp.count_estimate('select * from auth.users'))::int
+    when estimate > 50000 then estimate::int
+    else (select count(*) from auth.users)
+  end as count,
+  estimate = -1 or estimate > 50000 as is_estimate
+from approximation
+
+-- source: dashboard
+-- user: session:eb987bfd-992c-47af-b611-2d50d9ade5de
+-- date: 2027-01-01T07:06:04.360Z",postgres,null,[],null
+e61c85b1-8693-45c8-9454-4fa1a8bc2272,"""2027-01-01T07:05:52.885Z""",GET,/auth/v1/health,200,2027-01-01T07:05:52.885000,success,GET | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/health | @supabase-infra/mgmt-api/v1.1155.2,edge,null,[],null
+db668326-099b-4ffc-8661-2aaf034bb299,"""2027-01-01T07:05:52.874Z""",GET,/rest-admin/v1/ready,200,2027-01-01T07:05:52.874000,success,GET | 200 | https://hstyebfofkeszgpxxopw.supabase.co/rest-admin/v1/ready | @supabase-infra/mgmt-api/v1.1155.2,edge,null,[],null
+b761e3a5-4927-474c-98a8-62316fe336b6,"""2027-01-01T07:02:17.606Z""",,,00000,2027-01-01T07:02:17.606000,success,"checkpoint complete: wrote 73 buffers (0.3%); 0 WAL file(s) added, 0 removed, 2 recycled; write=7.289 s, sync=0.005 s, total=7.322 s; sync files=41, longest=0.003 s, average=0.001 s; distance=16398 kB, estimate=31113 kB; lsn=0/19003C70, redo lsn=0/19003C18",postgres,null,[],null
+4d6233d0-bfc5-4617-92f3-dd1c8850e9f2,"""2027-01-01T07:02:10.286Z""",,,00000,2027-01-01T07:02:10.286000,success,checkpoint starting: time,postgres,null,[],null
+1b57c6e8-f83f-4a52-82dd-bd6937116dd8,"""2027-01-01T07:02:09.928Z""",GET,/auth/v1/verify,303,2027-01-01T07:02:09.928000,success,"GET | 303 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/verify?token=7beb4157aa4a0cf4dc41626c05c139b24ab16a3a4ec9c21fb6a3477c&type=signup&redirect_to=http://localhost:3000 | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",edge,null,[],null
+e6a21ad7-8ec1-4f0c-b5a4-133a5571611d,"""2027-01-01T07:01:59.632Z""",GET,/auth/v1/verify,303,2027-01-01T07:01:59.632000,success,"GET | 303 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/verify?token=7beb4157aa4a0cf4dc41626c05c139b24ab16a3a4ec9c21fb6a3477c&type=signup&redirect_to=http://localhost:3000 | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+f4aba91d-7105-487e-be72-781e36bd1031,"""2027-01-01T07:01:34.361Z""",POST,/auth/v1/otp,200,2027-01-01T07:01:34.361000,success,"POST | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/otp | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+f7cc6883-11bf-4255-b96a-f1dbc5f1c27c,"""2027-01-01T07:01:34.093Z""",OPTIONS,/auth/v1/otp,200,2027-01-01T07:01:34.093000,success,"OPTIONS | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/otp | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",edge,null,[],null
+f4493a6a-eebe-4516-8fed-89b59f4ccfad,"""2027-01-01T06:58:49.970Z""",GET,/auth/v1/settings,200,2027-01-01T06:58:49.970000,success,GET | 200 | https://hstyebfofkeszgpxxopw.supabase.co/auth/v1/settings | node,edge,null,[],null
