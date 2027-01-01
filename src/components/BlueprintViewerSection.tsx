@@ -17,14 +17,17 @@ export function BlueprintViewerSection({ onRequestPermitSet }: BlueprintViewerSe
   );
   const activeSheet = BLUEPRINT_SHEETS[activeIndex] ?? BLUEPRINT_SHEETS[0];
 
+  const isFirst = activeIndex === 0;
+  const isLast = activeIndex === BLUEPRINT_SHEETS.length - 1;
+
   const goPrev = () => {
-    const nextIdx = (activeIndex - 1 + BLUEPRINT_SHEETS.length) % BLUEPRINT_SHEETS.length;
-    setActiveId(BLUEPRINT_SHEETS[nextIdx].id);
+    if (isFirst) return;
+    setActiveId(BLUEPRINT_SHEETS[activeIndex - 1].id);
   };
 
   const goNext = () => {
-    const nextIdx = (activeIndex + 1) % BLUEPRINT_SHEETS.length;
-    setActiveId(BLUEPRINT_SHEETS[nextIdx].id);
+    if (isLast) return;
+    setActiveId(BLUEPRINT_SHEETS[activeIndex + 1].id);
   };
 
   useEffect(() => {
@@ -239,22 +242,26 @@ export function BlueprintViewerSection({ onRequestPermitSet }: BlueprintViewerSe
                 </span>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous sheet"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-outline-light bg-surface-card text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next sheet"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-outline-light bg-surface-card text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                {!isFirst && (
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous sheet"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-outline-light bg-surface-card text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
+                {!isLast && (
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next sheet"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-outline-light bg-surface-card text-on-surface transition-colors hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setZoomOpen(false)}
