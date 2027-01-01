@@ -4,15 +4,16 @@
   /* Palette tokens from Stitch design */
   --color-forest-green: #10251D;
   --color-deep-green: #18392B;
-  --color-solar-lime: #C5F36A;
+  --color-solar-lime: #00BE64;
   --color-warm-ivory: #F5F5EF;
   --color-soft-white: #FFFFFF;
   --color-muted-grey: #858A82;
   --color-solar-gold: #E9B95B;
+  --color-solar-logo: #00BE64;
 
   --color-primary: #10251D;
   --color-on-primary: #F5F5EF;
-  --color-accent: #C5F36A;
+  --color-accent: #00BE64;
   --color-on-accent: #10251D;
   --color-surface: #F5F5EF;
   --color-on-surface: #10251D;
@@ -147,6 +148,16 @@
   select,
   textarea {
     font-family: inherit;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-solar-logo);
+  }
+
+  ::selection {
+    background-color: var(--color-solar-logo);
+    color: var(--color-forest-green);
   }
 }
 

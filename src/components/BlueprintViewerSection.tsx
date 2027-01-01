@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { BLUEPRINT_SHEETS, type BlueprintSheet } from '../data/siteData';
 
 function BlueprintSchematic({ sheet }: { sheet: BlueprintSheet }) {
-  const strokeMain = '#C5F36A';
+  const strokeMain = '#00BE64';
   const strokeSub = '#B4CCC0';
   const strokeGrid = '#364B42';
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { EXPANSION_SERVICES, SERVICES } from '../data/siteData';
 import { SmartImage } from './SmartImage';
@@ -8,45 +8,9 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const manualLockUntilRef = useRef<number>(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const handleScroll = () => {
-      if (Date.now() < manualLockUntilRef.current) return;
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-
-      if (rect.top > 0) {
-        setActiveIndex(0);
-        return;
-      }
-
-      const scrollableSpan = section.offsetHeight - vh;
-      const progress =
-        window.innerWidth >= 1024 && scrollableSpan > 40
-          ? -rect.top / scrollableSpan
-          : -rect.top / Math.max(1, rect.height * 0.65);
-
-      if (progress >= 1) {
-        setActiveIndex(SERVICES.length - 1);
-        return;
-      }
-
-      const clamped = Math.max(0, Math.min(0.9999, progress));
-      setActiveIndex(Math.floor(clamped * SERVICES.length));
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const activateCard = (idx: number) => {
-    manualLockUntilRef.current = Date.now() + 2000;
     setActiveIndex(idx);
   };
 
@@ -56,10 +20,9 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
     <>
       <section
         id="services"
-        ref={sectionRef}
-        className="relative border-t border-outline-light bg-surface lg:h-[260vh]"
+        className="relative overflow-hidden border-t border-outline-light bg-surface py-section-sm lg:py-section-lg"
       >
-        <div className="relative overflow-hidden py-section-sm lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-10 lg:pt-24">
+        <div className="relative">
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
             aria-hidden="true"
