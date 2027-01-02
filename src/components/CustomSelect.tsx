@@ -89,7 +89,8 @@ export function CustomSelect({
           <ul
             role="listbox"
             aria-labelledby={labelId}
-            className="absolute left-0 right-0 z-40 mt-2 flex flex-col gap-1 rounded-xl border border-outline-dark bg-surface-dark-elevated/95 p-1.5 shadow-lg backdrop-blur-md"
+            data-lenis-prevent
+            className="absolute left-0 right-0 z-40 mt-2 flex max-h-72 flex-col gap-1 overflow-y-auto rounded-xl border border-outline-dark bg-surface-dark-elevated/95 p-1.5 shadow-lg backdrop-blur-md"
           >
             {options.map((opt) => {
               const selected = opt === value;
