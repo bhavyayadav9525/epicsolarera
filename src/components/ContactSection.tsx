@@ -1,83 +1,75 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import {
-  AlertTriangle,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from 'react';
+import {
   ArrowRight,
-  Check,
-  Copy,
-  Download,
-  History,
+  CheckCircle2,
   Loader2,
-  Mail,
   Paperclip,
-  ShieldCheck,
-  Trash2,
+  Upload,
   X,
 } from 'lucide-react';
-import { CONTACT_INFO, PROJECT_TYPES, SERVICE_OPTIONS } from '../data/siteData';
-import { submitInquiryToSupabase } from '../lib/supabase';
 import { CustomSelect } from './CustomSelect';
 
-interface EmailCheckResult {
-  valid: boolean;
-}
+const JOTFORM_ID = '270012182187046';
+const JOTFORM_ACTION = `https://submit.jotform.com/submit/${JOTFORM_ID}`;
+const JOTFORM_UPLOAD_URL = 'https://upload.jotform.com/upload';
+const JOTFORM_BUILD_DATE = '1798882639246';
+const MAX_FILE_BYTES = 10240 * 1024; // 10 MB per file (matches data-file-maxsize="10240")
+const ACCEPTED_EXTENSIONS =
+  '.pdf,.doc,.docx,.xls,.csv,.txt,.rtf,.html,.zip,.mp3,.wma,.mpg,.flv,.avi,.jpg,.jpeg,.png,.gif';
 
-const LOCAL_PART_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
-const DOMAIN_LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
-const TLD_PATTERN = /^[a-z]{2,24}$/;
+const JOTFORM_PROJECT_TYPES = [
+  'Residential solar',
+  'Commercial solar',
+  'Utility-scale solar',
+  'Energy storage',
+  'Solar + energy storage',
+  'Other',
+] as const;
 
-function isStrictlyValidEmail(raw: string): boolean {
-  const email = raw.trim().toLowerCase();
-  if (!email || email.length > 254) return false;
-  const atIndex = email.indexOf('@');
-  if (atIndex <= 0 || atIndex !== email.lastIndexOf('@')) return false;
-  const local = email.slice(0, atIndex);
-  const domain = email.slice(atIndex + 1);
-  if (local.length === 0 || local.length > 64) return false;
-  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
-  if (!LOCAL_PART_PATTERN.test(local)) return false;
-  if (domain.length < 4 || domain.length > 253) return false;
-  if (domain.startsWith('.') || domain.endsWith('.') || domain.includes('..')) return false;
-  const labels = domain.split('.');
-  if (labels.length < 2) return false;
-  for (const label of labels) {
-    if (!DOMAIN_LABEL_PATTERN.test(label)) return false;
+const JOTFORM_SERVICE_OPTIONS = [
+  'Electrical engineering',
+  'Structural engineering',
+  'Permit plan set',
+  'Plan review or revisions',
+  'Interconnection support',
+  'Other',
+] as const;
+
+function mapServiceToJotformOption(raw: string): string {
+  if (!raw) return '';
+  if ((JOTFORM_SERVICE_OPTIONS as readonly string[]).includes(raw)) return raw;
+  const s = raw.toLowerCase();
+  if (s.includes('revision') || s.includes('correction') || s.includes('ahj')) {
+    return 'Plan review or revisions';
   }
-  return TLD_PATTERN.test(labels[labels.length - 1]);
+  if (s.includes('interconnection') || s.includes('nem') || s.includes('solarapp') || s.includes('sgip')) {
+    return 'Interconnection support';
+  }
+  if (s.includes('stamp') || s.includes('ballast') || s.includes('ground mount')) {
+    return 'Structural engineering';
+  }
+  if (s.includes('load calc') || s.includes('mpu') || s.includes('bess') || s.includes('microgrid')) {
+    return 'Electrical engineering';
+  }
+  if (s.includes('permit') || s.includes('planset') || s.includes('as built') || s.includes('fire')) {
+    return 'Permit plan set';
+  }
+  return 'Other';
 }
 
-export interface AttachedFileMeta {
-  name: string;
-  sizeLabel: string;
-}
-
-export interface SavedInquiry {
-  referenceId: string;
-  submittedAt: string;
-  fullName: string;
-  company: string;
-  email: string;
-  phone: string;
-  location: string;
-  projectType: string;
-  requiredServices: string;
-  projectDetails: string;
-  attachedFiles: AttachedFileMeta[];
-  savedRemotely?: boolean;
-}
-
-const STORAGE_KEY = 'epic_solar_era_inquiries_v2';
-
-interface ContactSectionProps {
-  selectedService: string;
-  onServiceChange: (value: string) => void;
-}
-
-interface FormErrors {
-  fullName?: string;
-  email?: string;
-  projectType?: string;
-  requiredServices?: string;
-  projectDetails?: string;
+function formatPhoneMask(raw: string): string {
+  const digits = raw.replace(/\D/g, '').slice(0, 10);
+  if (digits.length === 0) return '';
+  if (digits.length <= 3) return `(${digits}`;
+  if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
 function formatBytes(bytes: number): string {
@@ -86,304 +78,192 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function loadSavedInquiries(): SavedInquiry[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+function isEmailValid(value: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 }
 
-function formatReferenceId(): string {
-  const year = new Date().getFullYear();
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = new Uint8Array(6);
-  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
-    window.crypto.getRandomValues(bytes);
-  } else {
-    for (let i = 0; i < bytes.length; i += 1) {
-      bytes[i] = Math.floor(Math.random() * 256);
-    }
-  }
-  let code = '';
-  for (let i = 0; i < bytes.length; i += 1) {
-    code += alphabet[bytes[i] % alphabet.length];
-  }
-  return `ESE-${year}-${code}`;
+interface ContactSectionProps {
+  selectedService: string;
+  onServiceChange: (value: string) => void;
+}
+
+interface FormErrors {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  phone?: string;
+  projectType?: string;
+  requiredService?: string;
+  projectDetails?: string;
+  files?: string;
 }
 
 export function ContactSection({ selectedService, onServiceChange }: ContactSectionProps) {
-  const nameInputRef = useRef<HTMLInputElement>(null);
-  const emailInputRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const firstNameRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const submitPendingRef = useRef(false);
+  const submitTimerRef = useRef<number | null>(null);
 
-  const [fullName, setFullName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [location, setLocation] = useState('');
   const [projectType, setProjectType] = useState('');
+  const [requiredService, setRequiredService] = useState(() =>
+    mapServiceToJotformOption(selectedService)
+  );
   const [projectDetails, setProjectDetails] = useState('');
-  const [attachedFiles, setAttachedFiles] = useState<AttachedFileMeta[]>([]);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitNotice, setSubmitNotice] = useState<string | null>(null);
-  const [latestReceipt, setLatestReceipt] = useState<SavedInquiry | null>(null);
-  const [savedInquiries, setSavedInquiries] = useState<SavedInquiry[]>(() =>
-    typeof window === 'undefined' ? [] : loadSavedInquiries()
-  );
-  const [showHistory, setShowHistory] = useState(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const [checkingEmail, setCheckingEmail] = useState(false);
-  const [checkedForEmail, setCheckedForEmail] = useState<string | null>(null);
-  const [emailCheckResult, setEmailCheckResult] = useState<EmailCheckResult | null>(null);
-  const [emailCheckError, setEmailCheckError] = useState<string | null>(null);
-
-  const normalizedEmail = email.trim().toLowerCase();
-  const activeEmailCheck =
-    emailCheckResult && checkedForEmail === normalizedEmail ? emailCheckResult : null;
+  // Sync incoming service selection from Service Catalogue / detail pages / Footer
+  useEffect(() => {
+    if (!selectedService) return;
+    const mapped = mapServiceToJotformOption(selectedService);
+    if (mapped) {
+      setRequiredService(mapped);
+      setErrors((prev) => (prev.requiredService ? { ...prev, requiredService: undefined } : prev));
+    }
+  }, [selectedService]);
 
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedInquiries));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [savedInquiries]);
+    return () => {
+      if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
+    };
+  }, []);
 
-  const handleCheckEmail = async (emailOverride?: string) => {
-    const targetEmail = (emailOverride ?? email).trim().toLowerCase();
-    if (checkingEmail || !targetEmail) return;
+  // Track populated fields for the live Jotform progress bar (9 fields total)
+  const populatedCount = useMemo(() => {
+    let count = 0;
+    if (firstName.trim() || lastName.trim()) count += 1;
+    if (company.trim()) count += 1;
+    if (email.trim()) count += 1;
+    if (phone.trim()) count += 1;
+    if (location.trim()) count += 1;
+    if (projectType) count += 1;
+    if (requiredService) count += 1;
+    if (projectDetails.trim()) count += 1;
+    if (selectedFiles.length > 0) count += 1;
+    return count;
+  }, [
+    firstName,
+    lastName,
+    company,
+    email,
+    phone,
+    location,
+    projectType,
+    requiredService,
+    projectDetails,
+    selectedFiles,
+  ]);
+  const totalFields = 9;
+  const progressPercent = Math.round((populatedCount / totalFields) * 100);
 
-    if (!isStrictlyValidEmail(targetEmail)) {
-      setErrors((prev) => ({ ...prev, email: undefined }));
-      setEmailCheckError(null);
-      setCheckedForEmail(targetEmail);
-      setEmailCheckResult({ valid: false });
-      emailInputRef.current?.focus();
-      return;
-    }
-
-    setErrors((prev) => ({ ...prev, email: undefined }));
-    setEmailCheckError(null);
-    setEmailCheckResult(null);
-    setCheckingEmail(true);
-
-    try {
-      const response = await fetch('/api/check-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: targetEmail }),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as Partial<EmailCheckResult> & {
-        error?: string;
-      };
-
-      if (!response.ok) {
-        setEmailCheckError(data.error || 'Email check failed. Try again.');
-        return;
-      }
-
-      if (typeof data.valid === 'boolean') {
-        setCheckedForEmail(targetEmail);
-        setEmailCheckResult({ valid: data.valid });
-      } else {
-        setEmailCheckError('Email check failed. Try again.');
-      }
-    } catch {
-      setEmailCheckError('Email check failed. Try again.');
-    } finally {
-      setCheckingEmail(false);
-    }
+  const syncInputFiles = (files: File[]) => {
+    if (!fileInputRef.current || typeof DataTransfer === 'undefined') return;
+    const dt = new DataTransfer();
+    files.forEach((f) => dt.items.add(f));
+    fileInputRef.current.files = dt.files;
   };
 
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-    const metas: AttachedFileMeta[] = Array.from(files).map((f) => ({
-      name: f.name,
-      sizeLabel: formatBytes(f.size),
-    }));
-    setAttachedFiles((prev) => {
-      const existingNames = new Set(prev.map((item) => item.name));
-      return [...prev, ...metas.filter((m) => !existingNames.has(m.name))];
-    });
-    e.target.value = '';
+    const incoming = e.target.files ? Array.from(e.target.files) : [];
+    if (incoming.length === 0) return;
+
+    const oversized = incoming.find((f) => f.size > MAX_FILE_BYTES);
+    if (oversized) {
+      setErrors((prev) => ({
+        ...prev,
+        files: `"${oversized.name}" exceeds the 10 MB maximum file size.`,
+      }));
+      syncInputFiles(selectedFiles);
+      return;
+    }
+
+    const existingKeys = new Set(selectedFiles.map((f) => `${f.name}-${f.size}`));
+    const merged = [
+      ...selectedFiles,
+      ...incoming.filter((f) => !existingKeys.has(`${f.name}-${f.size}`)),
+    ];
+    setSelectedFiles(merged);
+    syncInputFiles(merged);
+    setErrors((prev) => ({ ...prev, files: undefined }));
   };
 
-  const removeFile = (name: string) => {
-    setAttachedFiles((prev) => prev.filter((item) => item.name !== name));
+  const removeFile = (targetName: string, targetSize: number) => {
+    const next = selectedFiles.filter((f) => !(f.name === targetName && f.size === targetSize));
+    setSelectedFiles(next);
+    syncInputFiles(next);
   };
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
-    const trimmedName = fullName.trim();
-    const trimmedEmail = email.trim();
-    const trimmedDetails = projectDetails.trim();
-
-    if (trimmedName.length < 2 || trimmedName.length > 160) {
-      next.fullName = 'Please enter your full name (2–160 characters).';
+    if (!firstName.trim()) next.firstName = 'This field is required.';
+    if (!lastName.trim()) next.lastName = 'This field is required.';
+    if (!email.trim() || !isEmailValid(email)) {
+      next.email = 'Enter a valid e-mail address.';
     }
-    if (!isStrictlyValidEmail(trimmedEmail)) {
-      next.email = 'Incorrect Email';
-    } else if (!activeEmailCheck) {
-      next.email = 'Please click "Check Email" before submitting.';
-    } else if (!activeEmailCheck.valid) {
-      next.email = 'Incorrect Email';
+    if (phone.trim() && phone.replace(/\D/g, '').length !== 10) {
+      next.phone = 'Please enter a valid 10-digit phone number.';
     }
-    if (!projectType || projectType.length > 120) {
-      next.projectType = 'Please select a project type.';
-    }
-    if (!selectedService || selectedService.length > 160) {
-      next.requiredServices = 'Please select the required service.';
-    }
-    if (trimmedDetails.length < 6 || trimmedDetails.length > 5000) {
-      next.projectDetails = 'Please provide brief project details (6–5,000 characters).';
-    }
+    if (!projectType) next.projectType = 'This field is required.';
+    if (!requiredService) next.requiredService = 'This field is required.';
+    if (!projectDetails.trim()) next.projectDetails = 'This field is required.';
     return next;
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (isSubmitting) return;
+  const finishSubmission = () => {
+    if (!submitPendingRef.current) return;
+    submitPendingRef.current = false;
+    if (submitTimerRef.current) {
+      window.clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+  };
 
-    const validationErrors = validate();
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) {
-      if (validationErrors.email) {
-        emailInputRef.current?.focus();
-      }
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const nextErrors = validate();
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      e.preventDefault();
       return;
     }
 
-    const referenceId = formatReferenceId();
-    const cleanName = fullName.trim();
-    const cleanCompany = company.trim().slice(0, 200);
-    const cleanEmail = email.trim();
-    const cleanPhone = phone.trim().slice(0, 50);
-    const cleanLocation = location.trim().slice(0, 240);
-    const cleanDetails = projectDetails.trim();
-    const safeFiles = attachedFiles.slice(0, 20).map((f) => ({
-      name: f.name.slice(0, 255),
-      sizeLabel: f.sizeLabel.slice(0, 32),
-    }));
-
+    // Allow native multipart POST straight to Jotform via hidden iframe target
+    submitPendingRef.current = true;
     setIsSubmitting(true);
-    setSubmitNotice(null);
 
-    const remoteResult = await submitInquiryToSupabase({
-      reference_id: referenceId,
-      full_name: cleanName,
-      company: cleanCompany || null,
-      email: cleanEmail,
-      phone: cleanPhone || null,
-      location: cleanLocation || null,
-      project_type: projectType,
-      required_service: selectedService,
-      project_details: cleanDetails,
-      attached_files: safeFiles,
-      status: 'new',
-    });
+    if (submitTimerRef.current) window.clearTimeout(submitTimerRef.current);
+    submitTimerRef.current = window.setTimeout(() => {
+      finishSubmission();
+    }, 3500);
+  };
 
-    const record: SavedInquiry = {
-      referenceId,
-      submittedAt: new Date().toLocaleString('en-US', {
-        dateStyle: 'medium',
-        timeStyle: 'short',
-      }),
-      fullName: cleanName,
-      company: cleanCompany,
-      email: cleanEmail,
-      phone: cleanPhone,
-      location: cleanLocation,
-      projectType,
-      requiredServices: selectedService,
-      projectDetails: cleanDetails,
-      attachedFiles: safeFiles,
-      savedRemotely: remoteResult.savedRemotely,
-    };
-
-    setSavedInquiries((prev) => [record, ...prev]);
-    setLatestReceipt(record);
-    setSubmitNotice(remoteResult.errorMessage ?? null);
-    setFullName('');
+  const handleReset = () => {
+    setFirstName('');
+    setLastName('');
     setCompany('');
     setEmail('');
     setPhone('');
     setLocation('');
     setProjectType('');
-    setProjectDetails('');
-    setAttachedFiles([]);
+    setRequiredService('');
     onServiceChange('');
-    setCheckedForEmail(null);
-    setEmailCheckResult(null);
-    setEmailCheckError(null);
+    setProjectDetails('');
+    setSelectedFiles([]);
+    syncInputFiles([]);
     setErrors({});
+    setIsSubmitted(false);
     setIsSubmitting(false);
-  };
-
-  const buildBriefText = (item: SavedInquiry) =>
-    [
-      `Epic Solar Era — Project Submission (${item.referenceId})`,
-      `Date: ${item.submittedAt}`,
-      `Name: ${item.fullName}`,
-      item.company ? `Company: ${item.company}` : null,
-      `Email: ${item.email}`,
-      item.phone ? `Phone: ${item.phone}` : null,
-      item.location ? `Location / AHJ: ${item.location}` : null,
-      `Project Type: ${item.projectType}`,
-      `Required Service: ${item.requiredServices}`,
-      item.attachedFiles.length > 0
-        ? `Reference Files (attach when emailing): ${item.attachedFiles
-            .map((f) => `${f.name} (${f.sizeLabel})`)
-            .join(', ')}`
-        : null,
-      '',
-      `Project Details:`,
-      item.projectDetails,
-    ]
-      .filter((line): line is string => line !== null)
-      .join('\n');
-
-  const handleCopyBrief = async (item: SavedInquiry) => {
-    try {
-      await navigator.clipboard.writeText(buildBriefText(item));
-      setCopiedId(item.referenceId);
-      window.setTimeout(() => setCopiedId(null), 2000);
-    } catch {
-      // Ignore clipboard fallback
-    }
-  };
-
-  const handleDownloadJson = (item: SavedInquiry) => {
-    const blob = new Blob([JSON.stringify(item, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${item.referenceId.toLowerCase()}-solar-brief.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const buildMailtoHref = (item: SavedInquiry) => {
-    const subject = encodeURIComponent(
-      `Solar Engineering Brief [${item.referenceId}] — ${item.requiredServices}`
-    );
-    const body = encodeURIComponent(buildBriefText(item));
-    return `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
-  };
-
-  const handleDeleteSaved = (refId: string) => {
-    setSavedInquiries((prev) => prev.filter((item) => item.referenceId !== refId));
-    if (latestReceipt?.referenceId === refId) {
-      setLatestReceipt(null);
-    }
   };
 
   return (
@@ -409,7 +289,7 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
             <div className="flex flex-col items-stretch gap-3 pt-gutter-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-gutter-md">
               <button
                 type="button"
-                onClick={() => nameInputRef.current?.focus()}
+                onClick={() => firstNameRef.current?.focus()}
                 className="group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95"
               >
                 <span className="font-label text-label-lg">Discuss a Project</span>
@@ -426,159 +306,192 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                 <span className="font-label text-label-lg">Contact Details</span>
               </a>
             </div>
-
-            {savedInquiries.length > 0 && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowHistory((prev) => !prev)}
-                  className="inline-flex cursor-pointer items-center gap-2 font-label text-label-sm text-text-secondary-dark transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  <History className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {showHistory
-                      ? 'Hide saved briefs'
-                      : `View saved briefs (${savedInquiries.length})`}
-                  </span>
-                </button>
-              </div>
-            )}
           </div>
 
-          {/* Right Column: Project Submission Form */}
+          {/* Right Column: Jotform Submission Form (formID 270012182187046) */}
           <div className="rounded-xl border border-outline-dark bg-surface-dark-elevated p-5 sm:p-gutter-xl lg:col-span-7">
-            {showHistory ? (
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between border-b border-outline-dark pb-3">
-                  <h3 className="font-headline text-title-lg text-on-surface-dark">
-                    Saved Project Briefs
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => setShowHistory(false)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-outline-dark px-3 py-1.5 font-label text-label-sm text-on-surface-dark hover:border-accent hover:text-accent"
-                  >
-                    <X className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Close</span>
-                  </button>
-                </div>
+            {/* Hidden iframe keeps SPA intact while submitting directly to Jotform */}
+            <iframe
+              name="jotform-submit-target"
+              title="Form submission target"
+              onLoad={() => {
+                if (submitPendingRef.current) finishSubmission();
+              }}
+              className="hidden"
+            />
 
-                {savedInquiries.length === 0 ? (
-                  <p className="py-8 text-center font-body text-body-sm text-text-secondary-dark">
-                    No project briefs saved in this browser yet.
-                  </p>
-                ) : (
-                  <div
-                    data-lenis-prevent
-                    className="flex max-h-[420px] flex-col gap-3 overflow-y-auto pr-1"
-                  >
-                    {savedInquiries.map((item) => (
-                      <div
-                        key={item.referenceId}
-                        className="rounded-lg border border-outline-dark bg-surface-dark p-4"
-                      >
-                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-label text-label-sm tabular-nums text-accent">
-                            {item.referenceId}
-                          </span>
-                          <span className="font-body text-body-sm text-text-secondary-dark">
-                            {item.submittedAt}
-                          </span>
-                        </div>
-                        <p className="font-title text-title-md text-on-surface-dark">
-                          {item.requiredServices}
-                        </p>
-                        <p className="mb-2 font-body text-body-sm text-text-secondary-dark">
-                          {item.fullName}
-                          {item.company ? ` · ${item.company}` : ''} · {item.projectType}
-                          {item.location ? ` · ${item.location}` : ''}
-                        </p>
-                        <p className="mb-2 font-body text-body-sm text-on-surface-dark/90">
-                          {item.projectDetails}
-                        </p>
-                        {item.attachedFiles.length > 0 && (
-                          <p className="mb-3 font-body text-body-sm text-text-secondary-dark">
-                            Files: {item.attachedFiles.map((f) => f.name).join(', ')}
-                          </p>
-                        )}
-                        <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleCopyBrief(item)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-outline-dark px-3 py-1 font-label text-label-sm text-on-surface-dark hover:border-accent hover:text-accent"
-                          >
-                            {copiedId === item.referenceId ? (
-                              <>
-                                <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                                <span>Copied</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>Copy</span>
-                              </>
-                            )}
-                          </button>
-                          <a
-                            href={buildMailtoHref(item)}
-                            className="inline-flex items-center gap-1.5 rounded-full border border-outline-dark px-3 py-1 font-label text-label-sm text-on-surface-dark hover:border-accent hover:text-accent"
-                          >
-                            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Send Email</span>
-                          </a>
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteSaved(item.referenceId)}
-                            className="ml-auto inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 font-label text-label-sm text-text-secondary-dark hover:text-error-dark"
-                            aria-label={`Delete brief ${item.referenceId}`}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+            {isSubmitted ? (
+              <div
+                role="status"
+                className="flex flex-col items-center justify-center gap-4 py-12 text-center"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent">
+                  <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
+                </div>
+                <h3 className="font-headline text-headline-sm font-bold text-on-surface-dark">
+                  Thank you — your project inquiry was submitted.
+                </h3>
+                <p className="max-w-md font-body text-body-md text-text-secondary-dark">
+                  We received your details and will review jurisdictional availability and confirm
+                  required deliverables shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-outline-dark px-6 py-2.5 font-label text-label-lg text-on-surface-dark transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <span>Submit Another Inquiry</span>
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-lg">
-                <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-                  <label className="flex flex-col gap-2">
-                    <span className="font-label text-label-lg text-on-surface-dark">
-                      Full Name *
-                    </span>
-                    <input
-                      ref={nameInputRef}
-                      id="inquiry-name"
-                      name="fullName"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      value={fullName}
-                      onChange={(e) => {
-                        setFullName(e.target.value);
-                        if (errors.fullName) setErrors((p) => ({ ...p, fullName: undefined }));
-                      }}
-                      placeholder="First name Last name"
-                      aria-invalid={errors.fullName ? 'true' : undefined}
-                      className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
-                        errors.fullName ? 'border-error-dark' : 'border-outline-dark'
-                      }`}
+              <form
+                ref={formRef}
+                action={JOTFORM_ACTION}
+                method="post"
+                encType="multipart/form-data"
+                target="jotform-submit-target"
+                name={`form_${JOTFORM_ID}`}
+                id={JOTFORM_ID}
+                acceptCharset="utf-8"
+                autoComplete="on"
+                onSubmit={handleSubmit}
+                noValidate
+                className="flex flex-col gap-5"
+              >
+                {/* Exact hidden fields from uploaded Jotform source */}
+                <input type="hidden" name="formID" value={JOTFORM_ID} />
+                <input type="hidden" id="JWTContainer" value="" />
+                <input type="hidden" id="cardinalOrderNumber" value="" />
+                <input
+                  type="hidden"
+                  name="jsExecutionTracker"
+                  value={`build-date-${JOTFORM_BUILD_DATE}`}
+                />
+                <input type="hidden" name="submitSource" value="unknown" />
+                <input type="hidden" name="submitDate" value={String(Date.now())} />
+                <input type="hidden" name="buildDate" value={JOTFORM_BUILD_DATE} />
+                <input type="hidden" name="uploadServerUrl" value={JOTFORM_UPLOAD_URL} />
+                <input type="hidden" name="eventObserver" value="1" />
+                <input
+                  type="hidden"
+                  name="simple_spc"
+                  value={`${JOTFORM_ID}-${JOTFORM_ID}`}
+                />
+                {/* Hidden mirror inputs for styled CustomSelect dropdowns */}
+                <input type="hidden" name="q7_q7_dropdown5" value={projectType} />
+                <input type="hidden" name="q8_q8_dropdown6" value={requiredService} />
+                {/* Honeypot */}
+                <div className="hidden" aria-hidden="true">
+                  <label>
+                    Should be Empty: <input type="text" name="website" defaultValue="" tabIndex={-1} />
+                  </label>
+                </div>
+
+                {/* Live Progress Bar (matches uploaded Jotform header bar) */}
+                <div className="flex flex-col gap-2 border-b border-outline-dark pb-4">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-dark">
+                    <div
+                      className="h-full rounded-full bg-accent transition-[width] duration-300 ease-out"
+                      style={{ width: `${progressPercent}%` }}
                     />
-                    {errors.fullName && (
-                      <span role="alert" className="font-body text-body-sm text-error-dark">
-                        {errors.fullName}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-body text-body-sm text-text-secondary-dark">
+                    <span>
+                      <span className="font-label tabular-nums text-accent">
+                        {progressPercent}%
+                      </span>{' '}
+                      completed ·{' '}
+                      <span className="tabular-nums text-on-surface-dark">
+                        {populatedCount} / {totalFields}
+                      </span>{' '}
+                      fields populated.
+                    </span>
+                    {populatedCount === totalFields && (
+                      <span className="font-label text-label-sm text-accent">
+                        Please submit your completed form.
                       </span>
                     )}
-                  </label>
+                  </div>
+                </div>
 
+                {/* Full Name (First + Last) */}
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="mb-1 font-label text-label-lg text-on-surface-dark">
+                    Full Name *
+                  </legend>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <label className="flex flex-col gap-1.5">
+                      <input
+                        ref={firstNameRef}
+                        id="first_2"
+                        name="q2_q2_fullname0[first]"
+                        type="text"
+                        required
+                        autoComplete="given-name"
+                        value={firstName}
+                        onChange={(e) => {
+                          setFirstName(e.target.value);
+                          if (errors.firstName) {
+                            setErrors((p) => ({ ...p, firstName: undefined }));
+                          }
+                        }}
+                        placeholder="First Name"
+                        aria-invalid={errors.firstName ? 'true' : undefined}
+                        className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
+                          errors.firstName ? 'border-error-dark' : 'border-outline-dark'
+                        }`}
+                      />
+                      <span className="font-body text-xs text-text-secondary-dark">
+                        First Name
+                      </span>
+                      {errors.firstName && (
+                        <span role="alert" className="font-body text-body-sm text-error-dark">
+                          {errors.firstName}
+                        </span>
+                      )}
+                    </label>
+
+                    <label className="flex flex-col gap-1.5">
+                      <input
+                        id="last_2"
+                        name="q2_q2_fullname0[last]"
+                        type="text"
+                        required
+                        autoComplete="family-name"
+                        value={lastName}
+                        onChange={(e) => {
+                          setLastName(e.target.value);
+                          if (errors.lastName) {
+                            setErrors((p) => ({ ...p, lastName: undefined }));
+                          }
+                        }}
+                        placeholder="Last Name"
+                        aria-invalid={errors.lastName ? 'true' : undefined}
+                        className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
+                          errors.lastName ? 'border-error-dark' : 'border-outline-dark'
+                        }`}
+                      />
+                      <span className="font-body text-xs text-text-secondary-dark">
+                        Last Name
+                      </span>
+                      {errors.lastName && (
+                        <span role="alert" className="font-body text-body-sm text-error-dark">
+                          {errors.lastName}
+                        </span>
+                      )}
+                    </label>
+                  </div>
+                </fieldset>
+
+                {/* Business / Company + Email */}
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                   <label className="flex flex-col gap-2">
                     <span className="font-label text-label-lg text-on-surface-dark">
                       Business / Company Name
                     </span>
                     <input
-                      id="inquiry-company"
-                      name="company"
+                      id="input_3"
+                      name="q3_q3_textbox1"
                       type="text"
                       autoComplete="organization"
                       value={company}
@@ -587,144 +500,96 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                       className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </label>
-                </div>
 
-                <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
-                  <div className="flex flex-col gap-2">
-                    <label
-                      htmlFor="inquiry-email"
-                      className="font-label text-label-lg text-on-surface-dark"
-                    >
+                  <label className="flex flex-col gap-1.5">
+                    <span className="mb-0.5 font-label text-label-lg text-on-surface-dark">
                       Email Address *
-                    </label>
-                    <div className="flex items-stretch gap-2">
-                      <div className="relative flex min-w-0 flex-1 items-center">
-                        <Mail
-                          className="pointer-events-none absolute left-4 h-4 w-4 text-text-secondary-dark"
-                          aria-hidden="true"
-                        />
-                        <input
-                          ref={emailInputRef}
-                          id="inquiry-email"
-                          name="email"
-                          type="email"
-                          required
-                          inputMode="email"
-                          autoComplete="email"
-                          value={email}
-                          onChange={(e) => {
-                            const nextEmail = e.target.value;
-                            const nextNormalized = nextEmail.trim().toLowerCase();
-                            setEmail(nextEmail);
-                            if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
-                            if (emailCheckError) setEmailCheckError(null);
-                            if (checkedForEmail && nextNormalized !== checkedForEmail) {
-                              setEmailCheckResult(null);
-                              setCheckedForEmail(null);
-                            }
-                          }}
-                          placeholder="name@company.com"
-                          aria-invalid={
-                            errors.email || (activeEmailCheck && !activeEmailCheck.valid)
-                              ? 'true'
-                              : undefined
-                          }
-                          className={`w-full rounded-md border bg-surface-dark py-3 pl-11 pr-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
-                            errors.email || (activeEmailCheck && !activeEmailCheck.valid)
-                              ? 'border-error-dark'
-                              : activeEmailCheck?.valid
-                                ? 'border-accent'
-                                : 'border-outline-dark'
-                          }`}
-                        />
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          void handleCheckEmail();
-                        }}
-                        disabled={!normalizedEmail || checkingEmail}
-                        className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-accent/70 bg-surface-dark px-3.5 py-2 font-label text-label-sm whitespace-nowrap text-accent transition-colors duration-state-change hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:border-outline-dark disabled:text-text-secondary-dark disabled:hover:bg-surface-dark disabled:hover:text-text-secondary-dark"
-                      >
-                        {checkingEmail ? (
-                          <>
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                            <span>Checking...</span>
-                          </>
-                        ) : (
-                          <span>Check Email</span>
-                        )}
-                      </button>
-                    </div>
-                    {activeEmailCheck?.valid && (
-                      <span
-                        role="status"
-                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-accent"
-                      >
-                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Email Verified</span>
-                      </span>
-                    )}
-                    {activeEmailCheck && !activeEmailCheck.valid && (
-                      <span
-                        role="alert"
-                        className="inline-flex items-center gap-1.5 font-label text-label-sm text-error-dark"
-                      >
-                        <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Incorrect Email</span>
-                      </span>
-                    )}
-                    {!activeEmailCheck && errors.email && (
+                    </span>
+                    <input
+                      id="input_4"
+                      name="q4_q4_email2"
+                      type="email"
+                      required
+                      inputMode="email"
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
+                      }}
+                      placeholder="example@example.com"
+                      aria-invalid={errors.email ? 'true' : undefined}
+                      className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
+                        errors.email ? 'border-error-dark' : 'border-outline-dark'
+                      }`}
+                    />
+                    <span className="font-body text-xs text-text-secondary-dark">
+                      example@example.com
+                    </span>
+                    {errors.email && (
                       <span role="alert" className="font-body text-body-sm text-error-dark">
                         {errors.email}
                       </span>
                     )}
-                    {!activeEmailCheck && emailCheckError && (
-                      <span role="alert" className="font-body text-body-sm text-error-dark">
-                        {emailCheckError}
-                      </span>
-                    )}
-                  </div>
+                  </label>
+                </div>
 
-                  <label className="flex flex-col gap-2">
-                    <span className="font-label text-label-lg text-on-surface-dark">
+                {/* Phone + Project Location */}
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                  <label className="flex flex-col gap-1.5">
+                    <span className="mb-0.5 font-label text-label-lg text-on-surface-dark">
                       Phone Number
                     </span>
                     <input
-                      id="inquiry-phone"
-                      name="phone"
+                      id="input_5_full"
+                      name="q5_q5_phone3[full]"
                       type="tel"
                       inputMode="tel"
-                      autoComplete="tel"
+                      autoComplete="tel-national"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Phone number"
+                      onChange={(e) => {
+                        setPhone(formatPhoneMask(e.target.value));
+                        if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
+                      }}
+                      placeholder="(000) 000-0000"
+                      aria-invalid={errors.phone ? 'true' : undefined}
+                      className={`w-full rounded-md border bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent ${
+                        errors.phone ? 'border-error-dark' : 'border-outline-dark'
+                      }`}
+                    />
+                    <span className="font-body text-xs text-text-secondary-dark">
+                      Please enter a valid phone number.
+                    </span>
+                    {errors.phone && (
+                      <span role="alert" className="font-body text-body-sm text-error-dark">
+                        {errors.phone}
+                      </span>
+                    )}
+                  </label>
+
+                  <label className="flex flex-col gap-2">
+                    <span className="font-label text-label-lg text-on-surface-dark">
+                      Project Location
+                    </span>
+                    <input
+                      id="input_6"
+                      name="q6_q6_textbox4"
+                      type="text"
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      placeholder="City, State or utility / AHJ name"
                       className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
                     />
                   </label>
                 </div>
 
-                <label className="flex flex-col gap-2">
-                  <span className="font-label text-label-lg text-on-surface-dark">
-                    Project Location / AHJ Jurisdiction
-                  </span>
-                  <input
-                    id="inquiry-location"
-                    name="location"
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="City, State or utility / AHJ name"
-                    className="w-full rounded-md border border-outline-dark bg-surface-dark px-4 py-3 font-body text-body-md text-on-surface-dark placeholder:text-text-secondary-dark transition-colors duration-state-change focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
-                  />
-                </label>
-
-                <div className="grid grid-cols-1 gap-gutter-lg md:grid-cols-2">
+                {/* Project Type + Required Service */}
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                   <CustomSelect
-                    id="inquiry-project-type"
+                    id="input_7"
                     label="Project Type *"
-                    placeholder="Select project type"
-                    options={PROJECT_TYPES}
+                    placeholder="Please Select"
+                    options={JOTFORM_PROJECT_TYPES}
                     value={projectType}
                     onChange={(val) => {
                       setProjectType(val);
@@ -736,29 +601,31 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                   />
 
                   <CustomSelect
-                    id="inquiry-service"
+                    id="input_8"
                     label="Required Service *"
-                    placeholder="Select engineering service"
-                    options={SERVICE_OPTIONS}
-                    value={selectedService}
+                    placeholder="Please Select"
+                    options={JOTFORM_SERVICE_OPTIONS}
+                    value={requiredService}
                     onChange={(val) => {
+                      setRequiredService(val);
                       onServiceChange(val);
-                      if (errors.requiredServices) {
-                        setErrors((p) => ({ ...p, requiredServices: undefined }));
+                      if (errors.requiredService) {
+                        setErrors((p) => ({ ...p, requiredService: undefined }));
                       }
                     }}
-                    error={errors.requiredServices}
+                    error={errors.requiredService}
                   />
                 </div>
 
+                {/* Project Details */}
                 <label className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-on-surface-dark">
                     Project Details *
                   </span>
                   <textarea
-                    id="inquiry-details"
-                    name="projectDetails"
-                    rows={4}
+                    id="input_9"
+                    name="q9_q9_textarea7"
+                    rows={5}
                     required
                     value={projectDetails}
                     onChange={(e) => {
@@ -780,41 +647,58 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                   )}
                 </label>
 
-                {/* Reference Files Selector */}
+                {/* Reference Drawings or Site Files */}
                 <div className="flex flex-col gap-2">
                   <span className="font-label text-label-lg text-on-surface-dark">
-                    Reference Drawings or Site Files (Optional)
+                    Reference Drawings or Site Files
                   </span>
                   <input
                     ref={fileInputRef}
+                    id="input_10"
+                    name="q10_q10_fileupload8[]"
                     type="file"
                     multiple
-                    accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg,.zip"
+                    accept={ACCEPTED_EXTENSIONS}
                     onChange={handleFileChange}
                     className="sr-only"
                   />
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-outline-dark bg-surface-dark/60 px-4 py-3 font-body text-body-sm text-text-secondary-dark transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-outline-dark bg-surface-dark/60 px-4 py-5 text-center transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
-                    <Paperclip className="h-4 w-4" aria-hidden="true" />
-                    <span>List reference files (PDF, DWG, DXF, images)</span>
+                    <Upload className="h-5 w-5 text-accent" aria-hidden="true" />
+                    <span className="font-label text-label-sm text-on-surface-dark">
+                      Upload a File
+                    </span>
+                    <span className="font-body text-xs text-text-secondary-dark">
+                      Choose files (PDF, DOC, XLS, ZIP, JPG, PNG — max 10 MB each)
+                    </span>
                   </button>
-                  {attachedFiles.length > 0 && (
+
+                  {errors.files && (
+                    <span role="alert" className="font-body text-body-sm text-error-dark">
+                      {errors.files}
+                    </span>
+                  )}
+
+                  {selectedFiles.length > 0 && (
                     <ul className="mt-1 space-y-1.5">
-                      {attachedFiles.map((file) => (
+                      {selectedFiles.map((file) => (
                         <li
-                          key={file.name}
-                          className="flex items-center justify-between gap-2 rounded-md border border-outline-dark bg-surface-dark px-3 py-1.5 font-body text-body-sm text-on-surface-dark"
+                          key={`${file.name}-${file.size}`}
+                          className="flex items-center justify-between gap-2 rounded-md border border-outline-dark bg-surface-dark px-3 py-2 font-body text-body-sm text-on-surface-dark"
                         >
-                          <span className="truncate">
-                            {file.name}{' '}
-                            <span className="text-text-secondary-dark">({file.sizeLabel})</span>
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Paperclip className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                            <span className="truncate">{file.name}</span>
+                            <span className="shrink-0 text-text-secondary-dark">
+                              ({formatBytes(file.size)})
+                            </span>
                           </span>
                           <button
                             type="button"
-                            onClick={() => removeFile(file.name)}
+                            onClick={() => removeFile(file.name, file.size)}
                             aria-label={`Remove ${file.name}`}
                             className="cursor-pointer text-text-secondary-dark hover:text-error-dark"
                           >
@@ -824,117 +708,32 @@ export function ContactSection({ selectedService, onServiceChange }: ContactSect
                       ))}
                     </ul>
                   )}
-                  <span className="font-body text-body-sm text-text-secondary-dark">
-                    Files remain on your device until you attach them to your email draft.
-                  </span>
                 </div>
 
-                <div className="flex flex-col justify-between gap-gutter-md pt-2 sm:flex-row sm:items-center">
+                {/* Submit Button */}
+                <div className="pt-2">
                   <button
+                    id="input_11"
                     type="submit"
-                    disabled={
-                      isSubmitting ||
-                      checkingEmail ||
-                      !activeEmailCheck ||
-                      !activeEmailCheck.valid
-                    }
-                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-55 sm:w-auto"
+                    disabled={isSubmitting}
+                    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-on-accent transition-colors duration-state-change ease-state-change hover:bg-soft-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-65 sm:w-auto"
                   >
-                    <span className="font-label text-label-lg">
-                      {isSubmitting ? 'Submitting...' : 'Submit Project Details'}
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        <span className="font-label text-label-lg">Submitting...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="font-label text-label-lg">Submit Project Inquiry</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-state-change group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </>
+                    )}
                   </button>
-                  <span className="font-body text-body-sm text-text-secondary-dark">
-                    {!activeEmailCheck
-                      ? 'Click "Check Email" above to enable submission.'
-                      : !activeEmailCheck.valid
-                        ? 'Incorrect Email'
-                        : 'Includes instant reference ID, email draft, and JSON export.'}
-                  </span>
                 </div>
-
-                {/* Confirmation Receipt */}
-                {latestReceipt && (
-                  <div
-                    role="status"
-                    className="flex flex-col gap-3 rounded-lg border border-accent bg-surface-dark p-4 text-on-surface-dark"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-label text-label-sm tabular-nums text-accent">
-                          {latestReceipt.savedRemotely
-                            ? `Inquiry Received · ${latestReceipt.referenceId}`
-                            : `Brief Prepared · ${latestReceipt.referenceId}`}
-                        </p>
-                        <p className="mt-1 font-body text-body-sm text-text-secondary-dark">
-                          {latestReceipt.savedRemotely ? (
-                            <>
-                              Your project inquiry for{' '}
-                              <span className="text-on-surface-dark">
-                                {latestReceipt.requiredServices}
-                              </span>{' '}
-                              has been submitted and saved to this device for quick reference.
-                            </>
-                          ) : (
-                            <>
-                              {submitNotice ? `${submitNotice} ` : ''}Your brief for{' '}
-                              <span className="text-on-surface-dark">
-                                {latestReceipt.requiredServices}
-                              </span>{' '}
-                              is ready to email, copy, or download as JSON.
-                            </>
-                          )}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setLatestReceipt(null)}
-                        aria-label="Dismiss confirmation"
-                        className="cursor-pointer rounded-full p-1 text-text-secondary-dark hover:text-on-surface-dark"
-                      >
-                        <X className="h-4 w-4" aria-hidden="true" />
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <a
-                        href={buildMailtoHref(latestReceipt)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 font-label text-label-sm text-on-accent hover:bg-soft-white"
-                      >
-                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Open Email Draft</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => handleCopyBrief(latestReceipt)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-outline-dark px-3.5 py-1.5 font-label text-label-sm text-on-surface-dark hover:border-accent hover:text-accent"
-                      >
-                        {copiedId === latestReceipt.referenceId ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-                            <span>Copied</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Copy Brief</span>
-                          </>
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDownloadJson(latestReceipt)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-outline-dark px-3.5 py-1.5 font-label text-label-sm text-on-surface-dark hover:border-accent hover:text-accent"
-                      >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Download JSON</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
               </form>
             )}
           </div>

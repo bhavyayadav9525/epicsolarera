@@ -1,0 +1,487 @@
+<script>window.enableEventObserver=true</script>
+<script>window.enableDateFieldSelectInputs=false</script>
+<script>window.CDN="https://cdn.jotfor.ms/"</script>
+<script>window.umdRootPath="https://cdn.jotfor.ms/s/umd/e916ea913bb/"</script>
+<script>window.staticRootPath="https://cdn.jotfor.ms/s/static/e916ea913bb/"</script>
+<script>window['__jfrouter'] = [{"ACTIVE_APP":"for-form-render","REVISION_HASH":"e916ea913bb"}];</script>
+<script>(function () {
+    if (window.parent === window || typeof window.URLSearchParams !== 'function') return;
+    var params = new URLSearchParams(window.location.search);
+    if (['1', 'true'].indexOf(params.get('preview')) === -1
+        && params.get('smartPDF') !== '1' && params.get('workflowTestRun') !== '1') return;
+    var script = document.createElement('script');
+    script.src = "https://cdn.jotfor.ms/s/static/e916ea913bb/bug-report-preview.js";
+    script.async = true;
+    document.head.appendChild(script);
+  }());</script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/secure-message-bus.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/static/prototype.forms.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/static/jotform.forms.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/punycode-1.4.1.min.js" type="text/javascript" defer></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/vendor/maskedinput_5.0.9.min.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/vendor/imageinfo.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/file-uploader/fileuploader.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/umd/e916ea913bb/for-aria-notify-polyfill.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/vendor/progressbar.min.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/vendor/smoothscroll.min.js" type="text/javascript"></script>
+<script src="https://cdn.jotfor.ms/s/static/e916ea913bb/js/errorNavigation.js" type="text/javascript"></script>
+<script type="text/javascript">	JotForm.newDefaultTheme = true;
+	JotForm.extendsNewTheme = false;
+	// {GPT_APP_SCRIPT}
+	JotForm.singleProduct = false;
+	JotForm.newPaymentUIForNewCreatedForms = false;
+	JotForm.texts = {"confirmEmail":"E-mail does not match","pleaseWait":"Please wait...","validateEmail":"You need to validate this e-mail","confirmClearForm":"Are you sure you want to clear the form","lessThan":"Your score should be less than or equal to","incompleteFields":"There are incomplete required fields. Please complete them.","required":"This field is required.","requireOne":"At least one field required.","requireEveryRow":"Every row is required.","requireEveryCell":"Every cell is required.","email":"Enter a valid e-mail address","alphabetic":"This field can only contain letters","numeric":"This field can only contain numeric values","alphanumeric":"This field can only contain letters and numbers.","customRegex":"This field does not match the required format.","cyrillic":"This field can only contain cyrillic characters","url":"This field can only contain a valid URL","currency":"This field can only contain currency values.","currencyFormat":"Enter a valid amount in {currency}, for example {example}.","fillMask":"Field value must fill mask.","uploadExtensions":"You can only upload following files:","noUploadExtensions":"File has no extension file type (e.g. .txt, .png, .jpeg)","uploadFilesize":"File size cannot be bigger than:","uploadFilesizemin":"File size cannot be smaller than:","gradingScoreError":"Score total should only be less than or equal to","inputCarretErrorA":"Input should not be less than the minimum value:","inputCarretErrorB":"Input should not be greater than the maximum value:","maxDigitsError":"The maximum digits allowed is","minCharactersError":"The number of characters should not be less than the minimum value:","maxCharactersError":"The number of characters should not be more than the maximum value:","freeEmailError":"Free email accounts are not allowed","minSelectionsError":"The minimum required number of selections is","maxSelectionsError":"The maximum number of selections allowed is","pastDatesDisallowed":"Date must not be in the past.","dateLimited":"This date is unavailable.","dateInvalid":"This date is not valid. The date format is {format}","dateInvalidSeparate":"This date is not valid. Enter a valid {element}.","ageVerificationError":"You must be older than {minAge} years old to submit this form.","multipleFileUploads_typeError":"{file} has invalid extension. Only {extensions} are allowed.","multipleFileUploads_sizeError":"{file} is too large, maximum file size is {sizeLimit}.","multipleFileUploads_minSizeError":"{file} is too small, minimum file size is {minSizeLimit}.","multipleFileUploads_emptyError":"{file} is empty, please select files again without it.","multipleFileUploads_uploadFailed":"File upload failed, please remove it and upload the file again.","multipleFileUploads_onLeave":"The files are being uploaded, if you leave now the upload will be cancelled.","multipleFileUploads_fileLimitError":"Only {fileLimit} file uploads allowed.","multipleFileUploads_invalidCharError":"{file} cannot be uploaded because its name contains a \"#\" character. Please rename the file and try again.","dragAndDropFilesHere_infoMessage":"Drag and drop files here","chooseAFile_infoMessage":"Choose a file","maxFileSize_infoMessage":"Max. file size","generalError":"There are errors on the form. Please fix them before continuing.","generalPageError":"There are errors on this page. Please fix them before continuing.","wordLimitError":"Too many words. The limit is","wordMinLimitError":"Too few words.  The minimum is","characterLimitError":"Too many Characters.  The limit is","characterMinLimitError":"Too few characters. The minimum is","ccInvalidNumber":"Credit Card Number is invalid.","ccInvalidCVC":"CVC number is invalid.","ccInvalidExpireDate":"Expire date is invalid.","ccInvalidExpireMonth":"Expiration month is invalid.","ccInvalidExpireYear":"Expiration year is invalid.","ccMissingDetails":"Please fill up the credit card details.","ccMissingProduct":"Please select at least one product.","ccMissingDonation":"Please enter numeric values for donation amount.","disallowDecimals":"Please enter a whole number.","restrictedDomain":"This domain is not allowed","ccDonationMinLimitError":"Minimum amount is {minAmount} {currency}","requiredLegend":"All fields marked with * are required and must be filled.","geoPermissionTitle":"Permission Denied","geoPermissionDesc":"Check your browser's privacy settings.","geoNotAvailableTitle":"Position Unavailable","geoNotAvailableDesc":"Location provider not available. Please enter the address manually.","geoTimeoutTitle":"Timeout","geoTimeoutDesc":"Please check your internet connection and try again.","selectedTime":"Selected Time","formerSelectedTime":"Former Time","cancelAppointment":"Cancel Appointment","cancelSelection":"Cancel Selection","confirmSelection":"Confirm Selection","noSlotsAvailable":"No slots available","slotUnavailable":"{time} on {date} has been selected is unavailable. Please select another slot.","multipleError":"There are {count} errors on this page. Please correct them before moving on.","oneError":"There is {count} error on this page. Please correct it before moving on.","doneMessage":"Well done! All errors are fixed.","invalidTime":"Enter a valid time","doneButton":"Done","reviewSubmitText":"Review and Submit","nextButtonText":"Next","prevButtonText":"Previous","seeErrorsButton":"See Errors","notEnoughStock":"Not enough stock for the current selection","notEnoughStock_remainedItems":"Not enough stock for the current selection ({count} items left)","soldOut":"Sold Out","justSoldOut":"Just Sold Out","selectionSoldOut":"Selection Sold Out","subProductItemsLeft":"({count} items left)","startButtonText":"START","submitButtonText":"Submit","submissionLimit":"Sorry! Only one entry is allowed. \u003Cbr\u003E Multiple submissions are disabled for this form.","reviewBackText":"Back to Form","seeAllText":"See All","progressMiddleText":"of","fieldError":"field has an error.","error":"Error"};
+	JotForm.newPaymentUI = true;
+	JotForm.originalLanguage = "en";
+	JotForm.isFormViewTrackingAllowed = true;
+	JotForm.replaceTagTest = true;
+	JotForm.activeRedirect = "thanktext";
+	JotForm.uploadServerURL = "https://upload.jotform.com/upload";
+	JotForm.clearFieldOnHide="disable";
+	JotForm.submitError="jumpToFirstError";
+	JotForm.isFullSource = true;
+
+	JotForm.init(function(){
+	/*INIT-START*/
+if (window.JotForm && JotForm.accessible) $('input_3').setAttribute('tabindex',0);
+      JotForm.setPhoneMaskingValidator( 'input_5_full', '\u0028\u0023\u0023\u0023\u0029 \u0023\u0023\u0023\u002d\u0023\u0023\u0023\u0023' );
+if (window.JotForm && JotForm.accessible) $('input_6').setAttribute('tabindex',0);
+if (window.JotForm && JotForm.accessible) $('input_9').setAttribute('tabindex',0);
+      JotForm.alterTexts({"ageVerificationError":"You must be older than {minAge} years old to submit this form.","alphabetic":"This field can only contain letters","alphanumeric":"This field can only contain letters and numbers.","cancelAppointment":"Cancel Appointment","cancelSelection":"Cancel Selection","ccDonationMinLimitError":"Minimum amount is {minAmount} {currency}","ccInvalidCVC":"CVC number is invalid.","ccInvalidExpireDate":"Expire date is invalid.","ccInvalidExpireMonth":"Expiration month is invalid.","ccInvalidExpireYear":"Expiration year is invalid.","ccInvalidNumber":"Credit Card Number is invalid.","ccMissingDetails":"Please fill up the credit card details.","ccMissingDonation":"Please enter numeric values for donation amount.","ccMissingProduct":"Please select at least one product.","characterLimitError":"Too many Characters.  The limit is","characterMinLimitError":"Too few characters. The minimum is","chooseAFile_infoMessage":"Choose a file","confirmClearForm":"Are you sure you want to clear the form","confirmEmail":"E-mail does not match","confirmSelection":"Confirm Selection","currency":"This field can only contain currency values.","currencyFormat":"Enter a valid amount in {currency}, for example {example}.","customRegex":"This field does not match the required format.","cyrillic":"This field can only contain cyrillic characters","dateInvalid":"This date is not valid. The date format is {format}","dateInvalidSeparate":"This date is not valid. Enter a valid {element}.","dateLimited":"This date is unavailable.","disallowDecimals":"Please enter a whole number.","doneButton":"Done","doneMessage":"Well done! All errors are fixed.","dragAndDropFilesHere_infoMessage":"Drag and drop files here","email":"Enter a valid e-mail address","error":"Error","fieldError":"field has an error.","fillMask":"Field value must fill mask.","formerSelectedTime":"Former Time","freeEmailError":"Free email accounts are not allowed","generalError":"There are errors on the form. Please fix them before continuing.","generalPageError":"There are errors on this page. Please fix them before continuing.","geoNotAvailableDesc":"Location provider not available. Please enter the address manually.","geoNotAvailableTitle":"Position Unavailable","geoPermissionDesc":"Check your browser's privacy settings.","geoPermissionTitle":"Permission Denied","geoTimeoutDesc":"Please check your internet connection and try again.","geoTimeoutTitle":"Timeout","gradingScoreError":"Score total should only be less than or equal to","incompleteFields":"There are incomplete required fields. Please complete them.","inputCarretErrorA":"Input should not be less than the minimum value:","inputCarretErrorB":"Input should not be greater than the maximum value:","invalidTime":"Enter a valid time","justSoldOut":"Just Sold Out","lessThan":"Your score should be less than or equal to","maxCharactersError":"The number of characters should not be more than the maximum value:","maxDigitsError":"The maximum digits allowed is","maxFileSize_infoMessage":"Max. file size","maxSelectionsError":"The maximum number of selections allowed is","minCharactersError":"The number of characters should not be less than the minimum value:","minSelectionsError":"The minimum required number of selections is","multipleError":"There are {count} errors on this page. Please correct them before moving on.","multipleFileUploads_emptyError":"{file} is empty, please select files again without it.","multipleFileUploads_fileLimitError":"Only {fileLimit} file uploads allowed.","multipleFileUploads_invalidCharError":"{file} cannot be uploaded because its name contains a \"#\" character. Please rename the file and try again.","multipleFileUploads_minSizeError":"{file} is too small, minimum file size is {minSizeLimit}.","multipleFileUploads_onLeave":"The files are being uploaded, if you leave now the upload will be cancelled.","multipleFileUploads_sizeError":"{file} is too large, maximum file size is {sizeLimit}.","multipleFileUploads_typeError":"{file} has invalid extension. Only {extensions} are allowed.","multipleFileUploads_uploadFailed":"File upload failed, please remove it and upload the file again.","nextButtonText":"Next","noSlotsAvailable":"No slots available","notEnoughStock":"Not enough stock for the current selection","notEnoughStock_remainedItems":"Not enough stock for the current selection ({count} items left)","noUploadExtensions":"File has no extension file type (e.g. .txt, .png, .jpeg)","numeric":"This field can only contain numeric values","oneError":"There is {count} error on this page. Please correct it before moving on.","pastDatesDisallowed":"Date must not be in the past.","pleaseWait":"Please wait...","prevButtonText":"Previous","progressMiddleText":"of","required":"This field is required.","requiredLegend":"All fields marked with * are required and must be filled.","requireEveryCell":"Every cell is required.","requireEveryRow":"Every row is required.","requireOne":"At least one field required.","restrictedDomain":"This domain is not allowed","reviewBackText":"Back to Form","reviewSubmitText":"Review and Submit","seeAllText":"See All","seeErrorsButton":"See Errors","selectedTime":"Selected Time","selectionSoldOut":"Selection Sold Out","slotUnavailable":"{time} on {date} has been selected is unavailable. Please select another slot.","soldOut":"Sold Out","startButtonText":"START","submissionLimit":"Sorry! Only one entry is allowed. \u003Cbr\u003E Multiple submissions are disabled for this form.","submitButtonText":"Submit","subProductItemsLeft":"({count} items left)","uploadExtensions":"You can only upload following files:","uploadFilesize":"File size cannot be bigger than:","uploadFilesizemin":"File size cannot be smaller than:","url":"This field can only contain a valid URL","validateEmail":"You need to validate this e-mail","wordLimitError":"Too many words. The limit is","wordMinLimitError":"Too few words.  The minimum is"});
+      setTimeout(function() {
+          JotForm.initMultipleUploads();
+      }, 2);
+	/*INIT-END*/
+	});
+
+   setTimeout(function() {
+JotForm.paymentExtrasOnTheFly([{"name":"q1_header","qid":"1","text":"Ready to move your next solar project forward?","type":"control_head"},{"description":"","name":"q2_fullname0","qid":"2","text":"Full Name","type":"control_fullname"},{"description":"","name":"q3_textbox1","qid":"3","subLabel":"","text":"Business \u002F Company Name","type":"control_textbox"},{"description":"","name":"q4_email2","qid":"4","subLabel":"example@example.com","text":"Email Address","type":"control_email"},{"description":"","name":"q5_phone3","qid":"5","text":"Phone Number","type":"control_phone"},{"description":"","name":"q6_textbox4","qid":"6","subLabel":"","text":"Project Location","type":"control_textbox"},{"description":"","name":"q7_dropdown5","qid":"7","text":"Project Type","type":"control_dropdown"},{"description":"","name":"q8_dropdown6","qid":"8","text":"Required Service","type":"control_dropdown"},{"description":"","mde":"No","name":"q9_textarea7","qid":"9","subLabel":"","text":"Project Details","type":"control_textarea","wysiwyg":"Disable"},{"description":"","name":"q10_fileupload8","qid":"10","subLabel":"","text":"Reference Drawings or Site Files","type":"control_fileupload"},{"name":"q11_submit","qid":"11","text":"Submit Project Inquiry","type":"control_button"}]);}, 20); 
+</script>
+<link type="text/css" rel="stylesheet" href="https://cdn.jotfor.ms/s/static/e916ea913bb/css/styles/progressbar.css" />
+<link type="text/css" rel="stylesheet" href="https://cdn.jotfor.ms/stylebuilder/static/form-common.css?v=06968a8
+"/>
+<style type="text/css">@media print{*{-webkit-print-color-adjust: exact !important;color-adjust: exact !important;}.form-section{display:inline!important}.form-pagebreak{display:none!important}.form-section-closed{height:auto!important}.page-section{position:initial!important}}</style>
+
+      <style type="text/css">
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+      </style>
+    <link id="custom-font" type="text/css" rel="stylesheet" href="//cdn.jotfor.ms/fonts/?family=Inter" />
+<link type="text/css" rel="stylesheet" href="https://cdn.jotfor.ms/themes/CSS/5e6b428acc8c4e222d1beb91.css?v=4.1.14346&themeRevisionID=65660e4b326633110492e01a"/>
+<link type="text/css" rel="stylesheet" href="https://cdn.jotfor.ms/s/static/e916ea913bb/css/styles/payment/payment_feature.css?4.1.14346" />
+<style type="text/css" id="form-designer-style">
+    /* Injected CSS Code */
+
+/* legacy-width #id_3 */
+#id_3 { box-sizing: border-box !important; width: 327px !important; max-width: 100% !important; }
+/* input-width #id_3 */
+#id_3[data-type="control_textbox"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_3[data-type="control_textbox"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_3[data-type="control_textbox"] #input_3 { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+/* end input width */
+/* legacy-width #id_4 */
+#id_4 { box-sizing: border-box !important; width: 333px !important; max-width: 100% !important; }
+/* input-width #id_4 */
+#id_4[data-type="control_email"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_4[data-type="control_email"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_4[data-type="control_email"] #input_4 { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+/* end input width */
+/* legacy-width #id_5 */
+#id_5 { box-sizing: border-box !important; width: 325px !important; max-width: 100% !important; }
+/* input-width #id_5 */
+#id_5[data-type="control_phone"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_5[data-type="control_phone"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_5[data-type="control_phone"] #input_5_full { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+/* end input width */
+/* legacy-width #id_6 */
+#id_6 { box-sizing: border-box !important; width: 323px !important; max-width: 100% !important; }
+/* input-width #id_6 */
+#id_6[data-type="control_textbox"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_6[data-type="control_textbox"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_6[data-type="control_textbox"] #input_6 { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+/* end input width */
+/* legacy-width #id_7 */
+#id_7 { box-sizing: border-box !important; width: 324px !important; max-width: 100% !important; }
+/* input-width #id_7 */
+#id_7[data-type="control_dropdown"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_7[data-type="control_dropdown"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_7[data-type="control_dropdown"] .form-dropdown-wrapper:has(> #input_7:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built])), #id_7[data-type="control_dropdown"] .jfDropdownV2--single:not(.jfDropdownV2--list), #id_7[data-type="control_dropdown"] #input_7:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built]):not(.form-dropdown-wrapper > *) { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+#id_7[data-type="control_dropdown"] .form-dropdown-wrapper:has(> #input_7:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built])) > #input_7:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built]) { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_7[data-type="control_dropdown"] select.form-dropdown, #id_7[data-type="control_dropdown"] .jfDropdownV2--single .jfDropdownV2-header {
+  box-sizing: border-box !important; min-width: 0 !important; padding-inline: min(10px, 10%) min(30px, 40%) !important;
+}
+/* end input width */
+/* legacy-width #id_8 */
+#id_8 { box-sizing: border-box !important; width: 336px !important; max-width: 100% !important; }
+/* input-width #id_8 */
+#id_8[data-type="control_dropdown"] .form-input-wide { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_8[data-type="control_dropdown"] .form-sub-label-container { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; display: block !important; }
+#id_8[data-type="control_dropdown"] .form-dropdown-wrapper:has(> #input_8:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built])), #id_8[data-type="control_dropdown"] .jfDropdownV2--single:not(.jfDropdownV2--list), #id_8[data-type="control_dropdown"] #input_8:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built]):not(.form-dropdown-wrapper > *) { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 310px !important; }
+#id_8[data-type="control_dropdown"] .form-dropdown-wrapper:has(> #input_8:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built])) > #input_8:is(select.form-dropdown:not([multiple]):not([name$="[]"]):not([size]):not([data-display-mode="list"]):not([data-smart-dropdown="true"])):not([data-dropdown-v2-built]) { box-sizing: border-box !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+#id_8[data-type="control_dropdown"] select.form-dropdown, #id_8[data-type="control_dropdown"] .jfDropdownV2--single .jfDropdownV2-header {
+  box-sizing: border-box !important; min-width: 0 !important; padding-inline: min(10px, 10%) min(30px, 40%) !important;
+}
+/* end input width */
+    /* Injected CSS Code */
+</style>
+
+<form class="jotform-form" onsubmit="return typeof testSubmitFunction !== 'undefined' && testSubmitFunction();" action="https://submit.jotform.com/submit/270012182187046" method="post" enctype="multipart/form-data" name="form_270012182187046" id="270012182187046" accept-charset="utf-8" autocomplete="on"><input type="hidden" name="formID" value="270012182187046" /><input type="hidden" id="JWTContainer" value="" /><input type="hidden" id="cardinalOrderNumber" value="" /><input type="hidden" id="jsExecutionTracker" name="jsExecutionTracker" value="build-date-1798882639246" /><input type="hidden" id="submitSource" name="submitSource" value="unknown" /><input type="hidden" id="submitDate" name="submitDate" value="undefined" /><input type="hidden" id="buildDate" name="buildDate" value="1798882639246" /><input type="hidden" name="uploadServerUrl" value="https://upload.jotform.com/upload" /><input type="hidden" name="eventObserver" value="1" />
+  <div role="main" class="form-all">
+    <div style="padding: 10px 10px; width: 100%; float: left;">
+      <div id="progressBar"></div>
+      <div style="padding: 3px;"> <span id="progressPercentage">0% </span><label id="progressPercentageLabel">completed</label> <span id="progressCompleted" style="margin-left:10px">0</span> <span>/</span> <span id="progressTotal"></span> <label id="progressTotalLabel">fields populated. </label> <span id="progressSubmissionReminder" style="display:none; margin-left: 10px;"><label id="progressSubmissionReminderLabel">Please submit your completed form.</label></span> </div>
+    </div>
+    <ul class="form-section page-section" role="presentation">
+      <li id="cid_1" class="form-input-wide" data-type="control_head">
+        <div class="form-header-group header-large heading-long-border new-header-group" style="--heading-border-color:#E3E5F5;border-bottom:1px solid #E3E5F5">
+          <div class="header-text httal htvam">
+            <h1 id="header_1" class="form-header" data-component="header">Ready to move your next solar project forward?</h1>
+            <div id="subHeader_1" class="form-subHeader">Share your project scope, location, and reference drawings. We will review jurisdictional availability and confirm the engineering deliverables required.</div>
+          </div>
+        </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_fullname" id="id_2"><label class="form-label form-label-top form-label-auto" id="label_2" for="first_2"> Full Name<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_2" class="form-input-wide jf-required" data-layout="full">
+          <div aria-labelledby="label_2" role="group" data-wrapper-react="true"><span class="form-sub-label-container" style="vertical-align:top" data-input-type="first"><input type="text" id="first_2" name="q2_q2_fullname0[first]" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="section-input_2 given-name" size="10" data-component="first" aria-labelledby="sublabel_2_first" required="" value="" /><label data-field-sublabel="sublabels-first" class="form-sub-label" for="first_2" id="sublabel_2_first" style="min-height:13px">First Name</label></span><span class="form-sub-label-container" style="vertical-align:top" data-input-type="last"><input type="text" id="last_2" name="q2_q2_fullname0[last]" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="section-input_2 family-name" size="15" data-component="last" aria-labelledby="sublabel_2_last" required="" value="" /><label data-field-sublabel="sublabels-last" class="form-sub-label" for="last_2" id="sublabel_2_last" style="min-height:13px">Last Name</label></span></div>
+        </div>
+      </li>
+      <li class="form-line" data-type="control_textbox" id="id_3"><label class="form-label form-label-top form-label-auto" id="label_3" for="input_3"> Business / Company Name </label>
+        <div id="cid_3" class="form-input-wide" data-layout="half"> <input type="text" id="input_3" name="q3_q3_textbox1" data-type="input-textbox" class="form-textbox" data-defaultvalue="" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_3" value="" /> </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_email" id="id_4"><label class="form-label form-label-top form-label-auto" id="label_4" for="input_4"> Email Address<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_4" class="form-input-wide jf-required" data-layout="half"> <span class="form-sub-label-container" style="vertical-align:top"><input type="email" id="input_4" name="q4_q4_email2" class="form-textbox validate[required, Email]" data-defaultvalue="" autoComplete="section-input_4 email" style="width:310px" size="310" data-component="email" aria-labelledby="label_4 sublabel_input_4" required="" value="" /><label data-field-sublabel="subLabel" class="form-sub-label" for="input_4" id="sublabel_input_4" style="min-height:13px">example@example.com</label></span> </div>
+      </li>
+      <li class="form-line" data-type="control_phone" id="id_5"><label class="form-label form-label-top form-label-auto" id="label_5" for="input_5_full"> Phone Number </label>
+        <div id="cid_5" class="form-input-wide" data-layout="half"> <span class="form-sub-label-container" style="vertical-align:top"><input type="tel" id="input_5_full" name="q5_q5_phone3[full]" data-type="mask-number" class="mask-phone-number form-textbox validate[Fill Mask]" data-defaultvalue="" autoComplete="section-input_5 tel-national" style="width:310px" data-masked="true" placeholder="(000) 000-0000" data-component="phone" aria-label="Phone Number" aria-labelledby="label_5 sublabel_5_masked input_5_full_label" value="" /><label data-field-sublabel="sublabels-masked" class="form-sub-label" for="input_5_full" id="sublabel_5_masked" style="min-height:13px">Please enter a valid phone number.</label></span><span id="input_5_full_label" style="border:0;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;white-space:nowrap">Format: (000) 000-0000.</span> </div>
+      </li>
+      <li class="form-line" data-type="control_textbox" id="id_6"><label class="form-label form-label-top form-label-auto" id="label_6" for="input_6"> Project Location </label>
+        <div id="cid_6" class="form-input-wide" data-layout="half"> <input type="text" id="input_6" name="q6_q6_textbox4" data-type="input-textbox" class="form-textbox" data-defaultvalue="" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_6" value="" /> </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_dropdown" id="id_7"><label class="form-label form-label-top form-label-auto" id="label_7" for="input_7"> Project Type<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_7" class="form-input-wide jf-required" data-layout="half"> <select class="form-dropdown validate[required]" id="input_7" name="q7_q7_dropdown5" style="width:310px" data-component="dropdown" required="" aria-label="Project Type">
+            <option value="">Please Select</option>
+            <option value="Residential solar">Residential solar</option>
+            <option value="Commercial solar">Commercial solar</option>
+            <option value="Utility-scale solar">Utility-scale solar</option>
+            <option value="Energy storage">Energy storage</option>
+            <option value="Solar + energy storage">Solar + energy storage</option>
+            <option value="Other">Other</option>
+          </select> </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_dropdown" id="id_8"><label class="form-label form-label-top form-label-auto" id="label_8" for="input_8"> Required Service<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_8" class="form-input-wide jf-required" data-layout="half"> <select class="form-dropdown validate[required]" id="input_8" name="q8_q8_dropdown6" style="width:310px" data-component="dropdown" required="" aria-label="Required Service">
+            <option value="">Please Select</option>
+            <option value="Electrical engineering">Electrical engineering</option>
+            <option value="Structural engineering">Structural engineering</option>
+            <option value="Permit plan set">Permit plan set</option>
+            <option value="Plan review or revisions">Plan review or revisions</option>
+            <option value="Interconnection support">Interconnection support</option>
+            <option value="Other">Other</option>
+          </select> </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_textarea" id="id_9"><label class="form-label form-label-top form-label-auto" id="label_9" for="input_9"> Project Details<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_9" class="form-input-wide jf-required" data-layout="full"> <textarea id="input_9" class="form-textarea validate[required]" name="q9_q9_textarea7" style="width:648px;height:163px" data-component="textarea" required="" aria-labelledby="label_9"></textarea> </div>
+      </li>
+      <li class="form-line" data-type="control_fileupload" id="id_10"><label class="form-label form-label-top form-label-auto" id="label_10" for="input_10"> Reference Drawings or Site Files </label>
+        <div id="cid_10" class="form-input-wide" data-layout="full">
+          <div class="jfQuestion-fields" data-wrapper-react="true">
+            <div class="jfField isFilled">
+              <div class="jfUpload-wrapper">
+                <div class="jfUpload-container">
+                  <div class="jfUpload-button-container">
+                    <div class="jfUpload-button" aria-hidden="true" tabindex="0" style="display:none" data-version="v2">Upload a File<div class="jfUpload-heading forDesktop">Drag and drop files here</div>
+                      <div class="jfUpload-heading forMobile">Choose a file</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="jfUpload-files-container">
+                  <div class="validate[multipleUpload]"><input type="file" id="input_10" name="q10_q10_fileupload8[]" multiple="" class="form-upload-multiple" data-imagevalidate="yes" data-file-accept="pdf, doc, docx, xls, csv, txt, rtf, html, zip, mp3, wma, mpg, flv, avi, jpg, jpeg, png, gif" data-limit-file-size="Yes" data-file-maxsize="10240" data-file-minsize="0" data-file-limit="0" data-component="fileupload" aria-label="Upload a File" /></div>
+                </div>
+              </div>
+              <div data-wrapper-react="true"></div>
+            </div><span style="display:none" class="cancelText">Cancel</span><span style="display:none" class="ofText">of</span>
+          </div>
+        </div>
+      </li>
+      <li class="form-line" data-type="control_button" id="id_11">
+        <div id="cid_11" class="form-input-wide" data-layout="full">
+          <div data-align="auto" class="form-buttons-wrapper form-buttons-auto   jsTest-button-wrapperField"><button id="input_11" type="submit" class="form-submit-button submit-button jf-form-buttons jsTest-submitField legacy-submit" data-component="button" data-content="">Submit Project Inquiry</button></div>
+        </div>
+      </li>
+      <li style="display:none">Should be Empty: <input type="text" name="website" value="" type="hidden" /></li>
+    </ul>
+  </div>
+  <script>
+    JotForm.showJotFormPowered = "new_footer";
+  </script>
+  <script>
+    JotForm.poweredByText = "Powered by Jotform";
+  </script>
+  <script>
+    JotForm.showJotformBranding = true;
+  </script>
+  <script>
+    JotForm.useNewFooterBadge = true;
+  </script><input type="hidden" class="simple_spc" id="simple_spc" name="simple_spc" value="270012182187046" />
+  <script type="text/javascript">
+    var all_spc = document.querySelectorAll("form[id='270012182187046'] .si" + "mple" + "_spc");
+    for (var i = 0; i < all_spc.length; i++)
+    {
+      all_spc[i].value = "270012182187046-270012182187046";
+    }
+  </script>
+</form>
+<div id="jf-form-branding-footer" class="formFooter-wrapper"><template shadowrootmode="open">
+    <style>
+      :host
+      {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        transform: none !important;
+        position: relative !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        right: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        height: auto !important;
+        width: auto !important;
+      }
+
+      .formFooter-heightMask
+      {
+        height: 56px
+      }
+
+      .formFooter
+      {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+        background-color: #0A1551;
+        position: fixed;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0 14px;
+        z-index: 10001;
+        height: 56px;
+      }
+
+      .formFooter-wrapper
+      {
+        display: flex;
+        display: -ms-flexbox;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+      }
+
+      .formFooter-logo
+      {
+        display: flex;
+        max-width: 132px;
+        height: 44px;
+
+        @media (max-width: 420px)
+        {
+          max-width: 100px;
+        }
+      }
+
+      .formFooter-text
+      {
+        color: #F3F3FE;
+        font-size: 0.75em;
+        margin-inline-end: 0.938em;
+      }
+
+      .formFooter-button
+      {
+        display: flex;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 200px;
+        background-color: #78BB07;
+        border-color: #78BB07;
+        padding: 0.625em 8px;
+        color: #ffffff;
+        border-radius: 3px;
+        font-size: 0.875em;
+        transition: background-color .3s;
+        text-decoration: none;
+
+        @media (max-width: 420px)
+        {
+          min-width: auto;
+        }
+      }
+
+      .formFooter-button:hover
+      {
+        background-color: #52bf41
+      }
+
+      .isAccessible .formFooter-button
+      {
+        background-color: #0075E3;
+        border-color: #0075E3;
+      }
+
+      .isAccessible .formFooter-button:hover
+      {
+        background-color: #0066C6;
+        border-color: #0066C6;
+      }
+
+      @media screen and (max-width: 670px)
+      {
+        .formFooter-text
+        {
+          display: none;
+        }
+      }
+
+      @media screen and (max-width: 480px)
+      {
+        .formFooter-heightMask
+        {
+          height: 76px;
+        }
+
+        .formFooter-button
+        {
+          font-size: 12px;
+          width: 170px;
+        }
+      }
+    </style>
+    <style id="action-styles"></style>
+    <div class="formFooter-heightMask"></div>
+    <div class="formFooter f6 branding21" dir="ltr">
+      <div class="formFooter-wrapper formFooter-leftSide"><a href="https://www.jotform.com/products/form-builder/?utm_source=formfooter&amp;utm_medium=banner&amp;utm_term=270012182187046&amp;utm_content=jotform_logo&amp;utm_campaign=powered_by_jotform_le" target="_blank" rel="noopener noreferrer" class="formFooter-logoLink" aria-label="Jotform Logo"><img class="formFooter-logo" src="https://cdn.jotfor.ms/assets/img/logo2021/jotform-logo-white.svg" alt="Jotform Logo" style="height:44px" /></a></div>
+      <div class="formFooter-wrapper formFooter-rightSide"><span class="formFooter-text">Now create your own Jotform - It’s free!</span><a class="formFooter-button" href="https://www.jotform.com/products/form-builder/?utm_source=formfooter&amp;utm_medium=banner&amp;utm_term=270012182187046&amp;utm_content=jotform_button&amp;utm_campaign=powered_by_jotform_le" target="_blank" rel="noopener noreferrer">Create your own Jotform</a></div>
+    </div>
+  </template></div>
+<script>
+  (function initializeStaticFooter(options)
+  {
+    let host = document.getElementById("jf-form-branding-footer");
+    if (!host) return;
+    let params = new URLSearchParams(window.location.search),
+      variant = params.get("formCreationWithPreviewMode"),
+      suppressed = !!params.get("shopifyForm") || "1" === params.get("wix-app") || window.self !== window.top && "true" === params.get("preview") && ("85481" === variant || "85491" === variant);
+    window.isFormFooterVisible = !suppressed;
+    let template = host.querySelector("template");
+    template && ((host.attachShadow ? host.attachShadow(
+    {
+      mode: "open"
+    }) : host).appendChild(template.content), template.remove());
+    let root = host.shadowRoot || host;
+
+    function initialize()
+    {
+      if (options.isLegacyForm)
+      {
+        let form = document.querySelector(".jotform-form");
+        form && form.appendChild(host)
+      }
+      let footer = root.querySelector(".formFooter");
+      if (!footer || suppressed) return;
+      (options.isAccessible || window.JotForm && window.JotForm.accessible) && footer.classList.add("isAccessible");
+      let language = navigator.language || navigator.userLanguage || options.formLanguage;
+      (/bot/i.test(navigator.userAgent) || /^en(-\w{2})?$/i.test(language)) && (language = options.formLanguage);
+      let baseLanguage = language.split("-")[0].toLowerCase(),
+        code = options.langCodes[language] || options.langCodes[baseLanguage];
+      if (!code) return;
+      let links = root.querySelectorAll("a");
+      for (let i = 0; i < links.length; i++)
+      {
+        let url = new URL(links[i].href);
+        url.pathname = `/${baseLanguage}/products/form-builder/`, links[i].href = url.href
+      }
+
+      function loadDictionary(app, revision, fallback)
+      {
+        let tag = document.createElement("script");
+        tag.src = `${options.localeOrigin}/locale/${app}/${revision}/${code}/locale.js`, tag.onload = function onDictionaryLoad()
+        {
+          let dictionary = window.Locale && window.Locale.language ||
+            {},
+            text = root.querySelector(".formFooter-text"),
+            button = root.querySelector(".formFooter-button");
+          text.textContent = dictionary[options.text] || options.text, button.textContent = dictionary[options.button] || options.button, footer.setAttribute("dir", "ar" === code.split("-")[0] ? "rtl" : "ltr")
+        }, tag.onerror = function onDictionaryError()
+        {
+          fallback && loadDictionary("form-footer", "latest", !1)
+        }, document.body.appendChild(tag)
+      }
+      loadDictionary("for-form-branding-footer", options.localeRevision, !0)
+    }
+    window.brandingFooterElement = host, window.brandingFooter = {
+      getFooter: function getFooter()
+      {
+        return host
+      },
+      toggleVisibility: function toggleVisibility(status)
+      {
+        let display = "hide" === status ? "none" : "block";
+        host.style.setProperty("display", display, "important");
+        let style = root.querySelector("#action-styles");
+        style && (style.textContent = `:host { display: ${display} !important; }`)
+      }
+    }, suppressed && window.brandingFooter.toggleVisibility("hide"), "loading" === document.readyState ? window.addEventListener("DOMContentLoaded", initialize,
+    {
+      once: !0
+    }) : initialize()
+  })(
+  {
+    "isLegacyForm": true,
+    "isAccessible": false,
+    "formLanguage": "en",
+    "localeOrigin": "https://cdn.jotfor.ms",
+    "localeRevision": "e916ea913bb",
+    "langCodes":
+    {
+      "tr": "tr-TR",
+      "es": "es-ES",
+      "pt": "pt-BR",
+      "fr": "fr-FR",
+      "de": "de-DE",
+      "it": "it-IT",
+      "bg": "bg-BG",
+      "sr": "sr-BA",
+      "hu": "hu-HU",
+      "fi": "fi-FI",
+      "ka": "ka-GE",
+      "nl": "nl-NL",
+      "ua": "uk-UA",
+      "id": "id-ID",
+      "ko": "ko-KR",
+      "ar": "ar-AR",
+      "ja": "ja-JP"
+    },
+    "text": "Now create your own Jotform - It’s free!",
+    "button": "Create your own Jotform"
+  });
+</script>
+<div id="sr-status-message" class="sr-only" role="status" aria-live="polite" style="font-size: 0;"></div><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>

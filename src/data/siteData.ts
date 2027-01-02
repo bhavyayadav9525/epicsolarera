@@ -1457,8 +1457,18 @@ export interface ProcessStep {
   step: number;
   num: string;
   title: string;
+  owner: 'Customer' | 'Epic Solar Era' | 'Shared';
   description: string;
-  icon: 'search' | 'compass' | 'pen' | 'shield-check' | 'check-circle';
+  branchNote?: string;
+  icon:
+    | 'inbox'
+    | 'search'
+    | 'pen'
+    | 'shield-check'
+    | 'eye'
+    | 'refresh'
+    | 'stamp'
+    | 'check-circle';
   image: MediaAsset;
 }
 
@@ -1466,42 +1476,88 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: 1,
     num: '01',
-    title: 'Project Discovery',
-    description: 'Understand scope, location, requirements, equipment, and technical inputs.',
-    icon: 'search',
+    title: 'Job Intake',
+    owner: 'Customer',
+    description:
+      'A new permit plan set job is submitted from your CRM or portal and assigned to our team.',
+    icon: 'inbox',
     image: IMAGES.introInfrastructure,
   },
   {
     step: 2,
     num: '02',
-    title: 'Design Planning',
-    description: 'Establish drawing requirements, applicable standards, specs, and deliverables.',
-    icon: 'compass',
-    image: IMAGES.architecturalPv,
+    title: 'Input Review',
+    owner: 'Shared',
+    description:
+      'We verify all site photos, panel data, and roof specs for completeness before design begins.',
+    branchNote: 'Incomplete? → Quick client query',
+    icon: 'search',
+    image: IMAGES.serviceRoofReports,
   },
   {
     step: 3,
     num: '03',
-    title: 'Technical Execution',
-    description: 'Prepare CAD drawings, PV layouts, and supporting engineering documentation.',
+    title: 'Design & Self-Review',
+    owner: 'Epic Solar Era',
+    description:
+      'An assigned engineer drafts the plan set, resolves layout conflicts, and completes a self-review.',
+    branchNote: 'Conflict? → Clarify with client',
     icon: 'pen',
     image: IMAGES.serviceCadDrafting,
   },
   {
     step: 4,
     num: '04',
-    title: 'Quality Review',
-    description: 'Review coordination, completeness, consistency, and project-specific rules.',
+    title: 'Quality Control (QC)',
+    owner: 'Epic Solar Era',
+    description:
+      'A dedicated QC reviewer checks accuracy, code compliance, and completeness across every sheet.',
+    branchNote: 'Not approved? → Back to design',
     icon: 'shield-check',
     image: IMAGES.servicePeStamping,
   },
   {
     step: 5,
     num: '05',
-    title: 'Final Delivery',
-    description: 'Deliver organized documentation and manage agreed revisions or PE coordination.',
-    icon: 'check-circle',
+    title: 'Delivery Review',
+    owner: 'Customer',
+    description:
+      'QC-approved drawings are delivered to your team for review prior to permitting submission.',
+    icon: 'eye',
     image: IMAGES.servicePermitSets,
+  },
+  {
+    step: 6,
+    num: '06',
+    title: 'Revisions & Resubmission',
+    owner: 'Epic Solar Era',
+    description:
+      'If edits or plan changes are requested, we update the drawings and resubmit promptly.',
+    branchNote: 'No changes? → Proceed to stamping',
+    icon: 'refresh',
+    image: IMAGES.residentialRooftop,
+  },
+  {
+    step: 7,
+    num: '07',
+    title: 'PE Stamping',
+    owner: 'Epic Solar Era',
+    description:
+      'When required by the AHJ, we coordinate structural or electrical engineering stamps before filing.',
+    branchNote: 'Not required? → Ready to submit',
+    icon: 'stamp',
+    image: IMAGES.architecturalPv,
+  },
+  {
+    step: 8,
+    num: '08',
+    title: 'Submission & Closeout',
+    owner: 'Shared',
+    description:
+      'Submit plans to the AHJ or utility. If review comments arise, we revise until approved and closed.',
+    branchNote: 'Approved → Job closed in CRM',
+    icon: 'check-circle',
+    image: IMAGES.commercialArray,
   },
 ];
 
